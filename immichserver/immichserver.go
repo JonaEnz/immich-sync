@@ -212,6 +212,7 @@ func (i *ImmichServer) Upload(path string, assetSha1 *string) (uuid.UUID, error)
 		},
 		FileCreatedAt:  time.Now(),
 		FileModifiedAt: time.Now(),
+		Metadata:       []oapi.AssetMetadataUpsertItemDto{}, // Workaround for bug in oapi-gen
 	},
 		oapi.UploadAssetParams{
 			XImmichChecksum: oapi.NewOptString(*assetSha1),

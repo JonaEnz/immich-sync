@@ -13,6 +13,15 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
+// AcceptClusterGroupRequest implements acceptClusterGroupRequest operation.
+//
+// Join the cluster group the request was created for.
+//
+// POST /cluster-groups/requests/{id}/accept
+func (UnimplementedHandler) AcceptClusterGroupRequest(ctx context.Context, params AcceptClusterGroupRequestParams) error {
+	return ht.ErrNotImplemented
+}
+
 // AddAssetsToAlbum implements addAssetsToAlbum operation.
 //
 // Add multiple assets to a specific album by its ID.
@@ -68,6 +77,15 @@ func (UnimplementedHandler) BulkTagAssets(ctx context.Context, req *TagBulkAsset
 	return r, ht.ErrNotImplemented
 }
 
+// BulkUntagAssets implements bulkUntagAssets operation.
+//
+// Remove multiple tags from multiple assets in a single request.
+//
+// DELETE /tags/assets
+func (UnimplementedHandler) BulkUntagAssets(ctx context.Context, req *TagBulkAssetsDto) (r *TagBulkAssetsResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // ChangePassword implements changePassword operation.
 //
 // Change the password of the current user.
@@ -93,6 +111,15 @@ func (UnimplementedHandler) ChangePinCode(ctx context.Context, req *PinCodeChang
 // POST /assets/bulk-upload-check
 func (UnimplementedHandler) CheckBulkUpload(ctx context.Context, req *AssetBulkUploadCheckDto) (r *AssetBulkUploadCheckResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
+}
+
+// ClusterGroupRegeneratePeople implements clusterGroupRegeneratePeople operation.
+//
+// Forcefully re-run facial recognition for all faces of users in this group.
+//
+// POST /cluster-groups/{id}/regenerate-people
+func (UnimplementedHandler) ClusterGroupRegeneratePeople(ctx context.Context, params ClusterGroupRegeneratePeopleParams) error {
+	return ht.ErrNotImplemented
 }
 
 // CopyAsset implements copyAsset operation.
@@ -128,6 +155,24 @@ func (UnimplementedHandler) CreateAlbum(ctx context.Context, req *CreateAlbumDto
 //
 // POST /api-keys
 func (UnimplementedHandler) CreateApiKey(ctx context.Context, req *ApiKeyCreateDto) (r *ApiKeyCreateResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CreateAuthCode implements createAuthCode operation.
+//
+// Create a one-time code that the mobile app exchanges for a session.
+//
+// POST /auth/code
+func (UnimplementedHandler) CreateAuthCode(ctx context.Context, req *AuthCodeCreateDto) (r *AuthCodeResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CreateClusterGroupRequest implements createClusterGroupRequest operation.
+//
+// Ask another user to join the cluster group of the current user.
+//
+// PUT /cluster-groups/{id}/requests
+func (UnimplementedHandler) CreateClusterGroupRequest(ctx context.Context, req *ClusterGroupRequestCreateDto, params CreateClusterGroupRequestParams) (r *ClusterGroupRequestResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -185,17 +230,6 @@ func (UnimplementedHandler) CreateNotification(ctx context.Context, req *Notific
 //
 // POST /partners
 func (UnimplementedHandler) CreatePartner(ctx context.Context, req *PartnerCreateDto) (r *PartnerResponseDto, _ error) {
-	return r, ht.ErrNotImplemented
-}
-
-// CreatePartnerDeprecated implements createPartnerDeprecated operation.
-//
-// Create a new partner to share assets with.
-//
-// Deprecated: schema marks this operation as deprecated.
-//
-// POST /partners/{id}
-func (UnimplementedHandler) CreatePartnerDeprecated(ctx context.Context, params CreatePartnerDeprecatedParams) (r *PartnerResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -310,6 +344,15 @@ func (UnimplementedHandler) DeleteApiKey(ctx context.Context, params DeleteApiKe
 	return ht.ErrNotImplemented
 }
 
+// DeleteAssetFile implements deleteAssetFile operation.
+//
+// Delete a file and remove it from the database.
+//
+// DELETE /asset-files/{id}
+func (UnimplementedHandler) DeleteAssetFile(ctx context.Context, params DeleteAssetFileParams) error {
+	return ht.ErrNotImplemented
+}
+
 // DeleteAssetMetadata implements deleteAssetMetadata operation.
 //
 // Delete a specific metadata key-value pair associated with the specified asset.
@@ -334,6 +377,15 @@ func (UnimplementedHandler) DeleteAssets(ctx context.Context, req *AssetBulkDele
 //
 // DELETE /assets/metadata
 func (UnimplementedHandler) DeleteBulkAssetMetadata(ctx context.Context, req *AssetMetadataBulkDeleteDto) error {
+	return ht.ErrNotImplemented
+}
+
+// DeleteClusterGroupRequest implements deleteClusterGroupRequest operation.
+//
+// Delete a pending request to join a cluster group.
+//
+// DELETE /cluster-groups/requests/{id}
+func (UnimplementedHandler) DeleteClusterGroupRequest(ctx context.Context, params DeleteClusterGroupRequestParams) error {
 	return ht.ErrNotImplemented
 }
 
@@ -418,12 +470,21 @@ func (UnimplementedHandler) DeleteNotifications(ctx context.Context, req *Notifi
 	return ht.ErrNotImplemented
 }
 
+// DeletePasskey implements deletePasskey operation.
+//
+// Delete a passkey by its ID. The current user must own this passkey.
+//
+// DELETE /passkeys/{id}
+func (UnimplementedHandler) DeletePasskey(ctx context.Context, params DeletePasskeyParams) error {
+	return ht.ErrNotImplemented
+}
+
 // DeletePeople implements deletePeople operation.
 //
 // Bulk delete a list of people at once.
 //
 // DELETE /people
-func (UnimplementedHandler) DeletePeople(ctx context.Context, req *BulkIdsDto) error {
+func (UnimplementedHandler) DeletePeople(ctx context.Context, req *PeopleDeleteDto) error {
 	return ht.ErrNotImplemented
 }
 
@@ -432,7 +493,7 @@ func (UnimplementedHandler) DeletePeople(ctx context.Context, req *BulkIdsDto) e
 // Delete an individual person.
 //
 // DELETE /people/{id}
-func (UnimplementedHandler) DeletePerson(ctx context.Context, params DeletePersonParams) error {
+func (UnimplementedHandler) DeletePerson(ctx context.Context, req *PersonDeleteDto, params DeletePersonParams) error {
 	return ht.ErrNotImplemented
 }
 
@@ -563,6 +624,15 @@ func (UnimplementedHandler) DownloadAsset(ctx context.Context, params DownloadAs
 	return r, ht.ErrNotImplemented
 }
 
+// DownloadAssetFile implements downloadAssetFile operation.
+//
+// Serve the contents of a specific asset file.
+//
+// GET /asset-files/{id}/download
+func (UnimplementedHandler) DownloadAssetFile(ctx context.Context, params DownloadAssetFileParams) (r DownloadAssetFileOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // DownloadDatabaseBackup implements downloadDatabaseBackup operation.
 //
 // Downloads the database backup file.
@@ -599,12 +669,39 @@ func (UnimplementedHandler) EndSession(ctx context.Context, params EndSessionPar
 	return ht.ErrNotImplemented
 }
 
+// ExchangeAuthCode implements exchangeAuthCode operation.
+//
+// Exchange a one-time code and its code verifier for a session.
+//
+// POST /auth/exchange
+func (UnimplementedHandler) ExchangeAuthCode(ctx context.Context, req *AuthCodeExchangeDto) (r *LoginResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// FinishAuthentication implements finishAuthentication operation.
+//
+// Verify the response from the authenticator and receive a session token.
+//
+// POST /passkeys/authentication/finish
+func (UnimplementedHandler) FinishAuthentication(ctx context.Context, req *PasskeyAuthenticationFinishDto) (r *LoginResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // FinishOAuth implements finishOAuth operation.
 //
 // Complete the OAuth authorization process by exchanging the authorization code for a session token.
 //
 // POST /oauth/callback
 func (UnimplementedHandler) FinishOAuth(ctx context.Context, req *OAuthCallbackDto) (r *LoginResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// FinishRegistration implements finishRegistration operation.
+//
+// Verify the response from the authenticator and save the new passkey for the current user.
+//
+// POST /passkeys/registration/finish
+func (UnimplementedHandler) FinishRegistration(ctx context.Context, req *PasskeyRegistrationFinishDto) (r *PasskeyResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -636,12 +733,49 @@ func (UnimplementedHandler) GetActivityStatistics(ctx context.Context, params Ge
 	return r, ht.ErrNotImplemented
 }
 
+// GetAdminConfig implements getAdminConfig operation.
+//
+// Retrieve admin configuration.
+//
+// GET /admin/config
+func (UnimplementedHandler) GetAdminConfig(ctx context.Context) (r *AdminConfigDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetAdminConfigDefaults implements getAdminConfigDefaults operation.
+//
+// Retrieve the default value of every system configuration property.
+//
+// GET /admin/config/defaults
+func (UnimplementedHandler) GetAdminConfigDefaults(ctx context.Context) (r *AdminConfigDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetAdminConfigFields implements getAdminConfigFields operation.
+//
+// Retrieve, for every configuration property, the effective value, every source that sets it (default,
+// database, config file, or environment variable), and whether it can be changed.
+//
+// GET /admin/config/fields
+func (UnimplementedHandler) GetAdminConfigFields(ctx context.Context) (r []AdminConfigFieldDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // GetAdminOnboarding implements getAdminOnboarding operation.
 //
 // Retrieve the current admin onboarding status.
 //
 // GET /system-metadata/admin-onboarding
 func (UnimplementedHandler) GetAdminOnboarding(ctx context.Context) (r *AdminOnboardingUpdateDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetAdminStorageTemplateOptions implements getAdminStorageTemplateOptions operation.
+//
+// Retrieve the storage template variables and the preset templates, each with an example path.
+//
+// GET /admin/config/storage-template
+func (UnimplementedHandler) GetAdminStorageTemplateOptions(ctx context.Context) (r *StorageTemplateOptionsResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -744,12 +878,30 @@ func (UnimplementedHandler) GetApkLinks(ctx context.Context) (r *ServerApkLinksD
 	return r, ht.ErrNotImplemented
 }
 
+// GetAppriseTags implements getAppriseTags operation.
+//
+// Retrieve the tags in the Apprise configuration set by the administrator.
+//
+// GET /notifications/apprise/tags
+func (UnimplementedHandler) GetAppriseTags(ctx context.Context) (r *AppriseTagsResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // GetAssetDuplicates implements getAssetDuplicates operation.
 //
 // Retrieve a list of duplicate assets available to the authenticated user.
 //
 // GET /duplicates
 func (UnimplementedHandler) GetAssetDuplicates(ctx context.Context) (r []DuplicateResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetAssetFile implements getAssetFile operation.
+//
+// Returns metadata about a specific asset file.
+//
+// GET /asset-files/{id}
+func (UnimplementedHandler) GetAssetFile(ctx context.Context, params GetAssetFileParams) (r *AssetFileResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -827,12 +979,41 @@ func (UnimplementedHandler) GetAuthStatus(ctx context.Context) (r *AuthStatusRes
 	return r, ht.ErrNotImplemented
 }
 
+// GetClusterGroupRequests implements getClusterGroupRequests operation.
+//
+// Retrieve the pending requests for the current user to join a cluster group.
+//
+// GET /cluster-groups/requests
+func (UnimplementedHandler) GetClusterGroupRequests(ctx context.Context) (r []ClusterGroupRequestResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetClusterGroupRequestsForGroup implements getClusterGroupRequestsForGroup operation.
+//
+// Retrieve the pending requests for other users to join the cluster group.
+//
+// GET /cluster-groups/{id}/requests
+func (UnimplementedHandler) GetClusterGroupRequestsForGroup(ctx context.Context, params GetClusterGroupRequestsForGroupParams) (r []ClusterGroupRequestResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetClusterGroupUsers implements getClusterGroupUsers operation.
+//
+// Retrieve the users that are a member of the cluster group.
+//
+// GET /cluster-groups/{id}/users
+func (UnimplementedHandler) GetClusterGroupUsers(ctx context.Context, params GetClusterGroupUsersParams) (r []UserResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // GetConfig implements getConfig operation.
 //
 // Retrieve the current system configuration.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // GET /system-config
-func (UnimplementedHandler) GetConfig(ctx context.Context) (r *SystemConfigDto, _ error) {
+func (UnimplementedHandler) GetConfig(ctx context.Context) (r *AdminConfigDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -840,8 +1021,10 @@ func (UnimplementedHandler) GetConfig(ctx context.Context) (r *SystemConfigDto, 
 //
 // Retrieve the default values for the system configuration.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // GET /system-config/defaults
-func (UnimplementedHandler) GetConfigDefaults(ctx context.Context) (r *SystemConfigDto, _ error) {
+func (UnimplementedHandler) GetConfigDefaults(ctx context.Context) (r *AdminConfigDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -1031,6 +1214,8 @@ func (UnimplementedHandler) GetNotification(ctx context.Context, params GetNotif
 //
 // Retrieve a preview of the provided email template.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // POST /admin/notifications/templates/{name}
 func (UnimplementedHandler) GetNotificationTemplateAdmin(ctx context.Context, req *TemplateDto, params GetNotificationTemplateAdminParams) (r *TemplateResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
@@ -1051,6 +1236,15 @@ func (UnimplementedHandler) GetNotifications(ctx context.Context, params GetNoti
 //
 // GET /partners
 func (UnimplementedHandler) GetPartners(ctx context.Context, params GetPartnersParams) (r []PartnerResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetPasskey implements getPasskey operation.
+//
+// Retrieve a passkey by its ID. The current user must own this passkey.
+//
+// GET /passkeys/{id}
+func (UnimplementedHandler) GetPasskey(ctx context.Context, params GetPasskeyParams) (r *PasskeyResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -1096,6 +1290,24 @@ func (UnimplementedHandler) GetPlugin(ctx context.Context, params GetPluginParam
 //
 // GET /users/{id}/profile-image
 func (UnimplementedHandler) GetProfileImage(ctx context.Context, params GetProfileImageParams) (r GetProfileImageOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetPublicConfig implements getPublicConfig operation.
+//
+// Retrieve the system configuration properties that are visible to everyone.
+//
+// GET /public/config
+func (UnimplementedHandler) GetPublicConfig(ctx context.Context) (r *PublicConfigDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetPublicConfigDefaults implements getPublicConfigDefaults operation.
+//
+// Retrieve the default value of the configuration properties that are visible to everyone.
+//
+// GET /public/config/defaults
+func (UnimplementedHandler) GetPublicConfigDefaults(ctx context.Context) (r *PublicConfigDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -1169,6 +1381,8 @@ func (UnimplementedHandler) GetSegment(ctx context.Context, params GetSegmentPar
 //
 // Retrieve the current server configuration.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // GET /server/config
 func (UnimplementedHandler) GetServerConfig(ctx context.Context) (r *ServerConfigDto, _ error) {
 	return r, ht.ErrNotImplemented
@@ -1177,6 +1391,8 @@ func (UnimplementedHandler) GetServerConfig(ctx context.Context) (r *ServerConfi
 // GetServerFeatures implements getServerFeatures operation.
 //
 // Retrieve available features supported by this server.
+//
+// Deprecated: schema marks this operation as deprecated.
 //
 // GET /server/features
 func (UnimplementedHandler) GetServerFeatures(ctx context.Context) (r *ServerFeaturesDto, _ error) {
@@ -1249,6 +1465,8 @@ func (UnimplementedHandler) GetStorage(ctx context.Context) (r *ServerStorageRes
 // GetStorageTemplateOptions implements getStorageTemplateOptions operation.
 //
 // Retrieve exemplary storage template options.
+//
+// Deprecated: schema marks this operation as deprecated.
 //
 // GET /system-config/storage-template-options
 func (UnimplementedHandler) GetStorageTemplateOptions(ctx context.Context) (r *SystemConfigTemplateStorageOptionDto, _ error) {
@@ -1346,6 +1564,24 @@ func (UnimplementedHandler) GetUserCalendarHeatmapAdmin(ctx context.Context, par
 	return r, ht.ErrNotImplemented
 }
 
+// GetUserConfig implements getUserConfig operation.
+//
+// Retrieve the system configuration properties that are visible to logged in users.
+//
+// GET /config
+func (UnimplementedHandler) GetUserConfig(ctx context.Context) (r *UserConfigDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetUserConfigDefaults implements getUserConfigDefaults operation.
+//
+// Retrieve the default value of the configuration properties that are visible to logged in users.
+//
+// GET /config/defaults
+func (UnimplementedHandler) GetUserConfigDefaults(ctx context.Context) (r *UserConfigDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // GetUserLicense implements getUserLicense operation.
 //
 // Retrieve information about whether the current user has a registered product key.
@@ -1388,6 +1624,15 @@ func (UnimplementedHandler) GetUserSessionsAdmin(ctx context.Context, params Get
 //
 // GET /admin/users/{id}/statistics
 func (UnimplementedHandler) GetUserStatisticsAdmin(ctx context.Context, params GetUserStatisticsAdminParams) (r *AssetStatsResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetUsersForPeople implements getUsersForPeople operation.
+//
+// Retrieve a list of users and the people to which they have been given access.
+//
+// GET /people/users
+func (UnimplementedHandler) GetUsersForPeople(ctx context.Context, params GetUsersForPeopleParams) (r PersonUsersResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -1452,6 +1697,15 @@ func (UnimplementedHandler) GetWorkflowLogs(ctx context.Context, params GetWorkf
 // GET /workflows/triggers
 func (UnimplementedHandler) GetWorkflowTriggers(ctx context.Context) (r []WorkflowTriggerResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
+}
+
+// LeaveClusterGroup implements leaveClusterGroup operation.
+//
+// Move the current user into a new cluster group of their own.
+//
+// POST /cluster-groups/{id}/leave
+func (UnimplementedHandler) LeaveClusterGroup(ctx context.Context, params LeaveClusterGroupParams) error {
+	return ht.ErrNotImplemented
 }
 
 // LinkOAuthAccount implements linkOAuthAccount operation.
@@ -1536,12 +1790,26 @@ func (UnimplementedHandler) MemoriesStatistics(ctx context.Context, params Memor
 	return r, ht.ErrNotImplemented
 }
 
-// MergePerson implements mergePerson operation.
+// MergePeople implements mergePeople operation.
+//
+// Merge an ordered list of people together into a single person. The final name and birth date are
+// always the first defined value, following the order. Also automatically merges people for other
+// users in the cluster group, skipping people that would result in overriding a previously set name or
+// birth date.
+//
+// POST /people/merge
+func (UnimplementedHandler) MergePeople(ctx context.Context, req *MergePersonDto) (r []BulkIdResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// MergePersonLegacy implements mergePersonLegacy operation.
 //
 // Merge a list of people into the person specified in the path parameter.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // POST /people/{id}/merge
-func (UnimplementedHandler) MergePerson(ctx context.Context, req *MergePersonDto, params MergePersonParams) (r []BulkIdResponseDto, _ error) {
+func (UnimplementedHandler) MergePersonLegacy(ctx context.Context, req *MergePersonDto, params MergePersonLegacyParams) (r []BulkIdResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -1560,6 +1828,33 @@ func (UnimplementedHandler) PingServer(ctx context.Context) (r *ServerPingRespon
 //
 // GET /assets/{id}/video/playback
 func (UnimplementedHandler) PlayAssetVideo(ctx context.Context, params PlayAssetVideoParams) (r PlayAssetVideoOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// PreviewNotificationTemplateAdmin implements previewNotificationTemplateAdmin operation.
+//
+// Render the provided email template as an HTML document.
+//
+// POST /admin/notifications/templates/{name}/preview
+func (UnimplementedHandler) PreviewNotificationTemplateAdmin(ctx context.Context, req *TemplateDto, params PreviewNotificationTemplateAdminParams) (r PreviewNotificationTemplateAdminOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// PreviewStorageTemplate implements previewStorageTemplate operation.
+//
+// Render an example path from the provided storage template.
+//
+// POST /admin/config/storage-template/preview
+func (UnimplementedHandler) PreviewStorageTemplate(ctx context.Context, req *StorageTemplatePreviewDto) (r *StorageTemplatePreviewResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// QueryTagsForAssets implements queryTagsForAssets operation.
+//
+// Retrieve all tags associated with the specified assets.
+//
+// POST /tags/assets/search
+func (UnimplementedHandler) QueryTagsForAssets(ctx context.Context, req *TagsForAssetsDto) (r []TagsForAssetsResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -1664,6 +1959,15 @@ func (UnimplementedHandler) RemoveUserFromAlbum(ctx context.Context, params Remo
 	return ht.ErrNotImplemented
 }
 
+// RemoveUsersFromPeople implements removeUsersFromPeople operation.
+//
+// Remove user access to people.
+//
+// DELETE /people/users
+func (UnimplementedHandler) RemoveUsersFromPeople(ctx context.Context, req PersonUsersDeleteDto) error {
+	return ht.ErrNotImplemented
+}
+
 // ResetPinCode implements resetPinCode operation.
 //
 // Reset the pin code for the current user by providing the account password.
@@ -1718,6 +2022,16 @@ func (UnimplementedHandler) ReverseGeocode(ctx context.Context, params ReverseGe
 	return r, ht.ErrNotImplemented
 }
 
+// RotateApiKey implements rotateApiKey operation.
+//
+// Generates a new secret for an API key, immediately invalidating the previous one. The current user
+// must own this API key.
+//
+// POST /api-keys/{id}/rotate
+func (UnimplementedHandler) RotateApiKey(ctx context.Context, params RotateApiKeyParams) (r *ApiKeyCreateResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // RunAssetJobs implements runAssetJobs operation.
 //
 // Run a specific job on a set of assets.
@@ -1748,6 +2062,15 @@ func (UnimplementedHandler) ScanLibrary(ctx context.Context, params ScanLibraryP
 	return ht.ErrNotImplemented
 }
 
+// SearchAssetFiles implements searchAssetFiles operation.
+//
+// Returns all matching asset files.
+//
+// GET /asset-files
+func (UnimplementedHandler) SearchAssetFiles(ctx context.Context, params SearchAssetFilesParams) (r []AssetFileResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // SearchAssetStatistics implements searchAssetStatistics operation.
 //
 // Retrieve statistical data about assets based on search criteria, such as the total matching count.
@@ -1770,6 +2093,8 @@ func (UnimplementedHandler) SearchAssets(ctx context.Context, req *MetadataSearc
 //
 // Search for assets that are considered large based on specified criteria.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // POST /search/large-assets
 func (UnimplementedHandler) SearchLargeAssets(ctx context.Context, params SearchLargeAssetsParams) (r []AssetResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
@@ -1782,6 +2107,15 @@ func (UnimplementedHandler) SearchLargeAssets(ctx context.Context, params Search
 //
 // GET /memories
 func (UnimplementedHandler) SearchMemories(ctx context.Context, params SearchMemoriesParams) (r []MemoryResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// SearchPasskeys implements searchPasskeys operation.
+//
+// Search the passkeys of the current user.
+//
+// GET /passkeys
+func (UnimplementedHandler) SearchPasskeys(ctx context.Context, params SearchPasskeysParams) (r []PasskeyResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -1894,12 +2228,21 @@ func (UnimplementedHandler) SendSyncAck(ctx context.Context, req *SyncAckSetDto)
 	return ht.ErrNotImplemented
 }
 
+// SendTestAppriseAdmin implements sendTestAppriseAdmin operation.
+//
+// Check that the Apprise API server can be reached with the provided login, without sending anything.
+//
+// POST /admin/notifications/test-apprise
+func (UnimplementedHandler) SendTestAppriseAdmin(ctx context.Context, req *AdminConfigAppriseDto) error {
+	return ht.ErrNotImplemented
+}
+
 // SendTestEmailAdmin implements sendTestEmailAdmin operation.
 //
 // Send a test email using the provided SMTP configuration.
 //
 // POST /admin/notifications/test-email
-func (UnimplementedHandler) SendTestEmailAdmin(ctx context.Context, req *SystemConfigSmtpDto) (r *TestEmailResponseDto, _ error) {
+func (UnimplementedHandler) SendTestEmailAdmin(ctx context.Context, req *AdminConfigSmtpDto) (r *TestEmailResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -1966,6 +2309,15 @@ func (UnimplementedHandler) SignUpAdmin(ctx context.Context, req *SignUpDto) (r 
 	return r, ht.ErrNotImplemented
 }
 
+// StartAuthentication implements startAuthentication operation.
+//
+// Generate the options used by the browser to sign in with a passkey.
+//
+// POST /passkeys/authentication/start
+func (UnimplementedHandler) StartAuthentication(ctx context.Context) (r PasskeyAuthenticationOptionsDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // StartDatabaseRestoreFlow implements startDatabaseRestoreFlow operation.
 //
 // Put Immich into maintenance mode to restore a backup (Immich must not be configured).
@@ -1981,6 +2333,15 @@ func (UnimplementedHandler) StartDatabaseRestoreFlow(ctx context.Context) error 
 //
 // POST /oauth/authorize
 func (UnimplementedHandler) StartOAuth(ctx context.Context, req *OAuthConfigDto) (r *OAuthAuthorizeResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// StartRegistration implements startRegistration operation.
+//
+// Generate the options used by the browser to create a new passkey for the current user.
+//
+// POST /passkeys/registration/start
+func (UnimplementedHandler) StartRegistration(ctx context.Context) (r PasskeyRegistrationOptionsDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -2029,6 +2390,15 @@ func (UnimplementedHandler) UntagAssets(ctx context.Context, req *BulkIdsDto, pa
 	return r, ht.ErrNotImplemented
 }
 
+// UpdateAdminConfig implements updateAdminConfig operation.
+//
+// Update the system configuration with a new system configuration.
+//
+// PUT /admin/config
+func (UnimplementedHandler) UpdateAdminConfig(ctx context.Context, req *AdminConfigDto) (r *AdminConfigDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // UpdateAdminOnboarding implements updateAdminOnboarding operation.
 //
 // Update the admin onboarding status.
@@ -2062,9 +2432,7 @@ func (UnimplementedHandler) UpdateAlbumUser(ctx context.Context, req *UpdateAlbu
 //
 // Updates the name and permissions of an API key by its ID. The current user must own this API key.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /api-keys/{id}
+// PATCH /api-keys/{id}
 func (UnimplementedHandler) UpdateApiKey(ctx context.Context, req *ApiKeyUpdateDto, params UpdateApiKeyParams) (r *ApiKeyResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2073,9 +2441,7 @@ func (UnimplementedHandler) UpdateApiKey(ctx context.Context, req *ApiKeyUpdateD
 //
 // Update information of a specific asset.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /assets/{id}
+// PATCH /assets/{id}
 func (UnimplementedHandler) UpdateAsset(ctx context.Context, req *UpdateAssetDto, params UpdateAssetParams) (r *AssetResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2093,9 +2459,7 @@ func (UnimplementedHandler) UpdateAssetMetadata(ctx context.Context, req *AssetM
 //
 // Updates multiple assets at the same time.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /assets
+// PATCH /assets
 func (UnimplementedHandler) UpdateAssets(ctx context.Context, req *AssetBulkUpdateDto) error {
 	return ht.ErrNotImplemented
 }
@@ -2113,8 +2477,10 @@ func (UnimplementedHandler) UpdateBulkAssetMetadata(ctx context.Context, req *As
 //
 // Update the system configuration with a new system configuration.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // PUT /system-config
-func (UnimplementedHandler) UpdateConfig(ctx context.Context, req *SystemConfigDto) (r *SystemConfigDto, _ error) {
+func (UnimplementedHandler) UpdateConfig(ctx context.Context, req *AdminConfigDto) (r *AdminConfigDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -2122,9 +2488,7 @@ func (UnimplementedHandler) UpdateConfig(ctx context.Context, req *SystemConfigD
 //
 // Update an existing external library.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /libraries/{id}
+// PATCH /libraries/{id}
 func (UnimplementedHandler) UpdateLibrary(ctx context.Context, req *UpdateLibraryDto, params UpdateLibraryParams) (r *LibraryResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2133,9 +2497,7 @@ func (UnimplementedHandler) UpdateLibrary(ctx context.Context, req *UpdateLibrar
 //
 // Update an existing memory by its ID.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /memories/{id}
+// PATCH /memories/{id}
 func (UnimplementedHandler) UpdateMemory(ctx context.Context, req *MemoryUpdateDto, params UpdateMemoryParams) (r *MemoryResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2144,9 +2506,7 @@ func (UnimplementedHandler) UpdateMemory(ctx context.Context, req *MemoryUpdateD
 //
 // Update the preferences of the current user.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /users/me/preferences
+// PATCH /users/me/preferences
 func (UnimplementedHandler) UpdateMyPreferences(ctx context.Context, req *UserPreferencesUpdateDto) (r *UserPreferencesResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2155,9 +2515,7 @@ func (UnimplementedHandler) UpdateMyPreferences(ctx context.Context, req *UserPr
 //
 // Update the current user making the API request.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /users/me
+// PATCH /users/me
 func (UnimplementedHandler) UpdateMyUser(ctx context.Context, req *UserUpdateMeDto) (r *UserAdminResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2189,6 +2547,15 @@ func (UnimplementedHandler) UpdatePartner(ctx context.Context, req *PartnerUpdat
 	return r, ht.ErrNotImplemented
 }
 
+// UpdatePasskey implements updatePasskey operation.
+//
+// Update the name of a passkey by its ID. The current user must own this passkey.
+//
+// PATCH /passkeys/{id}
+func (UnimplementedHandler) UpdatePasskey(ctx context.Context, req *PasskeyUpdateDto, params UpdatePasskeyParams) (r *PasskeyResponseDto, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // UpdatePeople implements updatePeople operation.
 //
 // Bulk update multiple people at once.
@@ -2202,9 +2569,7 @@ func (UnimplementedHandler) UpdatePeople(ctx context.Context, req *PeopleUpdateD
 //
 // Update an individual person.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /people/{id}
+// PATCH /people/{id}
 func (UnimplementedHandler) UpdatePerson(ctx context.Context, req *PersonUpdateDto, params UpdatePersonParams) (r *PersonResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2222,9 +2587,7 @@ func (UnimplementedHandler) UpdateQueue(ctx context.Context, req *QueueUpdateDto
 //
 // Update a specific session identified by id.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /sessions/{id}
+// PATCH /sessions/{id}
 func (UnimplementedHandler) UpdateSession(ctx context.Context, req *SessionUpdateDto, params UpdateSessionParams) (r *SessionResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2242,9 +2605,7 @@ func (UnimplementedHandler) UpdateSharedLink(ctx context.Context, req *SharedLin
 //
 // Update an existing stack by its ID.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /stacks/{id}
+// PATCH /stacks/{id}
 func (UnimplementedHandler) UpdateStack(ctx context.Context, req *StackUpdateDto, params UpdateStackParams) (r *StackResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2253,9 +2614,7 @@ func (UnimplementedHandler) UpdateStack(ctx context.Context, req *StackUpdateDto
 //
 // Update an existing tag identified by its ID.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /tags/{id}
+// PATCH /tags/{id}
 func (UnimplementedHandler) UpdateTag(ctx context.Context, req *TagUpdateDto, params UpdateTagParams) (r *TagResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2264,9 +2623,7 @@ func (UnimplementedHandler) UpdateTag(ctx context.Context, req *TagUpdateDto, pa
 //
 // Update an existing user.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /admin/users/{id}
+// PATCH /admin/users/{id}
 func (UnimplementedHandler) UpdateUserAdmin(ctx context.Context, req *UserAdminUpdateDto, params UpdateUserAdminParams) (r *UserAdminResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2275,9 +2632,7 @@ func (UnimplementedHandler) UpdateUserAdmin(ctx context.Context, req *UserAdminU
 //
 // Update the preferences of a specific user.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /admin/users/{id}/preferences
+// PATCH /admin/users/{id}/preferences
 func (UnimplementedHandler) UpdateUserPreferencesAdmin(ctx context.Context, req *UserPreferencesUpdateDto, params UpdateUserPreferencesAdminParams) (r *UserPreferencesResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2287,9 +2642,7 @@ func (UnimplementedHandler) UpdateUserPreferencesAdmin(ctx context.Context, req 
 // Update the information of a specific workflow by its ID. This endpoint can be used to update the
 // workflow name, description, trigger type, filters and actions order, etc.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /workflows/{id}
+// PATCH /workflows/{id}
 func (UnimplementedHandler) UpdateWorkflow(ctx context.Context, req *WorkflowUpdateDto, params UpdateWorkflowParams) (r *WorkflowResponseDto, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -2309,6 +2662,15 @@ func (UnimplementedHandler) UploadAsset(ctx context.Context, req *AssetMediaCrea
 //
 // POST /admin/database-backups/upload
 func (UnimplementedHandler) UploadDatabaseBackup(ctx context.Context, req *DatabaseBackupUploadDtoMultipart) error {
+	return ht.ErrNotImplemented
+}
+
+// UpsertPeopleUsers implements upsertPeopleUsers operation.
+//
+// Give users access to people.
+//
+// PUT /people/users
+func (UnimplementedHandler) UpsertPeopleUsers(ctx context.Context, req *PeopleUsersUpsertDto) error {
 	return ht.ErrNotImplemented
 }
 

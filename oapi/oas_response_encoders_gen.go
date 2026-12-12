@@ -11,6 +11,12 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
+func encodeAcceptClusterGroupRequestResponse(response *AcceptClusterGroupRequestNoContent, w http.ResponseWriter, span trace.Span) error {
+	w.WriteHeader(204)
+
+	return nil
+}
+
 func encodeAddAssetsToAlbumResponse(response []BulkIdResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
@@ -101,6 +107,19 @@ func encodeBulkTagAssetsResponse(response *TagBulkAssetsResponseDto, w http.Resp
 	return nil
 }
 
+func encodeBulkUntagAssetsResponse(response *TagBulkAssetsResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeChangePasswordResponse(response *UserAdminResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
@@ -129,6 +148,12 @@ func encodeCheckBulkUploadResponse(response *AssetBulkUploadCheckResponseDto, w 
 	if _, err := e.WriteTo(w); err != nil {
 		return errors.Wrap(err, "write")
 	}
+
+	return nil
+}
+
+func encodeClusterGroupRegeneratePeopleResponse(response *ClusterGroupRegeneratePeopleNoContent, w http.ResponseWriter, span trace.Span) error {
+	w.WriteHeader(204)
 
 	return nil
 }
@@ -168,6 +193,32 @@ func encodeCreateAlbumResponse(response *AlbumResponseDto, w http.ResponseWriter
 func encodeCreateApiKeyResponse(response *ApiKeyCreateResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeCreateAuthCodeResponse(response *AuthCodeResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(201)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeCreateClusterGroupRequestResponse(response *ClusterGroupRequestResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
 
 	e := new(jx.Encoder)
 	response.Encode(e)
@@ -230,19 +281,6 @@ func encodeCreateNotificationResponse(response *NotificationDto, w http.Response
 }
 
 func encodeCreatePartnerResponse(response *PartnerResponseDto, w http.ResponseWriter, span trace.Span) error {
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.WriteHeader(201)
-
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
-	}
-
-	return nil
-}
-
-func encodeCreatePartnerDeprecatedResponse(response *PartnerResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
 
@@ -383,6 +421,12 @@ func encodeDeleteApiKeyResponse(response *DeleteApiKeyNoContent, w http.Response
 	return nil
 }
 
+func encodeDeleteAssetFileResponse(response *DeleteAssetFileNoContent, w http.ResponseWriter, span trace.Span) error {
+	w.WriteHeader(204)
+
+	return nil
+}
+
 func encodeDeleteAssetMetadataResponse(response *DeleteAssetMetadataNoContent, w http.ResponseWriter, span trace.Span) error {
 	w.WriteHeader(204)
 
@@ -396,6 +440,12 @@ func encodeDeleteAssetsResponse(response *DeleteAssetsNoContent, w http.Response
 }
 
 func encodeDeleteBulkAssetMetadataResponse(response *DeleteBulkAssetMetadataNoContent, w http.ResponseWriter, span trace.Span) error {
+	w.WriteHeader(204)
+
+	return nil
+}
+
+func encodeDeleteClusterGroupRequestResponse(response *DeleteClusterGroupRequestNoContent, w http.ResponseWriter, span trace.Span) error {
 	w.WriteHeader(204)
 
 	return nil
@@ -450,6 +500,12 @@ func encodeDeleteNotificationResponse(response *DeleteNotificationNoContent, w h
 }
 
 func encodeDeleteNotificationsResponse(response *DeleteNotificationsNoContent, w http.ResponseWriter, span trace.Span) error {
+	w.WriteHeader(204)
+
+	return nil
+}
+
+func encodeDeletePasskeyResponse(response *DeletePasskeyNoContent, w http.ResponseWriter, span trace.Span) error {
 	w.WriteHeader(204)
 
 	return nil
@@ -583,6 +639,21 @@ func encodeDownloadAssetResponse(response DownloadAssetOK, w http.ResponseWriter
 	return nil
 }
 
+func encodeDownloadAssetFileResponse(response DownloadAssetFileOK, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/octet-stream")
+	w.WriteHeader(200)
+
+	writer := w
+	if closer, ok := response.Data.(io.Closer); ok {
+		defer closer.Close()
+	}
+	if _, err := io.Copy(writer, response); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeDownloadDatabaseBackupResponse(response DownloadDatabaseBackupOK, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/octet-stream")
 	w.WriteHeader(200)
@@ -623,7 +694,46 @@ func encodeEndSessionResponse(response *EndSessionNoContent, w http.ResponseWrit
 	return nil
 }
 
+func encodeExchangeAuthCodeResponse(response *LoginResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(201)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeFinishAuthenticationResponse(response *LoginResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(201)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeFinishOAuthResponse(response *LoginResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(201)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeFinishRegistrationResponse(response *PasskeyResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
 
@@ -679,7 +789,63 @@ func encodeGetActivityStatisticsResponse(response *ActivityStatisticsResponseDto
 	return nil
 }
 
+func encodeGetAdminConfigResponse(response *AdminConfigDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeGetAdminConfigDefaultsResponse(response *AdminConfigDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeGetAdminConfigFieldsResponse(response []AdminConfigFieldDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	e.ArrStart()
+	for _, elem := range response {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeGetAdminOnboardingResponse(response *AdminOnboardingUpdateDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeGetAdminStorageTemplateOptionsResponse(response *StorageTemplateOptionsResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -859,6 +1025,19 @@ func encodeGetApkLinksResponse(response *ServerApkLinksDto, w http.ResponseWrite
 	return nil
 }
 
+func encodeGetAppriseTagsResponse(response *AppriseTagsResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeGetAssetDuplicatesResponse(response []DuplicateResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
@@ -869,6 +1048,19 @@ func encodeGetAssetDuplicatesResponse(response []DuplicateResponseDto, w http.Re
 		elem.Encode(e)
 	}
 	e.ArrEnd()
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeGetAssetFileResponse(response *AssetFileResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
 	if _, err := e.WriteTo(w); err != nil {
 		return errors.Wrap(err, "write")
 	}
@@ -996,7 +1188,58 @@ func encodeGetAuthStatusResponse(response *AuthStatusResponseDto, w http.Respons
 	return nil
 }
 
-func encodeGetConfigResponse(response *SystemConfigDto, w http.ResponseWriter, span trace.Span) error {
+func encodeGetClusterGroupRequestsResponse(response []ClusterGroupRequestResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	e.ArrStart()
+	for _, elem := range response {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeGetClusterGroupRequestsForGroupResponse(response []ClusterGroupRequestResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	e.ArrStart()
+	for _, elem := range response {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeGetClusterGroupUsersResponse(response []UserResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	e.ArrStart()
+	for _, elem := range response {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeGetConfigResponse(response *AdminConfigDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -1009,7 +1252,7 @@ func encodeGetConfigResponse(response *SystemConfigDto, w http.ResponseWriter, s
 	return nil
 }
 
-func encodeGetConfigDefaultsResponse(response *SystemConfigDto, w http.ResponseWriter, span trace.Span) error {
+func encodeGetConfigDefaultsResponse(response *AdminConfigDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -1349,6 +1592,19 @@ func encodeGetPartnersResponse(response []PartnerResponseDto, w http.ResponseWri
 	return nil
 }
 
+func encodeGetPasskeyResponse(response *PasskeyResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeGetPersonResponse(response *PersonResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
@@ -1412,6 +1668,32 @@ func encodeGetProfileImageResponse(response GetProfileImageOK, w http.ResponseWr
 		defer closer.Close()
 	}
 	if _, err := io.Copy(writer, response); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeGetPublicConfigResponse(response *PublicConfigDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeGetPublicConfigDefaultsResponse(response *PublicConfigDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
 		return errors.Wrap(err, "write")
 	}
 
@@ -1803,6 +2085,32 @@ func encodeGetUserCalendarHeatmapAdminResponse(response *CalendarHeatmapResponse
 	return nil
 }
 
+func encodeGetUserConfigResponse(response *UserConfigDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeGetUserConfigDefaultsResponse(response *UserConfigDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeGetUserLicenseResponse(response *UserLicense, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
@@ -1860,6 +2168,19 @@ func encodeGetUserSessionsAdminResponse(response []SessionResponseDto, w http.Re
 }
 
 func encodeGetUserStatisticsAdminResponse(response *AssetStatsResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeGetUsersForPeopleResponse(response PersonUsersResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -1975,6 +2296,12 @@ func encodeGetWorkflowTriggersResponse(response []WorkflowTriggerResponseDto, w 
 	return nil
 }
 
+func encodeLeaveClusterGroupResponse(response *LeaveClusterGroupNoContent, w http.ResponseWriter, span trace.Span) error {
+	w.WriteHeader(204)
+
+	return nil
+}
+
 func encodeLinkOAuthAccountResponse(response *UserAdminResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
@@ -2071,7 +2398,24 @@ func encodeMemoriesStatisticsResponse(response *MemoryStatisticsResponseDto, w h
 	return nil
 }
 
-func encodeMergePersonResponse(response []BulkIdResponseDto, w http.ResponseWriter, span trace.Span) error {
+func encodeMergePeopleResponse(response []BulkIdResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	e.ArrStart()
+	for _, elem := range response {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeMergePersonLegacyResponse(response []BulkIdResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -2110,6 +2454,51 @@ func encodePlayAssetVideoResponse(response PlayAssetVideoOK, w http.ResponseWrit
 		defer closer.Close()
 	}
 	if _, err := io.Copy(writer, response); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodePreviewNotificationTemplateAdminResponse(response PreviewNotificationTemplateAdminOK, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(200)
+
+	writer := w
+	if closer, ok := response.Data.(io.Closer); ok {
+		defer closer.Close()
+	}
+	if _, err := io.Copy(writer, response); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodePreviewStorageTemplateResponse(response *StorageTemplatePreviewResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeQueryTagsForAssetsResponse(response []TagsForAssetsResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	e.ArrStart()
+	for _, elem := range response {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+	if _, err := e.WriteTo(w); err != nil {
 		return errors.Wrap(err, "write")
 	}
 
@@ -2233,6 +2622,12 @@ func encodeRemoveUserFromAlbumResponse(response *RemoveUserFromAlbumNoContent, w
 	return nil
 }
 
+func encodeRemoveUsersFromPeopleResponse(response *RemoveUsersFromPeopleOK, w http.ResponseWriter, span trace.Span) error {
+	w.WriteHeader(200)
+
+	return nil
+}
+
 func encodeResetPinCodeResponse(response *ResetPinCodeNoContent, w http.ResponseWriter, span trace.Span) error {
 	w.WriteHeader(204)
 
@@ -2312,6 +2707,19 @@ func encodeReverseGeocodeResponse(response []MapReverseGeocodeResponseDto, w htt
 	return nil
 }
 
+func encodeRotateApiKeyResponse(response *ApiKeyCreateResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(201)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeRunAssetJobsResponse(response *RunAssetJobsNoContent, w http.ResponseWriter, span trace.Span) error {
 	w.WriteHeader(204)
 
@@ -2333,6 +2741,23 @@ func encodeRunQueueCommandLegacyResponse(response *QueueResponseLegacyDto, w htt
 
 func encodeScanLibraryResponse(response *ScanLibraryNoContent, w http.ResponseWriter, span trace.Span) error {
 	w.WriteHeader(204)
+
+	return nil
+}
+
+func encodeSearchAssetFilesResponse(response []AssetFileResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	e.ArrStart()
+	for _, elem := range response {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
 
 	return nil
 }
@@ -2381,6 +2806,23 @@ func encodeSearchLargeAssetsResponse(response []AssetResponseDto, w http.Respons
 }
 
 func encodeSearchMemoriesResponse(response []MemoryResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	e.ArrStart()
+	for _, elem := range response {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeSearchPasskeysResponse(response []PasskeyResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -2586,6 +3028,12 @@ func encodeSendSyncAckResponse(response *SendSyncAckNoContent, w http.ResponseWr
 	return nil
 }
 
+func encodeSendTestAppriseAdminResponse(response *SendTestAppriseAdminNoContent, w http.ResponseWriter, span trace.Span) error {
+	w.WriteHeader(204)
+
+	return nil
+}
+
 func encodeSendTestEmailAdminResponse(response *TestEmailResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
@@ -2676,6 +3124,19 @@ func encodeSignUpAdminResponse(response *UserAdminResponseDto, w http.ResponseWr
 	return nil
 }
 
+func encodeStartAuthenticationResponse(response PasskeyAuthenticationOptionsDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeStartDatabaseRestoreFlowResponse(response *StartDatabaseRestoreFlowCreated, w http.ResponseWriter, span trace.Span) error {
 	w.WriteHeader(201)
 
@@ -2685,6 +3146,19 @@ func encodeStartDatabaseRestoreFlowResponse(response *StartDatabaseRestoreFlowCr
 func encodeStartOAuthResponse(response *OAuthAuthorizeResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeStartRegistrationResponse(response PasskeyRegistrationOptionsDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
 
 	e := new(jx.Encoder)
 	response.Encode(e)
@@ -2747,6 +3221,19 @@ func encodeUntagAssetsResponse(response []BulkIdResponseDto, w http.ResponseWrit
 		elem.Encode(e)
 	}
 	e.ArrEnd()
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeUpdateAdminConfigResponse(response *AdminConfigDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
 	if _, err := e.WriteTo(w); err != nil {
 		return errors.Wrap(err, "write")
 	}
@@ -2845,7 +3332,7 @@ func encodeUpdateBulkAssetMetadataResponse(response []AssetMetadataBulkResponseD
 	return nil
 }
 
-func encodeUpdateConfigResponse(response *SystemConfigDto, w http.ResponseWriter, span trace.Span) error {
+func encodeUpdateConfigResponse(response *AdminConfigDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -2930,6 +3417,19 @@ func encodeUpdateNotificationsResponse(response *UpdateNotificationsNoContent, w
 }
 
 func encodeUpdatePartnerResponse(response *PartnerResponseDto, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeUpdatePasskeyResponse(response *PasskeyResponseDto, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -3109,6 +3609,12 @@ func encodeUploadAssetResponse(response UploadAssetRes, w http.ResponseWriter, s
 
 func encodeUploadDatabaseBackupResponse(response *UploadDatabaseBackupCreated, w http.ResponseWriter, span trace.Span) error {
 	w.WriteHeader(201)
+
+	return nil
+}
+
+func encodeUpsertPeopleUsersResponse(response *UpsertPeopleUsersOK, w http.ResponseWriter, span trace.Span) error {
+	w.WriteHeader(200)
 
 	return nil
 }

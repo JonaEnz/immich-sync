@@ -3,10 +3,10 @@
 package oapi
 
 // setDefaults set default value of fields.
-func (s *AlbumResponseDto) setDefaults() {
+func (s *AdminConfigOAuthDto) setDefaults() {
 	{
-		val := AssetOrder("desc")
-		s.Order.SetTo(val)
+		val := string("")
+		s.AccountManagementUrl.SetTo(val)
 	}
 }
 
@@ -15,38 +15,6 @@ func (s *AlbumUserAddDto) setDefaults() {
 	{
 		val := AlbumUserRole("editor")
 		s.Role.SetTo(val)
-	}
-}
-
-// setDefaults set default value of fields.
-func (s *AlbumUserCreateDto) setDefaults() {
-	{
-		val := AlbumUserRole("editor")
-		s.Role = val
-	}
-}
-
-// setDefaults set default value of fields.
-func (s *AlbumUserResponseDto) setDefaults() {
-	{
-		val := AlbumUserRole("editor")
-		s.Role = val
-	}
-}
-
-// setDefaults set default value of fields.
-func (s *AlbumsResponse) setDefaults() {
-	{
-		val := AssetOrder("desc")
-		s.DefaultAssetOrder = val
-	}
-}
-
-// setDefaults set default value of fields.
-func (s *AlbumsUpdate) setDefaults() {
-	{
-		val := AssetOrder("desc")
-		s.DefaultAssetOrder.SetTo(val)
 	}
 }
 
@@ -155,8 +123,36 @@ func (s *ExifResponseDto) setDefaults() {
 // setDefaults set default value of fields.
 func (s *MetadataSearchDto) setDefaults() {
 	{
+		val := int(250)
+		s.Size.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *RandomSearchDto) setDefaults() {
+	{
+		val := int(250)
+		s.Size.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *SearchOrder) setDefaults() {
+	{
 		val := AssetOrder("desc")
-		s.Order.SetTo(val)
+		s.Direction.SetTo(val)
+	}
+	{
+		val := SearchOrderField("fileCreatedAt")
+		s.Field.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *ServerConfigDto) setDefaults() {
+	{
+		val := string("")
+		s.OauthAccountManagementUrl.SetTo(val)
 	}
 }
 
@@ -167,7 +163,8 @@ func (s *SharedLinkCreateDto) setDefaults() {
 		s.AllowDownload.SetTo(val)
 	}
 	{
-		s.ExpiresAt.Null = true
+		val := bool(false)
+		s.AllowUpload.SetTo(val)
 	}
 	{
 		val := bool(true)
@@ -176,17 +173,17 @@ func (s *SharedLinkCreateDto) setDefaults() {
 }
 
 // setDefaults set default value of fields.
-func (s *UpdateAlbumDto) setDefaults() {
+func (s *SmartSearchDto) setDefaults() {
 	{
-		val := AssetOrder("desc")
-		s.Order.SetTo(val)
+		val := int(100)
+		s.Size.SetTo(val)
 	}
 }
 
 // setDefaults set default value of fields.
-func (s *UpdateAlbumUserDto) setDefaults() {
+func (s *UserConfigOAuthDto) setDefaults() {
 	{
-		val := AlbumUserRole("editor")
-		s.Role = val
+		val := string("")
+		s.AccountManagementUrl.SetTo(val)
 	}
 }

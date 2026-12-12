@@ -8,6 +8,12 @@ import (
 
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// AcceptClusterGroupRequest implements acceptClusterGroupRequest operation.
+	//
+	// Join the cluster group the request was created for.
+	//
+	// POST /cluster-groups/requests/{id}/accept
+	AcceptClusterGroupRequest(ctx context.Context, params AcceptClusterGroupRequestParams) error
 	// AddAssetsToAlbum implements addAssetsToAlbum operation.
 	//
 	// Add multiple assets to a specific album by its ID.
@@ -45,6 +51,12 @@ type Handler interface {
 	//
 	// PUT /tags/assets
 	BulkTagAssets(ctx context.Context, req *TagBulkAssetsDto) (*TagBulkAssetsResponseDto, error)
+	// BulkUntagAssets implements bulkUntagAssets operation.
+	//
+	// Remove multiple tags from multiple assets in a single request.
+	//
+	// DELETE /tags/assets
+	BulkUntagAssets(ctx context.Context, req *TagBulkAssetsDto) (*TagBulkAssetsResponseDto, error)
 	// ChangePassword implements changePassword operation.
 	//
 	// Change the password of the current user.
@@ -63,6 +75,12 @@ type Handler interface {
 	//
 	// POST /assets/bulk-upload-check
 	CheckBulkUpload(ctx context.Context, req *AssetBulkUploadCheckDto) (*AssetBulkUploadCheckResponseDto, error)
+	// ClusterGroupRegeneratePeople implements clusterGroupRegeneratePeople operation.
+	//
+	// Forcefully re-run facial recognition for all faces of users in this group.
+	//
+	// POST /cluster-groups/{id}/regenerate-people
+	ClusterGroupRegeneratePeople(ctx context.Context, params ClusterGroupRegeneratePeopleParams) error
 	// CopyAsset implements copyAsset operation.
 	//
 	// Copy asset information like albums, tags, etc. from one asset to another.
@@ -87,6 +105,18 @@ type Handler interface {
 	//
 	// POST /api-keys
 	CreateApiKey(ctx context.Context, req *ApiKeyCreateDto) (*ApiKeyCreateResponseDto, error)
+	// CreateAuthCode implements createAuthCode operation.
+	//
+	// Create a one-time code that the mobile app exchanges for a session.
+	//
+	// POST /auth/code
+	CreateAuthCode(ctx context.Context, req *AuthCodeCreateDto) (*AuthCodeResponseDto, error)
+	// CreateClusterGroupRequest implements createClusterGroupRequest operation.
+	//
+	// Ask another user to join the cluster group of the current user.
+	//
+	// PUT /cluster-groups/{id}/requests
+	CreateClusterGroupRequest(ctx context.Context, req *ClusterGroupRequestCreateDto, params CreateClusterGroupRequestParams) (*ClusterGroupRequestResponseDto, error)
 	// CreateFace implements createFace operation.
 	//
 	// Create a new face that has not been discovered by facial recognition. The content of the bounding
@@ -126,14 +156,6 @@ type Handler interface {
 	//
 	// POST /partners
 	CreatePartner(ctx context.Context, req *PartnerCreateDto) (*PartnerResponseDto, error)
-	// CreatePartnerDeprecated implements createPartnerDeprecated operation.
-	//
-	// Create a new partner to share assets with.
-	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// POST /partners/{id}
-	CreatePartnerDeprecated(ctx context.Context, params CreatePartnerDeprecatedParams) (*PartnerResponseDto, error)
 	// CreatePerson implements createPerson operation.
 	//
 	// Create a new person that can have multiple faces assigned to them.
@@ -209,6 +231,12 @@ type Handler interface {
 	//
 	// DELETE /api-keys/{id}
 	DeleteApiKey(ctx context.Context, params DeleteApiKeyParams) error
+	// DeleteAssetFile implements deleteAssetFile operation.
+	//
+	// Delete a file and remove it from the database.
+	//
+	// DELETE /asset-files/{id}
+	DeleteAssetFile(ctx context.Context, params DeleteAssetFileParams) error
 	// DeleteAssetMetadata implements deleteAssetMetadata operation.
 	//
 	// Delete a specific metadata key-value pair associated with the specified asset.
@@ -227,6 +255,12 @@ type Handler interface {
 	//
 	// DELETE /assets/metadata
 	DeleteBulkAssetMetadata(ctx context.Context, req *AssetMetadataBulkDeleteDto) error
+	// DeleteClusterGroupRequest implements deleteClusterGroupRequest operation.
+	//
+	// Delete a pending request to join a cluster group.
+	//
+	// DELETE /cluster-groups/requests/{id}
+	DeleteClusterGroupRequest(ctx context.Context, params DeleteClusterGroupRequestParams) error
 	// DeleteDatabaseBackup implements deleteDatabaseBackup operation.
 	//
 	// Delete a backup by its filename.
@@ -281,18 +315,24 @@ type Handler interface {
 	//
 	// DELETE /notifications
 	DeleteNotifications(ctx context.Context, req *NotificationDeleteAllDto) error
+	// DeletePasskey implements deletePasskey operation.
+	//
+	// Delete a passkey by its ID. The current user must own this passkey.
+	//
+	// DELETE /passkeys/{id}
+	DeletePasskey(ctx context.Context, params DeletePasskeyParams) error
 	// DeletePeople implements deletePeople operation.
 	//
 	// Bulk delete a list of people at once.
 	//
 	// DELETE /people
-	DeletePeople(ctx context.Context, req *BulkIdsDto) error
+	DeletePeople(ctx context.Context, req *PeopleDeleteDto) error
 	// DeletePerson implements deletePerson operation.
 	//
 	// Delete an individual person.
 	//
 	// DELETE /people/{id}
-	DeletePerson(ctx context.Context, params DeletePersonParams) error
+	DeletePerson(ctx context.Context, req *PersonDeleteDto, params DeletePersonParams) error
 	// DeleteProfileImage implements deleteProfileImage operation.
 	//
 	// Delete the profile image of the current user.
@@ -378,6 +418,12 @@ type Handler interface {
 	//
 	// GET /assets/{id}/original
 	DownloadAsset(ctx context.Context, params DownloadAssetParams) (DownloadAssetOK, error)
+	// DownloadAssetFile implements downloadAssetFile operation.
+	//
+	// Serve the contents of a specific asset file.
+	//
+	// GET /asset-files/{id}/download
+	DownloadAssetFile(ctx context.Context, params DownloadAssetFileParams) (DownloadAssetFileOK, error)
 	// DownloadDatabaseBackup implements downloadDatabaseBackup operation.
 	//
 	// Downloads the database backup file.
@@ -402,12 +448,30 @@ type Handler interface {
 	//
 	// DELETE /assets/{id}/video/stream/{sessionId}
 	EndSession(ctx context.Context, params EndSessionParams) error
+	// ExchangeAuthCode implements exchangeAuthCode operation.
+	//
+	// Exchange a one-time code and its code verifier for a session.
+	//
+	// POST /auth/exchange
+	ExchangeAuthCode(ctx context.Context, req *AuthCodeExchangeDto) (*LoginResponseDto, error)
+	// FinishAuthentication implements finishAuthentication operation.
+	//
+	// Verify the response from the authenticator and receive a session token.
+	//
+	// POST /passkeys/authentication/finish
+	FinishAuthentication(ctx context.Context, req *PasskeyAuthenticationFinishDto) (*LoginResponseDto, error)
 	// FinishOAuth implements finishOAuth operation.
 	//
 	// Complete the OAuth authorization process by exchanging the authorization code for a session token.
 	//
 	// POST /oauth/callback
 	FinishOAuth(ctx context.Context, req *OAuthCallbackDto) (*LoginResponseDto, error)
+	// FinishRegistration implements finishRegistration operation.
+	//
+	// Verify the response from the authenticator and save the new passkey for the current user.
+	//
+	// POST /passkeys/registration/finish
+	FinishRegistration(ctx context.Context, req *PasskeyRegistrationFinishDto) (*PasskeyResponseDto, error)
 	// GetAboutInfo implements getAboutInfo operation.
 	//
 	// Retrieve a list of information about the server.
@@ -427,12 +491,37 @@ type Handler interface {
 	//
 	// GET /activities/statistics
 	GetActivityStatistics(ctx context.Context, params GetActivityStatisticsParams) (*ActivityStatisticsResponseDto, error)
+	// GetAdminConfig implements getAdminConfig operation.
+	//
+	// Retrieve admin configuration.
+	//
+	// GET /admin/config
+	GetAdminConfig(ctx context.Context) (*AdminConfigDto, error)
+	// GetAdminConfigDefaults implements getAdminConfigDefaults operation.
+	//
+	// Retrieve the default value of every system configuration property.
+	//
+	// GET /admin/config/defaults
+	GetAdminConfigDefaults(ctx context.Context) (*AdminConfigDto, error)
+	// GetAdminConfigFields implements getAdminConfigFields operation.
+	//
+	// Retrieve, for every configuration property, the effective value, every source that sets it (default,
+	// database, config file, or environment variable), and whether it can be changed.
+	//
+	// GET /admin/config/fields
+	GetAdminConfigFields(ctx context.Context) ([]AdminConfigFieldDto, error)
 	// GetAdminOnboarding implements getAdminOnboarding operation.
 	//
 	// Retrieve the current admin onboarding status.
 	//
 	// GET /system-metadata/admin-onboarding
 	GetAdminOnboarding(ctx context.Context) (*AdminOnboardingUpdateDto, error)
+	// GetAdminStorageTemplateOptions implements getAdminStorageTemplateOptions operation.
+	//
+	// Retrieve the storage template variables and the preset templates, each with an example path.
+	//
+	// GET /admin/config/storage-template
+	GetAdminStorageTemplateOptions(ctx context.Context) (*StorageTemplateOptionsResponseDto, error)
 	// GetAlbumInfo implements getAlbumInfo operation.
 	//
 	// Retrieve information about a specific album by its ID.
@@ -499,12 +588,24 @@ type Handler interface {
 	//
 	// GET /server/apk-links
 	GetApkLinks(ctx context.Context) (*ServerApkLinksDto, error)
+	// GetAppriseTags implements getAppriseTags operation.
+	//
+	// Retrieve the tags in the Apprise configuration set by the administrator.
+	//
+	// GET /notifications/apprise/tags
+	GetAppriseTags(ctx context.Context) (*AppriseTagsResponseDto, error)
 	// GetAssetDuplicates implements getAssetDuplicates operation.
 	//
 	// Retrieve a list of duplicate assets available to the authenticated user.
 	//
 	// GET /duplicates
 	GetAssetDuplicates(ctx context.Context) ([]DuplicateResponseDto, error)
+	// GetAssetFile implements getAssetFile operation.
+	//
+	// Returns metadata about a specific asset file.
+	//
+	// GET /asset-files/{id}
+	GetAssetFile(ctx context.Context, params GetAssetFileParams) (*AssetFileResponseDto, error)
 	// GetAssetInfo implements getAssetInfo operation.
 	//
 	// Retrieve detailed information about a specific asset.
@@ -555,18 +656,40 @@ type Handler interface {
 	//
 	// GET /auth/status
 	GetAuthStatus(ctx context.Context) (*AuthStatusResponseDto, error)
+	// GetClusterGroupRequests implements getClusterGroupRequests operation.
+	//
+	// Retrieve the pending requests for the current user to join a cluster group.
+	//
+	// GET /cluster-groups/requests
+	GetClusterGroupRequests(ctx context.Context) ([]ClusterGroupRequestResponseDto, error)
+	// GetClusterGroupRequestsForGroup implements getClusterGroupRequestsForGroup operation.
+	//
+	// Retrieve the pending requests for other users to join the cluster group.
+	//
+	// GET /cluster-groups/{id}/requests
+	GetClusterGroupRequestsForGroup(ctx context.Context, params GetClusterGroupRequestsForGroupParams) ([]ClusterGroupRequestResponseDto, error)
+	// GetClusterGroupUsers implements getClusterGroupUsers operation.
+	//
+	// Retrieve the users that are a member of the cluster group.
+	//
+	// GET /cluster-groups/{id}/users
+	GetClusterGroupUsers(ctx context.Context, params GetClusterGroupUsersParams) ([]UserResponseDto, error)
 	// GetConfig implements getConfig operation.
 	//
 	// Retrieve the current system configuration.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// GET /system-config
-	GetConfig(ctx context.Context) (*SystemConfigDto, error)
+	GetConfig(ctx context.Context) (*AdminConfigDto, error)
 	// GetConfigDefaults implements getConfigDefaults operation.
 	//
 	// Retrieve the default values for the system configuration.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// GET /system-config/defaults
-	GetConfigDefaults(ctx context.Context) (*SystemConfigDto, error)
+	GetConfigDefaults(ctx context.Context) (*AdminConfigDto, error)
 	// GetDownloadInfo implements getDownloadInfo operation.
 	//
 	// Retrieve information about how to request a download for the specified assets or album. The response
@@ -693,6 +816,8 @@ type Handler interface {
 	//
 	// Retrieve a preview of the provided email template.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// POST /admin/notifications/templates/{name}
 	GetNotificationTemplateAdmin(ctx context.Context, req *TemplateDto, params GetNotificationTemplateAdminParams) (*TemplateResponseDto, error)
 	// GetNotifications implements getNotifications operation.
@@ -707,6 +832,12 @@ type Handler interface {
 	//
 	// GET /partners
 	GetPartners(ctx context.Context, params GetPartnersParams) ([]PartnerResponseDto, error)
+	// GetPasskey implements getPasskey operation.
+	//
+	// Retrieve a passkey by its ID. The current user must own this passkey.
+	//
+	// GET /passkeys/{id}
+	GetPasskey(ctx context.Context, params GetPasskeyParams) (*PasskeyResponseDto, error)
 	// GetPerson implements getPerson operation.
 	//
 	// Retrieve a person by id.
@@ -737,6 +868,18 @@ type Handler interface {
 	//
 	// GET /users/{id}/profile-image
 	GetProfileImage(ctx context.Context, params GetProfileImageParams) (GetProfileImageOK, error)
+	// GetPublicConfig implements getPublicConfig operation.
+	//
+	// Retrieve the system configuration properties that are visible to everyone.
+	//
+	// GET /public/config
+	GetPublicConfig(ctx context.Context) (*PublicConfigDto, error)
+	// GetPublicConfigDefaults implements getPublicConfigDefaults operation.
+	//
+	// Retrieve the default value of the configuration properties that are visible to everyone.
+	//
+	// GET /public/config/defaults
+	GetPublicConfigDefaults(ctx context.Context) (*PublicConfigDto, error)
 	// GetQueue implements getQueue operation.
 	//
 	// Retrieves a specific queue by its name.
@@ -786,11 +929,15 @@ type Handler interface {
 	//
 	// Retrieve the current server configuration.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// GET /server/config
 	GetServerConfig(ctx context.Context) (*ServerConfigDto, error)
 	// GetServerFeatures implements getServerFeatures operation.
 	//
 	// Retrieve available features supported by this server.
+	//
+	// Deprecated: schema marks this operation as deprecated.
 	//
 	// GET /server/features
 	GetServerFeatures(ctx context.Context) (*ServerFeaturesDto, error)
@@ -839,6 +986,8 @@ type Handler interface {
 	// GetStorageTemplateOptions implements getStorageTemplateOptions operation.
 	//
 	// Retrieve exemplary storage template options.
+	//
+	// Deprecated: schema marks this operation as deprecated.
 	//
 	// GET /system-config/storage-template-options
 	GetStorageTemplateOptions(ctx context.Context) (*SystemConfigTemplateStorageOptionDto, error)
@@ -903,6 +1052,18 @@ type Handler interface {
 	//
 	// GET /admin/users/{id}/calendar-heatmap
 	GetUserCalendarHeatmapAdmin(ctx context.Context, params GetUserCalendarHeatmapAdminParams) (*CalendarHeatmapResponseDto, error)
+	// GetUserConfig implements getUserConfig operation.
+	//
+	// Retrieve the system configuration properties that are visible to logged in users.
+	//
+	// GET /config
+	GetUserConfig(ctx context.Context) (*UserConfigDto, error)
+	// GetUserConfigDefaults implements getUserConfigDefaults operation.
+	//
+	// Retrieve the default value of the configuration properties that are visible to logged in users.
+	//
+	// GET /config/defaults
+	GetUserConfigDefaults(ctx context.Context) (*UserConfigDto, error)
 	// GetUserLicense implements getUserLicense operation.
 	//
 	// Retrieve information about whether the current user has a registered product key.
@@ -933,6 +1094,12 @@ type Handler interface {
 	//
 	// GET /admin/users/{id}/statistics
 	GetUserStatisticsAdmin(ctx context.Context, params GetUserStatisticsAdminParams) (*AssetStatsResponseDto, error)
+	// GetUsersForPeople implements getUsersForPeople operation.
+	//
+	// Retrieve a list of users and the people to which they have been given access.
+	//
+	// GET /people/users
+	GetUsersForPeople(ctx context.Context, params GetUsersForPeopleParams) (PersonUsersResponseDto, error)
 	// GetVersionCheck implements getVersionCheck operation.
 	//
 	// Retrieve information about the last time the version check ran.
@@ -975,6 +1142,12 @@ type Handler interface {
 	//
 	// GET /workflows/triggers
 	GetWorkflowTriggers(ctx context.Context) ([]WorkflowTriggerResponseDto, error)
+	// LeaveClusterGroup implements leaveClusterGroup operation.
+	//
+	// Move the current user into a new cluster group of their own.
+	//
+	// POST /cluster-groups/{id}/leave
+	LeaveClusterGroup(ctx context.Context, params LeaveClusterGroupParams) error
 	// LinkOAuthAccount implements linkOAuthAccount operation.
 	//
 	// Link an OAuth account to the authenticated user.
@@ -1030,12 +1203,23 @@ type Handler interface {
 	//
 	// GET /memories/statistics
 	MemoriesStatistics(ctx context.Context, params MemoriesStatisticsParams) (*MemoryStatisticsResponseDto, error)
-	// MergePerson implements mergePerson operation.
+	// MergePeople implements mergePeople operation.
+	//
+	// Merge an ordered list of people together into a single person. The final name and birth date are
+	// always the first defined value, following the order. Also automatically merges people for other
+	// users in the cluster group, skipping people that would result in overriding a previously set name or
+	// birth date.
+	//
+	// POST /people/merge
+	MergePeople(ctx context.Context, req *MergePersonDto) ([]BulkIdResponseDto, error)
+	// MergePersonLegacy implements mergePersonLegacy operation.
 	//
 	// Merge a list of people into the person specified in the path parameter.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// POST /people/{id}/merge
-	MergePerson(ctx context.Context, req *MergePersonDto, params MergePersonParams) ([]BulkIdResponseDto, error)
+	MergePersonLegacy(ctx context.Context, req *MergePersonDto, params MergePersonLegacyParams) ([]BulkIdResponseDto, error)
 	// PingServer implements pingServer operation.
 	//
 	// Pong.
@@ -1048,6 +1232,24 @@ type Handler interface {
 	//
 	// GET /assets/{id}/video/playback
 	PlayAssetVideo(ctx context.Context, params PlayAssetVideoParams) (PlayAssetVideoOK, error)
+	// PreviewNotificationTemplateAdmin implements previewNotificationTemplateAdmin operation.
+	//
+	// Render the provided email template as an HTML document.
+	//
+	// POST /admin/notifications/templates/{name}/preview
+	PreviewNotificationTemplateAdmin(ctx context.Context, req *TemplateDto, params PreviewNotificationTemplateAdminParams) (PreviewNotificationTemplateAdminOK, error)
+	// PreviewStorageTemplate implements previewStorageTemplate operation.
+	//
+	// Render an example path from the provided storage template.
+	//
+	// POST /admin/config/storage-template/preview
+	PreviewStorageTemplate(ctx context.Context, req *StorageTemplatePreviewDto) (*StorageTemplatePreviewResponseDto, error)
+	// QueryTagsForAssets implements queryTagsForAssets operation.
+	//
+	// Retrieve all tags associated with the specified assets.
+	//
+	// POST /tags/assets/search
+	QueryTagsForAssets(ctx context.Context, req *TagsForAssetsDto) ([]TagsForAssetsResponseDto, error)
 	// ReassignFaces implements reassignFaces operation.
 	//
 	// Bulk reassign a list of faces to a different person.
@@ -1116,6 +1318,12 @@ type Handler interface {
 	//
 	// DELETE /albums/{id}/user/{userId}
 	RemoveUserFromAlbum(ctx context.Context, params RemoveUserFromAlbumParams) error
+	// RemoveUsersFromPeople implements removeUsersFromPeople operation.
+	//
+	// Remove user access to people.
+	//
+	// DELETE /people/users
+	RemoveUsersFromPeople(ctx context.Context, req PersonUsersDeleteDto) error
 	// ResetPinCode implements resetPinCode operation.
 	//
 	// Reset the pin code for the current user by providing the account password.
@@ -1152,6 +1360,13 @@ type Handler interface {
 	//
 	// GET /map/reverse-geocode
 	ReverseGeocode(ctx context.Context, params ReverseGeocodeParams) ([]MapReverseGeocodeResponseDto, error)
+	// RotateApiKey implements rotateApiKey operation.
+	//
+	// Generates a new secret for an API key, immediately invalidating the previous one. The current user
+	// must own this API key.
+	//
+	// POST /api-keys/{id}/rotate
+	RotateApiKey(ctx context.Context, params RotateApiKeyParams) (*ApiKeyCreateResponseDto, error)
 	// RunAssetJobs implements runAssetJobs operation.
 	//
 	// Run a specific job on a set of assets.
@@ -1173,6 +1388,12 @@ type Handler interface {
 	//
 	// POST /libraries/{id}/scan
 	ScanLibrary(ctx context.Context, params ScanLibraryParams) error
+	// SearchAssetFiles implements searchAssetFiles operation.
+	//
+	// Returns all matching asset files.
+	//
+	// GET /asset-files
+	SearchAssetFiles(ctx context.Context, params SearchAssetFilesParams) ([]AssetFileResponseDto, error)
 	// SearchAssetStatistics implements searchAssetStatistics operation.
 	//
 	// Retrieve statistical data about assets based on search criteria, such as the total matching count.
@@ -1189,6 +1410,8 @@ type Handler interface {
 	//
 	// Search for assets that are considered large based on specified criteria.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// POST /search/large-assets
 	SearchLargeAssets(ctx context.Context, params SearchLargeAssetsParams) ([]AssetResponseDto, error)
 	// SearchMemories implements searchMemories operation.
@@ -1198,6 +1421,12 @@ type Handler interface {
 	//
 	// GET /memories
 	SearchMemories(ctx context.Context, params SearchMemoriesParams) ([]MemoryResponseDto, error)
+	// SearchPasskeys implements searchPasskeys operation.
+	//
+	// Search the passkeys of the current user.
+	//
+	// GET /passkeys
+	SearchPasskeys(ctx context.Context, params SearchPasskeysParams) ([]PasskeyResponseDto, error)
 	// SearchPerson implements searchPerson operation.
 	//
 	// Search for people by name.
@@ -1271,12 +1500,18 @@ type Handler interface {
 	//
 	// POST /sync/ack
 	SendSyncAck(ctx context.Context, req *SyncAckSetDto) error
+	// SendTestAppriseAdmin implements sendTestAppriseAdmin operation.
+	//
+	// Check that the Apprise API server can be reached with the provided login, without sending anything.
+	//
+	// POST /admin/notifications/test-apprise
+	SendTestAppriseAdmin(ctx context.Context, req *AdminConfigAppriseDto) error
 	// SendTestEmailAdmin implements sendTestEmailAdmin operation.
 	//
 	// Send a test email using the provided SMTP configuration.
 	//
 	// POST /admin/notifications/test-email
-	SendTestEmailAdmin(ctx context.Context, req *SystemConfigSmtpDto) (*TestEmailResponseDto, error)
+	SendTestEmailAdmin(ctx context.Context, req *AdminConfigSmtpDto) (*TestEmailResponseDto, error)
 	// SetMaintenanceMode implements setMaintenanceMode operation.
 	//
 	// Put Immich into or take it out of maintenance mode.
@@ -1319,6 +1554,12 @@ type Handler interface {
 	//
 	// POST /auth/admin-sign-up
 	SignUpAdmin(ctx context.Context, req *SignUpDto) (*UserAdminResponseDto, error)
+	// StartAuthentication implements startAuthentication operation.
+	//
+	// Generate the options used by the browser to sign in with a passkey.
+	//
+	// POST /passkeys/authentication/start
+	StartAuthentication(ctx context.Context) (PasskeyAuthenticationOptionsDto, error)
 	// StartDatabaseRestoreFlow implements startDatabaseRestoreFlow operation.
 	//
 	// Put Immich into maintenance mode to restore a backup (Immich must not be configured).
@@ -1331,6 +1572,12 @@ type Handler interface {
 	//
 	// POST /oauth/authorize
 	StartOAuth(ctx context.Context, req *OAuthConfigDto) (*OAuthAuthorizeResponseDto, error)
+	// StartRegistration implements startRegistration operation.
+	//
+	// Generate the options used by the browser to create a new passkey for the current user.
+	//
+	// POST /passkeys/registration/start
+	StartRegistration(ctx context.Context) (PasskeyRegistrationOptionsDto, error)
 	// TagAssets implements tagAssets operation.
 	//
 	// Add a tag to all the specified assets.
@@ -1361,6 +1608,12 @@ type Handler interface {
 	//
 	// DELETE /tags/{id}/assets
 	UntagAssets(ctx context.Context, req *BulkIdsDto, params UntagAssetsParams) ([]BulkIdResponseDto, error)
+	// UpdateAdminConfig implements updateAdminConfig operation.
+	//
+	// Update the system configuration with a new system configuration.
+	//
+	// PUT /admin/config
+	UpdateAdminConfig(ctx context.Context, req *AdminConfigDto) (*AdminConfigDto, error)
 	// UpdateAdminOnboarding implements updateAdminOnboarding operation.
 	//
 	// Update the admin onboarding status.
@@ -1385,17 +1638,13 @@ type Handler interface {
 	//
 	// Updates the name and permissions of an API key by its ID. The current user must own this API key.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /api-keys/{id}
+	// PATCH /api-keys/{id}
 	UpdateApiKey(ctx context.Context, req *ApiKeyUpdateDto, params UpdateApiKeyParams) (*ApiKeyResponseDto, error)
 	// UpdateAsset implements updateAsset operation.
 	//
 	// Update information of a specific asset.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /assets/{id}
+	// PATCH /assets/{id}
 	UpdateAsset(ctx context.Context, req *UpdateAssetDto, params UpdateAssetParams) (*AssetResponseDto, error)
 	// UpdateAssetMetadata implements updateAssetMetadata operation.
 	//
@@ -1407,9 +1656,7 @@ type Handler interface {
 	//
 	// Updates multiple assets at the same time.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /assets
+	// PATCH /assets
 	UpdateAssets(ctx context.Context, req *AssetBulkUpdateDto) error
 	// UpdateBulkAssetMetadata implements updateBulkAssetMetadata operation.
 	//
@@ -1421,39 +1668,33 @@ type Handler interface {
 	//
 	// Update the system configuration with a new system configuration.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// PUT /system-config
-	UpdateConfig(ctx context.Context, req *SystemConfigDto) (*SystemConfigDto, error)
+	UpdateConfig(ctx context.Context, req *AdminConfigDto) (*AdminConfigDto, error)
 	// UpdateLibrary implements updateLibrary operation.
 	//
 	// Update an existing external library.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /libraries/{id}
+	// PATCH /libraries/{id}
 	UpdateLibrary(ctx context.Context, req *UpdateLibraryDto, params UpdateLibraryParams) (*LibraryResponseDto, error)
 	// UpdateMemory implements updateMemory operation.
 	//
 	// Update an existing memory by its ID.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /memories/{id}
+	// PATCH /memories/{id}
 	UpdateMemory(ctx context.Context, req *MemoryUpdateDto, params UpdateMemoryParams) (*MemoryResponseDto, error)
 	// UpdateMyPreferences implements updateMyPreferences operation.
 	//
 	// Update the preferences of the current user.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /users/me/preferences
+	// PATCH /users/me/preferences
 	UpdateMyPreferences(ctx context.Context, req *UserPreferencesUpdateDto) (*UserPreferencesResponseDto, error)
 	// UpdateMyUser implements updateMyUser operation.
 	//
 	// Update the current user making the API request.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /users/me
+	// PATCH /users/me
 	UpdateMyUser(ctx context.Context, req *UserUpdateMeDto) (*UserAdminResponseDto, error)
 	// UpdateNotification implements updateNotification operation.
 	//
@@ -1473,6 +1714,12 @@ type Handler interface {
 	//
 	// PUT /partners/{id}
 	UpdatePartner(ctx context.Context, req *PartnerUpdateDto, params UpdatePartnerParams) (*PartnerResponseDto, error)
+	// UpdatePasskey implements updatePasskey operation.
+	//
+	// Update the name of a passkey by its ID. The current user must own this passkey.
+	//
+	// PATCH /passkeys/{id}
+	UpdatePasskey(ctx context.Context, req *PasskeyUpdateDto, params UpdatePasskeyParams) (*PasskeyResponseDto, error)
 	// UpdatePeople implements updatePeople operation.
 	//
 	// Bulk update multiple people at once.
@@ -1483,9 +1730,7 @@ type Handler interface {
 	//
 	// Update an individual person.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /people/{id}
+	// PATCH /people/{id}
 	UpdatePerson(ctx context.Context, req *PersonUpdateDto, params UpdatePersonParams) (*PersonResponseDto, error)
 	// UpdateQueue implements updateQueue operation.
 	//
@@ -1497,9 +1742,7 @@ type Handler interface {
 	//
 	// Update a specific session identified by id.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /sessions/{id}
+	// PATCH /sessions/{id}
 	UpdateSession(ctx context.Context, req *SessionUpdateDto, params UpdateSessionParams) (*SessionResponseDto, error)
 	// UpdateSharedLink implements updateSharedLink operation.
 	//
@@ -1511,42 +1754,32 @@ type Handler interface {
 	//
 	// Update an existing stack by its ID.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /stacks/{id}
+	// PATCH /stacks/{id}
 	UpdateStack(ctx context.Context, req *StackUpdateDto, params UpdateStackParams) (*StackResponseDto, error)
 	// UpdateTag implements updateTag operation.
 	//
 	// Update an existing tag identified by its ID.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /tags/{id}
+	// PATCH /tags/{id}
 	UpdateTag(ctx context.Context, req *TagUpdateDto, params UpdateTagParams) (*TagResponseDto, error)
 	// UpdateUserAdmin implements updateUserAdmin operation.
 	//
 	// Update an existing user.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /admin/users/{id}
+	// PATCH /admin/users/{id}
 	UpdateUserAdmin(ctx context.Context, req *UserAdminUpdateDto, params UpdateUserAdminParams) (*UserAdminResponseDto, error)
 	// UpdateUserPreferencesAdmin implements updateUserPreferencesAdmin operation.
 	//
 	// Update the preferences of a specific user.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /admin/users/{id}/preferences
+	// PATCH /admin/users/{id}/preferences
 	UpdateUserPreferencesAdmin(ctx context.Context, req *UserPreferencesUpdateDto, params UpdateUserPreferencesAdminParams) (*UserPreferencesResponseDto, error)
 	// UpdateWorkflow implements updateWorkflow operation.
 	//
 	// Update the information of a specific workflow by its ID. This endpoint can be used to update the
 	// workflow name, description, trigger type, filters and actions order, etc.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /workflows/{id}
+	// PATCH /workflows/{id}
 	UpdateWorkflow(ctx context.Context, req *WorkflowUpdateDto, params UpdateWorkflowParams) (*WorkflowResponseDto, error)
 	// UploadAsset implements uploadAsset operation.
 	//
@@ -1560,6 +1793,12 @@ type Handler interface {
 	//
 	// POST /admin/database-backups/upload
 	UploadDatabaseBackup(ctx context.Context, req *DatabaseBackupUploadDtoMultipart) error
+	// UpsertPeopleUsers implements upsertPeopleUsers operation.
+	//
+	// Give users access to people.
+	//
+	// PUT /people/users
+	UpsertPeopleUsers(ctx context.Context, req *PeopleUsersUpsertDto) error
 	// UpsertTags implements upsertTags operation.
 	//
 	// Create or update multiple tags in a single request.

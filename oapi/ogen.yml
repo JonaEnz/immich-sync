@@ -1,2 +1,2 @@
 generator:
-  ignore_not_implemented: ["array defaults", "complex defaults", "complex anyOf"]
+  ignore_not_implemented: ["array defaults", "complex defaults", "object defaults", "complex anyOf"]

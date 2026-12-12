@@ -38,6 +38,9 @@ func (s *APIKey) SetRoles(val []string) {
 	s.Roles = val
 }
 
+// AcceptClusterGroupRequestNoContent is response for AcceptClusterGroupRequest operation.
+type AcceptClusterGroupRequestNoContent struct{}
+
 // Activity create.
 // Ref: #/components/schemas/ActivityCreateDto
 type ActivityCreateDto struct {
@@ -208,6 +211,2542 @@ func (s *AddUsersDto) SetAlbumUsers(val []AlbumUserAddDto) {
 	s.AlbumUsers = val
 }
 
+// Ref: #/components/schemas/AdminConfigAppriseDto
+type AdminConfigAppriseDto struct {
+	// Apprise configuration ID the username and password belong to.
+	ConfigId string `json:"configId"`
+	// Whether Apprise notifications are enabled.
+	Enabled bool `json:"enabled"`
+	// Apprise API password.
+	Password string `json:"password"`
+	// Request timeout in seconds.
+	Timeout int `json:"timeout"`
+	// Apprise API server URL.
+	URL string `json:"url"`
+	// Apprise API username.
+	Username string `json:"username"`
+}
+
+// GetConfigId returns the value of ConfigId.
+func (s *AdminConfigAppriseDto) GetConfigId() string {
+	return s.ConfigId
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigAppriseDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetPassword returns the value of Password.
+func (s *AdminConfigAppriseDto) GetPassword() string {
+	return s.Password
+}
+
+// GetTimeout returns the value of Timeout.
+func (s *AdminConfigAppriseDto) GetTimeout() int {
+	return s.Timeout
+}
+
+// GetURL returns the value of URL.
+func (s *AdminConfigAppriseDto) GetURL() string {
+	return s.URL
+}
+
+// GetUsername returns the value of Username.
+func (s *AdminConfigAppriseDto) GetUsername() string {
+	return s.Username
+}
+
+// SetConfigId sets the value of ConfigId.
+func (s *AdminConfigAppriseDto) SetConfigId(val string) {
+	s.ConfigId = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigAppriseDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetPassword sets the value of Password.
+func (s *AdminConfigAppriseDto) SetPassword(val string) {
+	s.Password = val
+}
+
+// SetTimeout sets the value of Timeout.
+func (s *AdminConfigAppriseDto) SetTimeout(val int) {
+	s.Timeout = val
+}
+
+// SetURL sets the value of URL.
+func (s *AdminConfigAppriseDto) SetURL(val string) {
+	s.URL = val
+}
+
+// SetUsername sets the value of Username.
+func (s *AdminConfigAppriseDto) SetUsername(val string) {
+	s.Username = val
+}
+
+// Ref: #/components/schemas/AdminConfigBackupsDto
+type AdminConfigBackupsDto struct {
+	Database AdminConfigDatabaseBackupDto `json:"database"`
+}
+
+// GetDatabase returns the value of Database.
+func (s *AdminConfigBackupsDto) GetDatabase() AdminConfigDatabaseBackupDto {
+	return s.Database
+}
+
+// SetDatabase sets the value of Database.
+func (s *AdminConfigBackupsDto) SetDatabase(val AdminConfigDatabaseBackupDto) {
+	s.Database = val
+}
+
+// Ref: #/components/schemas/AdminConfigClipDto
+type AdminConfigClipDto struct {
+	// Whether the task is enabled.
+	Enabled bool `json:"enabled"`
+	// Name of the model to use.
+	ModelName string `json:"modelName"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigClipDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetModelName returns the value of ModelName.
+func (s *AdminConfigClipDto) GetModelName() string {
+	return s.ModelName
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigClipDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetModelName sets the value of ModelName.
+func (s *AdminConfigClipDto) SetModelName(val string) {
+	s.ModelName = val
+}
+
+// Ref: #/components/schemas/AdminConfigDatabaseBackupDto
+type AdminConfigDatabaseBackupDto struct {
+	// Cron expression.
+	CronExpression string `json:"cronExpression"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+	// Keep last amount.
+	KeepLastAmount int `json:"keepLastAmount"`
+}
+
+// GetCronExpression returns the value of CronExpression.
+func (s *AdminConfigDatabaseBackupDto) GetCronExpression() string {
+	return s.CronExpression
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigDatabaseBackupDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetKeepLastAmount returns the value of KeepLastAmount.
+func (s *AdminConfigDatabaseBackupDto) GetKeepLastAmount() int {
+	return s.KeepLastAmount
+}
+
+// SetCronExpression sets the value of CronExpression.
+func (s *AdminConfigDatabaseBackupDto) SetCronExpression(val string) {
+	s.CronExpression = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigDatabaseBackupDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetKeepLastAmount sets the value of KeepLastAmount.
+func (s *AdminConfigDatabaseBackupDto) SetKeepLastAmount(val int) {
+	s.KeepLastAmount = val
+}
+
+// Configuration properties that are visible to the admin.
+// Ref: #/components/schemas/AdminConfigDto
+type AdminConfigDto struct {
+	Backup           AdminConfigBackupsDto          `json:"backup"`
+	Ffmpeg           AdminConfigFFmpegDto           `json:"ffmpeg"`
+	Image            AdminConfigImageDto            `json:"image"`
+	IntegrityChecks  AdminConfigIntegrityChecksDto  `json:"integrityChecks"`
+	Job              AdminConfigJobDto              `json:"job"`
+	Library          AdminConfigLibraryDto          `json:"library"`
+	Logging          AdminConfigLoggingDto          `json:"logging"`
+	MachineLearning  AdminConfigMachineLearningDto  `json:"machineLearning"`
+	Map              AdminConfigMapDto              `json:"map"`
+	Metadata         AdminConfigMetadataDto         `json:"metadata"`
+	NewVersionCheck  AdminConfigNewVersionCheckDto  `json:"newVersionCheck"`
+	NightlyTasks     AdminConfigNightlyTasksDto     `json:"nightlyTasks"`
+	Notifications    AdminConfigNotificationsDto    `json:"notifications"`
+	OAuth            AdminConfigOAuthDto            `json:"oauth"`
+	Passkey          AdminConfigPasskeyDto          `json:"passkey"`
+	PasswordLogin    AdminConfigPasswordLoginDto    `json:"passwordLogin"`
+	ReverseGeocoding AdminConfigReverseGeocodingDto `json:"reverseGeocoding"`
+	Server           AdminConfigServerDto           `json:"server"`
+	StorageTemplate  AdminConfigStorageTemplateDto  `json:"storageTemplate"`
+	Templates        AdminConfigTemplatesDto        `json:"templates"`
+	Theme            AdminConfigThemeDto            `json:"theme"`
+	Trash            AdminConfigTrashDto            `json:"trash"`
+	User             AdminConfigUserDto             `json:"user"`
+}
+
+// GetBackup returns the value of Backup.
+func (s *AdminConfigDto) GetBackup() AdminConfigBackupsDto {
+	return s.Backup
+}
+
+// GetFfmpeg returns the value of Ffmpeg.
+func (s *AdminConfigDto) GetFfmpeg() AdminConfigFFmpegDto {
+	return s.Ffmpeg
+}
+
+// GetImage returns the value of Image.
+func (s *AdminConfigDto) GetImage() AdminConfigImageDto {
+	return s.Image
+}
+
+// GetIntegrityChecks returns the value of IntegrityChecks.
+func (s *AdminConfigDto) GetIntegrityChecks() AdminConfigIntegrityChecksDto {
+	return s.IntegrityChecks
+}
+
+// GetJob returns the value of Job.
+func (s *AdminConfigDto) GetJob() AdminConfigJobDto {
+	return s.Job
+}
+
+// GetLibrary returns the value of Library.
+func (s *AdminConfigDto) GetLibrary() AdminConfigLibraryDto {
+	return s.Library
+}
+
+// GetLogging returns the value of Logging.
+func (s *AdminConfigDto) GetLogging() AdminConfigLoggingDto {
+	return s.Logging
+}
+
+// GetMachineLearning returns the value of MachineLearning.
+func (s *AdminConfigDto) GetMachineLearning() AdminConfigMachineLearningDto {
+	return s.MachineLearning
+}
+
+// GetMap returns the value of Map.
+func (s *AdminConfigDto) GetMap() AdminConfigMapDto {
+	return s.Map
+}
+
+// GetMetadata returns the value of Metadata.
+func (s *AdminConfigDto) GetMetadata() AdminConfigMetadataDto {
+	return s.Metadata
+}
+
+// GetNewVersionCheck returns the value of NewVersionCheck.
+func (s *AdminConfigDto) GetNewVersionCheck() AdminConfigNewVersionCheckDto {
+	return s.NewVersionCheck
+}
+
+// GetNightlyTasks returns the value of NightlyTasks.
+func (s *AdminConfigDto) GetNightlyTasks() AdminConfigNightlyTasksDto {
+	return s.NightlyTasks
+}
+
+// GetNotifications returns the value of Notifications.
+func (s *AdminConfigDto) GetNotifications() AdminConfigNotificationsDto {
+	return s.Notifications
+}
+
+// GetOAuth returns the value of OAuth.
+func (s *AdminConfigDto) GetOAuth() AdminConfigOAuthDto {
+	return s.OAuth
+}
+
+// GetPasskey returns the value of Passkey.
+func (s *AdminConfigDto) GetPasskey() AdminConfigPasskeyDto {
+	return s.Passkey
+}
+
+// GetPasswordLogin returns the value of PasswordLogin.
+func (s *AdminConfigDto) GetPasswordLogin() AdminConfigPasswordLoginDto {
+	return s.PasswordLogin
+}
+
+// GetReverseGeocoding returns the value of ReverseGeocoding.
+func (s *AdminConfigDto) GetReverseGeocoding() AdminConfigReverseGeocodingDto {
+	return s.ReverseGeocoding
+}
+
+// GetServer returns the value of Server.
+func (s *AdminConfigDto) GetServer() AdminConfigServerDto {
+	return s.Server
+}
+
+// GetStorageTemplate returns the value of StorageTemplate.
+func (s *AdminConfigDto) GetStorageTemplate() AdminConfigStorageTemplateDto {
+	return s.StorageTemplate
+}
+
+// GetTemplates returns the value of Templates.
+func (s *AdminConfigDto) GetTemplates() AdminConfigTemplatesDto {
+	return s.Templates
+}
+
+// GetTheme returns the value of Theme.
+func (s *AdminConfigDto) GetTheme() AdminConfigThemeDto {
+	return s.Theme
+}
+
+// GetTrash returns the value of Trash.
+func (s *AdminConfigDto) GetTrash() AdminConfigTrashDto {
+	return s.Trash
+}
+
+// GetUser returns the value of User.
+func (s *AdminConfigDto) GetUser() AdminConfigUserDto {
+	return s.User
+}
+
+// SetBackup sets the value of Backup.
+func (s *AdminConfigDto) SetBackup(val AdminConfigBackupsDto) {
+	s.Backup = val
+}
+
+// SetFfmpeg sets the value of Ffmpeg.
+func (s *AdminConfigDto) SetFfmpeg(val AdminConfigFFmpegDto) {
+	s.Ffmpeg = val
+}
+
+// SetImage sets the value of Image.
+func (s *AdminConfigDto) SetImage(val AdminConfigImageDto) {
+	s.Image = val
+}
+
+// SetIntegrityChecks sets the value of IntegrityChecks.
+func (s *AdminConfigDto) SetIntegrityChecks(val AdminConfigIntegrityChecksDto) {
+	s.IntegrityChecks = val
+}
+
+// SetJob sets the value of Job.
+func (s *AdminConfigDto) SetJob(val AdminConfigJobDto) {
+	s.Job = val
+}
+
+// SetLibrary sets the value of Library.
+func (s *AdminConfigDto) SetLibrary(val AdminConfigLibraryDto) {
+	s.Library = val
+}
+
+// SetLogging sets the value of Logging.
+func (s *AdminConfigDto) SetLogging(val AdminConfigLoggingDto) {
+	s.Logging = val
+}
+
+// SetMachineLearning sets the value of MachineLearning.
+func (s *AdminConfigDto) SetMachineLearning(val AdminConfigMachineLearningDto) {
+	s.MachineLearning = val
+}
+
+// SetMap sets the value of Map.
+func (s *AdminConfigDto) SetMap(val AdminConfigMapDto) {
+	s.Map = val
+}
+
+// SetMetadata sets the value of Metadata.
+func (s *AdminConfigDto) SetMetadata(val AdminConfigMetadataDto) {
+	s.Metadata = val
+}
+
+// SetNewVersionCheck sets the value of NewVersionCheck.
+func (s *AdminConfigDto) SetNewVersionCheck(val AdminConfigNewVersionCheckDto) {
+	s.NewVersionCheck = val
+}
+
+// SetNightlyTasks sets the value of NightlyTasks.
+func (s *AdminConfigDto) SetNightlyTasks(val AdminConfigNightlyTasksDto) {
+	s.NightlyTasks = val
+}
+
+// SetNotifications sets the value of Notifications.
+func (s *AdminConfigDto) SetNotifications(val AdminConfigNotificationsDto) {
+	s.Notifications = val
+}
+
+// SetOAuth sets the value of OAuth.
+func (s *AdminConfigDto) SetOAuth(val AdminConfigOAuthDto) {
+	s.OAuth = val
+}
+
+// SetPasskey sets the value of Passkey.
+func (s *AdminConfigDto) SetPasskey(val AdminConfigPasskeyDto) {
+	s.Passkey = val
+}
+
+// SetPasswordLogin sets the value of PasswordLogin.
+func (s *AdminConfigDto) SetPasswordLogin(val AdminConfigPasswordLoginDto) {
+	s.PasswordLogin = val
+}
+
+// SetReverseGeocoding sets the value of ReverseGeocoding.
+func (s *AdminConfigDto) SetReverseGeocoding(val AdminConfigReverseGeocodingDto) {
+	s.ReverseGeocoding = val
+}
+
+// SetServer sets the value of Server.
+func (s *AdminConfigDto) SetServer(val AdminConfigServerDto) {
+	s.Server = val
+}
+
+// SetStorageTemplate sets the value of StorageTemplate.
+func (s *AdminConfigDto) SetStorageTemplate(val AdminConfigStorageTemplateDto) {
+	s.StorageTemplate = val
+}
+
+// SetTemplates sets the value of Templates.
+func (s *AdminConfigDto) SetTemplates(val AdminConfigTemplatesDto) {
+	s.Templates = val
+}
+
+// SetTheme sets the value of Theme.
+func (s *AdminConfigDto) SetTheme(val AdminConfigThemeDto) {
+	s.Theme = val
+}
+
+// SetTrash sets the value of Trash.
+func (s *AdminConfigDto) SetTrash(val AdminConfigTrashDto) {
+	s.Trash = val
+}
+
+// SetUser sets the value of User.
+func (s *AdminConfigDto) SetUser(val AdminConfigUserDto) {
+	s.User = val
+}
+
+// Ref: #/components/schemas/AdminConfigDuplicateDetectionDto
+type AdminConfigDuplicateDetectionDto struct {
+	// Whether the task is enabled.
+	Enabled bool `json:"enabled"`
+	// Maximum distance threshold for duplicate detection.
+	MaxDistance float64 `json:"maxDistance"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigDuplicateDetectionDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetMaxDistance returns the value of MaxDistance.
+func (s *AdminConfigDuplicateDetectionDto) GetMaxDistance() float64 {
+	return s.MaxDistance
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigDuplicateDetectionDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetMaxDistance sets the value of MaxDistance.
+func (s *AdminConfigDuplicateDetectionDto) SetMaxDistance(val float64) {
+	s.MaxDistance = val
+}
+
+// Ref: #/components/schemas/AdminConfigFFmpegDto
+type AdminConfigFFmpegDto struct {
+	Accel TranscodeHWAccel `json:"accel"`
+	// Accelerated decode.
+	AccelDecode bool `json:"accelDecode"`
+	// Accepted audio codecs.
+	AcceptedAudioCodecs []AudioCodec `json:"acceptedAudioCodecs"`
+	// Accepted containers.
+	AcceptedContainers []VideoContainer `json:"acceptedContainers"`
+	// Accepted video codecs.
+	AcceptedVideoCodecs []VideoCodec `json:"acceptedVideoCodecs"`
+	// B-frames.
+	Bframes int    `json:"bframes"`
+	CqMode  CQMode `json:"cqMode"`
+	// CRF.
+	Crf int `json:"crf"`
+	// GOP size.
+	GopSize int `json:"gopSize"`
+	// Max bitrate.
+	MaxBitrate string `json:"maxBitrate"`
+	// Preferred hardware device.
+	PreferredHwDevice string `json:"preferredHwDevice"`
+	// Preset.
+	Preset   string                       `json:"preset"`
+	Realtime AdminConfigFFmpegRealtimeDto `json:"realtime"`
+	// References.
+	Refs             int        `json:"refs"`
+	TargetAudioCodec AudioCodec `json:"targetAudioCodec"`
+	// Target resolution.
+	TargetResolution string     `json:"targetResolution"`
+	TargetVideoCodec VideoCodec `json:"targetVideoCodec"`
+	// Temporal AQ.
+	TemporalAQ bool `json:"temporalAQ"`
+	// Threads.
+	Threads   int             `json:"threads"`
+	Tonemap   ToneMapping     `json:"tonemap"`
+	Transcode TranscodePolicy `json:"transcode"`
+	// Two pass.
+	TwoPass bool `json:"twoPass"`
+}
+
+// GetAccel returns the value of Accel.
+func (s *AdminConfigFFmpegDto) GetAccel() TranscodeHWAccel {
+	return s.Accel
+}
+
+// GetAccelDecode returns the value of AccelDecode.
+func (s *AdminConfigFFmpegDto) GetAccelDecode() bool {
+	return s.AccelDecode
+}
+
+// GetAcceptedAudioCodecs returns the value of AcceptedAudioCodecs.
+func (s *AdminConfigFFmpegDto) GetAcceptedAudioCodecs() []AudioCodec {
+	return s.AcceptedAudioCodecs
+}
+
+// GetAcceptedContainers returns the value of AcceptedContainers.
+func (s *AdminConfigFFmpegDto) GetAcceptedContainers() []VideoContainer {
+	return s.AcceptedContainers
+}
+
+// GetAcceptedVideoCodecs returns the value of AcceptedVideoCodecs.
+func (s *AdminConfigFFmpegDto) GetAcceptedVideoCodecs() []VideoCodec {
+	return s.AcceptedVideoCodecs
+}
+
+// GetBframes returns the value of Bframes.
+func (s *AdminConfigFFmpegDto) GetBframes() int {
+	return s.Bframes
+}
+
+// GetCqMode returns the value of CqMode.
+func (s *AdminConfigFFmpegDto) GetCqMode() CQMode {
+	return s.CqMode
+}
+
+// GetCrf returns the value of Crf.
+func (s *AdminConfigFFmpegDto) GetCrf() int {
+	return s.Crf
+}
+
+// GetGopSize returns the value of GopSize.
+func (s *AdminConfigFFmpegDto) GetGopSize() int {
+	return s.GopSize
+}
+
+// GetMaxBitrate returns the value of MaxBitrate.
+func (s *AdminConfigFFmpegDto) GetMaxBitrate() string {
+	return s.MaxBitrate
+}
+
+// GetPreferredHwDevice returns the value of PreferredHwDevice.
+func (s *AdminConfigFFmpegDto) GetPreferredHwDevice() string {
+	return s.PreferredHwDevice
+}
+
+// GetPreset returns the value of Preset.
+func (s *AdminConfigFFmpegDto) GetPreset() string {
+	return s.Preset
+}
+
+// GetRealtime returns the value of Realtime.
+func (s *AdminConfigFFmpegDto) GetRealtime() AdminConfigFFmpegRealtimeDto {
+	return s.Realtime
+}
+
+// GetRefs returns the value of Refs.
+func (s *AdminConfigFFmpegDto) GetRefs() int {
+	return s.Refs
+}
+
+// GetTargetAudioCodec returns the value of TargetAudioCodec.
+func (s *AdminConfigFFmpegDto) GetTargetAudioCodec() AudioCodec {
+	return s.TargetAudioCodec
+}
+
+// GetTargetResolution returns the value of TargetResolution.
+func (s *AdminConfigFFmpegDto) GetTargetResolution() string {
+	return s.TargetResolution
+}
+
+// GetTargetVideoCodec returns the value of TargetVideoCodec.
+func (s *AdminConfigFFmpegDto) GetTargetVideoCodec() VideoCodec {
+	return s.TargetVideoCodec
+}
+
+// GetTemporalAQ returns the value of TemporalAQ.
+func (s *AdminConfigFFmpegDto) GetTemporalAQ() bool {
+	return s.TemporalAQ
+}
+
+// GetThreads returns the value of Threads.
+func (s *AdminConfigFFmpegDto) GetThreads() int {
+	return s.Threads
+}
+
+// GetTonemap returns the value of Tonemap.
+func (s *AdminConfigFFmpegDto) GetTonemap() ToneMapping {
+	return s.Tonemap
+}
+
+// GetTranscode returns the value of Transcode.
+func (s *AdminConfigFFmpegDto) GetTranscode() TranscodePolicy {
+	return s.Transcode
+}
+
+// GetTwoPass returns the value of TwoPass.
+func (s *AdminConfigFFmpegDto) GetTwoPass() bool {
+	return s.TwoPass
+}
+
+// SetAccel sets the value of Accel.
+func (s *AdminConfigFFmpegDto) SetAccel(val TranscodeHWAccel) {
+	s.Accel = val
+}
+
+// SetAccelDecode sets the value of AccelDecode.
+func (s *AdminConfigFFmpegDto) SetAccelDecode(val bool) {
+	s.AccelDecode = val
+}
+
+// SetAcceptedAudioCodecs sets the value of AcceptedAudioCodecs.
+func (s *AdminConfigFFmpegDto) SetAcceptedAudioCodecs(val []AudioCodec) {
+	s.AcceptedAudioCodecs = val
+}
+
+// SetAcceptedContainers sets the value of AcceptedContainers.
+func (s *AdminConfigFFmpegDto) SetAcceptedContainers(val []VideoContainer) {
+	s.AcceptedContainers = val
+}
+
+// SetAcceptedVideoCodecs sets the value of AcceptedVideoCodecs.
+func (s *AdminConfigFFmpegDto) SetAcceptedVideoCodecs(val []VideoCodec) {
+	s.AcceptedVideoCodecs = val
+}
+
+// SetBframes sets the value of Bframes.
+func (s *AdminConfigFFmpegDto) SetBframes(val int) {
+	s.Bframes = val
+}
+
+// SetCqMode sets the value of CqMode.
+func (s *AdminConfigFFmpegDto) SetCqMode(val CQMode) {
+	s.CqMode = val
+}
+
+// SetCrf sets the value of Crf.
+func (s *AdminConfigFFmpegDto) SetCrf(val int) {
+	s.Crf = val
+}
+
+// SetGopSize sets the value of GopSize.
+func (s *AdminConfigFFmpegDto) SetGopSize(val int) {
+	s.GopSize = val
+}
+
+// SetMaxBitrate sets the value of MaxBitrate.
+func (s *AdminConfigFFmpegDto) SetMaxBitrate(val string) {
+	s.MaxBitrate = val
+}
+
+// SetPreferredHwDevice sets the value of PreferredHwDevice.
+func (s *AdminConfigFFmpegDto) SetPreferredHwDevice(val string) {
+	s.PreferredHwDevice = val
+}
+
+// SetPreset sets the value of Preset.
+func (s *AdminConfigFFmpegDto) SetPreset(val string) {
+	s.Preset = val
+}
+
+// SetRealtime sets the value of Realtime.
+func (s *AdminConfigFFmpegDto) SetRealtime(val AdminConfigFFmpegRealtimeDto) {
+	s.Realtime = val
+}
+
+// SetRefs sets the value of Refs.
+func (s *AdminConfigFFmpegDto) SetRefs(val int) {
+	s.Refs = val
+}
+
+// SetTargetAudioCodec sets the value of TargetAudioCodec.
+func (s *AdminConfigFFmpegDto) SetTargetAudioCodec(val AudioCodec) {
+	s.TargetAudioCodec = val
+}
+
+// SetTargetResolution sets the value of TargetResolution.
+func (s *AdminConfigFFmpegDto) SetTargetResolution(val string) {
+	s.TargetResolution = val
+}
+
+// SetTargetVideoCodec sets the value of TargetVideoCodec.
+func (s *AdminConfigFFmpegDto) SetTargetVideoCodec(val VideoCodec) {
+	s.TargetVideoCodec = val
+}
+
+// SetTemporalAQ sets the value of TemporalAQ.
+func (s *AdminConfigFFmpegDto) SetTemporalAQ(val bool) {
+	s.TemporalAQ = val
+}
+
+// SetThreads sets the value of Threads.
+func (s *AdminConfigFFmpegDto) SetThreads(val int) {
+	s.Threads = val
+}
+
+// SetTonemap sets the value of Tonemap.
+func (s *AdminConfigFFmpegDto) SetTonemap(val ToneMapping) {
+	s.Tonemap = val
+}
+
+// SetTranscode sets the value of Transcode.
+func (s *AdminConfigFFmpegDto) SetTranscode(val TranscodePolicy) {
+	s.Transcode = val
+}
+
+// SetTwoPass sets the value of TwoPass.
+func (s *AdminConfigFFmpegDto) SetTwoPass(val bool) {
+	s.TwoPass = val
+}
+
+// Ref: #/components/schemas/AdminConfigFFmpegRealtimeDto
+type AdminConfigFFmpegRealtimeDto struct {
+	// Enable real-time HLS transcoding (alpha).
+	Enabled bool `json:"enabled"`
+	// Resolutions to use for real-time HLS transcoding.
+	Resolutions []HlsVideoResolution `json:"resolutions"`
+	// Video codecs to use for real-time HLS transcoding.
+	VideoCodecs []VideoCodec `json:"videoCodecs"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigFFmpegRealtimeDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetResolutions returns the value of Resolutions.
+func (s *AdminConfigFFmpegRealtimeDto) GetResolutions() []HlsVideoResolution {
+	return s.Resolutions
+}
+
+// GetVideoCodecs returns the value of VideoCodecs.
+func (s *AdminConfigFFmpegRealtimeDto) GetVideoCodecs() []VideoCodec {
+	return s.VideoCodecs
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigFFmpegRealtimeDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetResolutions sets the value of Resolutions.
+func (s *AdminConfigFFmpegRealtimeDto) SetResolutions(val []HlsVideoResolution) {
+	s.Resolutions = val
+}
+
+// SetVideoCodecs sets the value of VideoCodecs.
+func (s *AdminConfigFFmpegRealtimeDto) SetVideoCodecs(val []VideoCodec) {
+	s.VideoCodecs = val
+}
+
+// Ref: #/components/schemas/AdminConfigFacesDto
+type AdminConfigFacesDto struct {
+	// Import.
+	Import bool `json:"import"`
+}
+
+// GetImport returns the value of Import.
+func (s *AdminConfigFacesDto) GetImport() bool {
+	return s.Import
+}
+
+// SetImport sets the value of Import.
+func (s *AdminConfigFacesDto) SetImport(val bool) {
+	s.Import = val
+}
+
+// Ref: #/components/schemas/AdminConfigFacialRecognitionDto
+type AdminConfigFacialRecognitionDto struct {
+	// Whether the task is enabled.
+	Enabled bool `json:"enabled"`
+	// Maximum distance threshold for face recognition.
+	MaxDistance float64 `json:"maxDistance"`
+	// Minimum number of faces required for recognition.
+	MinFaces int `json:"minFaces"`
+	// Minimum confidence score for face detection.
+	MinScore float64 `json:"minScore"`
+	// Name of the model to use.
+	ModelName string `json:"modelName"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigFacialRecognitionDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetMaxDistance returns the value of MaxDistance.
+func (s *AdminConfigFacialRecognitionDto) GetMaxDistance() float64 {
+	return s.MaxDistance
+}
+
+// GetMinFaces returns the value of MinFaces.
+func (s *AdminConfigFacialRecognitionDto) GetMinFaces() int {
+	return s.MinFaces
+}
+
+// GetMinScore returns the value of MinScore.
+func (s *AdminConfigFacialRecognitionDto) GetMinScore() float64 {
+	return s.MinScore
+}
+
+// GetModelName returns the value of ModelName.
+func (s *AdminConfigFacialRecognitionDto) GetModelName() string {
+	return s.ModelName
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigFacialRecognitionDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetMaxDistance sets the value of MaxDistance.
+func (s *AdminConfigFacialRecognitionDto) SetMaxDistance(val float64) {
+	s.MaxDistance = val
+}
+
+// SetMinFaces sets the value of MinFaces.
+func (s *AdminConfigFacialRecognitionDto) SetMinFaces(val int) {
+	s.MinFaces = val
+}
+
+// SetMinScore sets the value of MinScore.
+func (s *AdminConfigFacialRecognitionDto) SetMinScore(val float64) {
+	s.MinScore = val
+}
+
+// SetModelName sets the value of ModelName.
+func (s *AdminConfigFacialRecognitionDto) SetModelName(val string) {
+	s.ModelName = val
+}
+
+// Resolution details of a configuration property.
+// Ref: #/components/schemas/AdminConfigFieldDto
+type AdminConfigFieldDto struct {
+	// Environment variable that overrides the property.
+	EnvName string `json:"envName"`
+	// Whether the value can be changed, which is false when the config file or an environment variable
+	// sets it.
+	IsEditable bool `json:"isEditable"`
+	// Dotted path of the property, for example "ffmpeg.crf".
+	Key string `json:"key"`
+	// Every source that defines the property, lowest priority first.
+	Sources []AdminConfigFieldSourceDto `json:"sources"`
+	// Effective value.
+	Value jx.Raw `json:"value"`
+}
+
+// GetEnvName returns the value of EnvName.
+func (s *AdminConfigFieldDto) GetEnvName() string {
+	return s.EnvName
+}
+
+// GetIsEditable returns the value of IsEditable.
+func (s *AdminConfigFieldDto) GetIsEditable() bool {
+	return s.IsEditable
+}
+
+// GetKey returns the value of Key.
+func (s *AdminConfigFieldDto) GetKey() string {
+	return s.Key
+}
+
+// GetSources returns the value of Sources.
+func (s *AdminConfigFieldDto) GetSources() []AdminConfigFieldSourceDto {
+	return s.Sources
+}
+
+// GetValue returns the value of Value.
+func (s *AdminConfigFieldDto) GetValue() jx.Raw {
+	return s.Value
+}
+
+// SetEnvName sets the value of EnvName.
+func (s *AdminConfigFieldDto) SetEnvName(val string) {
+	s.EnvName = val
+}
+
+// SetIsEditable sets the value of IsEditable.
+func (s *AdminConfigFieldDto) SetIsEditable(val bool) {
+	s.IsEditable = val
+}
+
+// SetKey sets the value of Key.
+func (s *AdminConfigFieldDto) SetKey(val string) {
+	s.Key = val
+}
+
+// SetSources sets the value of Sources.
+func (s *AdminConfigFieldDto) SetSources(val []AdminConfigFieldSourceDto) {
+	s.Sources = val
+}
+
+// SetValue sets the value of Value.
+func (s *AdminConfigFieldDto) SetValue(val jx.Raw) {
+	s.Value = val
+}
+
+// Value of a configuration property from one source.
+// Ref: #/components/schemas/AdminConfigFieldSourceDto
+type AdminConfigFieldSourceDto struct {
+	Source ConfigSource `json:"source"`
+	// Value defined by this source.
+	Value jx.Raw `json:"value"`
+}
+
+// GetSource returns the value of Source.
+func (s *AdminConfigFieldSourceDto) GetSource() ConfigSource {
+	return s.Source
+}
+
+// GetValue returns the value of Value.
+func (s *AdminConfigFieldSourceDto) GetValue() jx.Raw {
+	return s.Value
+}
+
+// SetSource sets the value of Source.
+func (s *AdminConfigFieldSourceDto) SetSource(val ConfigSource) {
+	s.Source = val
+}
+
+// SetValue sets the value of Value.
+func (s *AdminConfigFieldSourceDto) SetValue(val jx.Raw) {
+	s.Value = val
+}
+
+// Ref: #/components/schemas/AdminConfigGeneratedFullsizeImageDto
+type AdminConfigGeneratedFullsizeImageDto struct {
+	Effort ImageEffort `json:"effort"`
+	// Enabled.
+	Enabled bool        `json:"enabled"`
+	Format  ImageFormat `json:"format"`
+	// Progressive.
+	Progressive OptBool `json:"progressive"`
+	// Quality.
+	Quality int `json:"quality"`
+}
+
+// GetEffort returns the value of Effort.
+func (s *AdminConfigGeneratedFullsizeImageDto) GetEffort() ImageEffort {
+	return s.Effort
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigGeneratedFullsizeImageDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetFormat returns the value of Format.
+func (s *AdminConfigGeneratedFullsizeImageDto) GetFormat() ImageFormat {
+	return s.Format
+}
+
+// GetProgressive returns the value of Progressive.
+func (s *AdminConfigGeneratedFullsizeImageDto) GetProgressive() OptBool {
+	return s.Progressive
+}
+
+// GetQuality returns the value of Quality.
+func (s *AdminConfigGeneratedFullsizeImageDto) GetQuality() int {
+	return s.Quality
+}
+
+// SetEffort sets the value of Effort.
+func (s *AdminConfigGeneratedFullsizeImageDto) SetEffort(val ImageEffort) {
+	s.Effort = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigGeneratedFullsizeImageDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetFormat sets the value of Format.
+func (s *AdminConfigGeneratedFullsizeImageDto) SetFormat(val ImageFormat) {
+	s.Format = val
+}
+
+// SetProgressive sets the value of Progressive.
+func (s *AdminConfigGeneratedFullsizeImageDto) SetProgressive(val OptBool) {
+	s.Progressive = val
+}
+
+// SetQuality sets the value of Quality.
+func (s *AdminConfigGeneratedFullsizeImageDto) SetQuality(val int) {
+	s.Quality = val
+}
+
+// Ref: #/components/schemas/AdminConfigGeneratedImageDto
+type AdminConfigGeneratedImageDto struct {
+	Effort ImageEffort `json:"effort"`
+	Format ImageFormat `json:"format"`
+	// Progressive.
+	Progressive OptBool `json:"progressive"`
+	// Quality.
+	Quality int `json:"quality"`
+	// Size.
+	Size int `json:"size"`
+}
+
+// GetEffort returns the value of Effort.
+func (s *AdminConfigGeneratedImageDto) GetEffort() ImageEffort {
+	return s.Effort
+}
+
+// GetFormat returns the value of Format.
+func (s *AdminConfigGeneratedImageDto) GetFormat() ImageFormat {
+	return s.Format
+}
+
+// GetProgressive returns the value of Progressive.
+func (s *AdminConfigGeneratedImageDto) GetProgressive() OptBool {
+	return s.Progressive
+}
+
+// GetQuality returns the value of Quality.
+func (s *AdminConfigGeneratedImageDto) GetQuality() int {
+	return s.Quality
+}
+
+// GetSize returns the value of Size.
+func (s *AdminConfigGeneratedImageDto) GetSize() int {
+	return s.Size
+}
+
+// SetEffort sets the value of Effort.
+func (s *AdminConfigGeneratedImageDto) SetEffort(val ImageEffort) {
+	s.Effort = val
+}
+
+// SetFormat sets the value of Format.
+func (s *AdminConfigGeneratedImageDto) SetFormat(val ImageFormat) {
+	s.Format = val
+}
+
+// SetProgressive sets the value of Progressive.
+func (s *AdminConfigGeneratedImageDto) SetProgressive(val OptBool) {
+	s.Progressive = val
+}
+
+// SetQuality sets the value of Quality.
+func (s *AdminConfigGeneratedImageDto) SetQuality(val int) {
+	s.Quality = val
+}
+
+// SetSize sets the value of Size.
+func (s *AdminConfigGeneratedImageDto) SetSize(val int) {
+	s.Size = val
+}
+
+// Ref: #/components/schemas/AdminConfigImageDto
+type AdminConfigImageDto struct {
+	Colorspace Colorspace `json:"colorspace"`
+	// Extract embedded.
+	ExtractEmbedded bool                                 `json:"extractEmbedded"`
+	Fullsize        AdminConfigGeneratedFullsizeImageDto `json:"fullsize"`
+	Preview         AdminConfigGeneratedImageDto         `json:"preview"`
+	Thumbnail       AdminConfigGeneratedImageDto         `json:"thumbnail"`
+}
+
+// GetColorspace returns the value of Colorspace.
+func (s *AdminConfigImageDto) GetColorspace() Colorspace {
+	return s.Colorspace
+}
+
+// GetExtractEmbedded returns the value of ExtractEmbedded.
+func (s *AdminConfigImageDto) GetExtractEmbedded() bool {
+	return s.ExtractEmbedded
+}
+
+// GetFullsize returns the value of Fullsize.
+func (s *AdminConfigImageDto) GetFullsize() AdminConfigGeneratedFullsizeImageDto {
+	return s.Fullsize
+}
+
+// GetPreview returns the value of Preview.
+func (s *AdminConfigImageDto) GetPreview() AdminConfigGeneratedImageDto {
+	return s.Preview
+}
+
+// GetThumbnail returns the value of Thumbnail.
+func (s *AdminConfigImageDto) GetThumbnail() AdminConfigGeneratedImageDto {
+	return s.Thumbnail
+}
+
+// SetColorspace sets the value of Colorspace.
+func (s *AdminConfigImageDto) SetColorspace(val Colorspace) {
+	s.Colorspace = val
+}
+
+// SetExtractEmbedded sets the value of ExtractEmbedded.
+func (s *AdminConfigImageDto) SetExtractEmbedded(val bool) {
+	s.ExtractEmbedded = val
+}
+
+// SetFullsize sets the value of Fullsize.
+func (s *AdminConfigImageDto) SetFullsize(val AdminConfigGeneratedFullsizeImageDto) {
+	s.Fullsize = val
+}
+
+// SetPreview sets the value of Preview.
+func (s *AdminConfigImageDto) SetPreview(val AdminConfigGeneratedImageDto) {
+	s.Preview = val
+}
+
+// SetThumbnail sets the value of Thumbnail.
+func (s *AdminConfigImageDto) SetThumbnail(val AdminConfigGeneratedImageDto) {
+	s.Thumbnail = val
+}
+
+// Integrity checks config.
+// Ref: #/components/schemas/AdminConfigIntegrityChecksDto
+type AdminConfigIntegrityChecksDto struct {
+	ChecksumFiles  AdminConfigIntegrityChecksumJobDto `json:"checksumFiles"`
+	MissingFiles   AdminConfigIntegrityJobDto         `json:"missingFiles"`
+	UntrackedFiles AdminConfigIntegrityJobDto         `json:"untrackedFiles"`
+}
+
+// GetChecksumFiles returns the value of ChecksumFiles.
+func (s *AdminConfigIntegrityChecksDto) GetChecksumFiles() AdminConfigIntegrityChecksumJobDto {
+	return s.ChecksumFiles
+}
+
+// GetMissingFiles returns the value of MissingFiles.
+func (s *AdminConfigIntegrityChecksDto) GetMissingFiles() AdminConfigIntegrityJobDto {
+	return s.MissingFiles
+}
+
+// GetUntrackedFiles returns the value of UntrackedFiles.
+func (s *AdminConfigIntegrityChecksDto) GetUntrackedFiles() AdminConfigIntegrityJobDto {
+	return s.UntrackedFiles
+}
+
+// SetChecksumFiles sets the value of ChecksumFiles.
+func (s *AdminConfigIntegrityChecksDto) SetChecksumFiles(val AdminConfigIntegrityChecksumJobDto) {
+	s.ChecksumFiles = val
+}
+
+// SetMissingFiles sets the value of MissingFiles.
+func (s *AdminConfigIntegrityChecksDto) SetMissingFiles(val AdminConfigIntegrityJobDto) {
+	s.MissingFiles = val
+}
+
+// SetUntrackedFiles sets the value of UntrackedFiles.
+func (s *AdminConfigIntegrityChecksDto) SetUntrackedFiles(val AdminConfigIntegrityJobDto) {
+	s.UntrackedFiles = val
+}
+
+// Integrity checksum job config.
+// Ref: #/components/schemas/AdminConfigIntegrityChecksumJobDto
+type AdminConfigIntegrityChecksumJobDto struct {
+	// Cron expression for when the integrity check should run.
+	CronExpression string `json:"cronExpression"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+	// Percentage limit of the integrity checksum job.
+	PercentageLimit float64 `json:"percentageLimit"`
+	// How long the integrity checksum job may run for.
+	TimeLimit int `json:"timeLimit"`
+}
+
+// GetCronExpression returns the value of CronExpression.
+func (s *AdminConfigIntegrityChecksumJobDto) GetCronExpression() string {
+	return s.CronExpression
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigIntegrityChecksumJobDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetPercentageLimit returns the value of PercentageLimit.
+func (s *AdminConfigIntegrityChecksumJobDto) GetPercentageLimit() float64 {
+	return s.PercentageLimit
+}
+
+// GetTimeLimit returns the value of TimeLimit.
+func (s *AdminConfigIntegrityChecksumJobDto) GetTimeLimit() int {
+	return s.TimeLimit
+}
+
+// SetCronExpression sets the value of CronExpression.
+func (s *AdminConfigIntegrityChecksumJobDto) SetCronExpression(val string) {
+	s.CronExpression = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigIntegrityChecksumJobDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetPercentageLimit sets the value of PercentageLimit.
+func (s *AdminConfigIntegrityChecksumJobDto) SetPercentageLimit(val float64) {
+	s.PercentageLimit = val
+}
+
+// SetTimeLimit sets the value of TimeLimit.
+func (s *AdminConfigIntegrityChecksumJobDto) SetTimeLimit(val int) {
+	s.TimeLimit = val
+}
+
+// Integrity job config.
+// Ref: #/components/schemas/AdminConfigIntegrityJobDto
+type AdminConfigIntegrityJobDto struct {
+	// Cron expression for when the integrity check should run.
+	CronExpression string `json:"cronExpression"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetCronExpression returns the value of CronExpression.
+func (s *AdminConfigIntegrityJobDto) GetCronExpression() string {
+	return s.CronExpression
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigIntegrityJobDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetCronExpression sets the value of CronExpression.
+func (s *AdminConfigIntegrityJobDto) SetCronExpression(val string) {
+	s.CronExpression = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigIntegrityJobDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/AdminConfigJobDto
+type AdminConfigJobDto struct {
+	BackgroundTask      AdminConfigJobSettingsDto `json:"backgroundTask"`
+	Editor              AdminConfigJobSettingsDto `json:"editor"`
+	FaceDetection       AdminConfigJobSettingsDto `json:"faceDetection"`
+	IntegrityCheck      AdminConfigJobSettingsDto `json:"integrityCheck"`
+	Library             AdminConfigJobSettingsDto `json:"library"`
+	MetadataExtraction  AdminConfigJobSettingsDto `json:"metadataExtraction"`
+	Migration           AdminConfigJobSettingsDto `json:"migration"`
+	Notifications       AdminConfigJobSettingsDto `json:"notifications"`
+	Ocr                 AdminConfigJobSettingsDto `json:"ocr"`
+	Search              AdminConfigJobSettingsDto `json:"search"`
+	Sidecar             AdminConfigJobSettingsDto `json:"sidecar"`
+	SmartSearch         AdminConfigJobSettingsDto `json:"smartSearch"`
+	ThumbnailGeneration AdminConfigJobSettingsDto `json:"thumbnailGeneration"`
+	VideoConversion     AdminConfigJobSettingsDto `json:"videoConversion"`
+	Workflow            AdminConfigJobSettingsDto `json:"workflow"`
+}
+
+// GetBackgroundTask returns the value of BackgroundTask.
+func (s *AdminConfigJobDto) GetBackgroundTask() AdminConfigJobSettingsDto {
+	return s.BackgroundTask
+}
+
+// GetEditor returns the value of Editor.
+func (s *AdminConfigJobDto) GetEditor() AdminConfigJobSettingsDto {
+	return s.Editor
+}
+
+// GetFaceDetection returns the value of FaceDetection.
+func (s *AdminConfigJobDto) GetFaceDetection() AdminConfigJobSettingsDto {
+	return s.FaceDetection
+}
+
+// GetIntegrityCheck returns the value of IntegrityCheck.
+func (s *AdminConfigJobDto) GetIntegrityCheck() AdminConfigJobSettingsDto {
+	return s.IntegrityCheck
+}
+
+// GetLibrary returns the value of Library.
+func (s *AdminConfigJobDto) GetLibrary() AdminConfigJobSettingsDto {
+	return s.Library
+}
+
+// GetMetadataExtraction returns the value of MetadataExtraction.
+func (s *AdminConfigJobDto) GetMetadataExtraction() AdminConfigJobSettingsDto {
+	return s.MetadataExtraction
+}
+
+// GetMigration returns the value of Migration.
+func (s *AdminConfigJobDto) GetMigration() AdminConfigJobSettingsDto {
+	return s.Migration
+}
+
+// GetNotifications returns the value of Notifications.
+func (s *AdminConfigJobDto) GetNotifications() AdminConfigJobSettingsDto {
+	return s.Notifications
+}
+
+// GetOcr returns the value of Ocr.
+func (s *AdminConfigJobDto) GetOcr() AdminConfigJobSettingsDto {
+	return s.Ocr
+}
+
+// GetSearch returns the value of Search.
+func (s *AdminConfigJobDto) GetSearch() AdminConfigJobSettingsDto {
+	return s.Search
+}
+
+// GetSidecar returns the value of Sidecar.
+func (s *AdminConfigJobDto) GetSidecar() AdminConfigJobSettingsDto {
+	return s.Sidecar
+}
+
+// GetSmartSearch returns the value of SmartSearch.
+func (s *AdminConfigJobDto) GetSmartSearch() AdminConfigJobSettingsDto {
+	return s.SmartSearch
+}
+
+// GetThumbnailGeneration returns the value of ThumbnailGeneration.
+func (s *AdminConfigJobDto) GetThumbnailGeneration() AdminConfigJobSettingsDto {
+	return s.ThumbnailGeneration
+}
+
+// GetVideoConversion returns the value of VideoConversion.
+func (s *AdminConfigJobDto) GetVideoConversion() AdminConfigJobSettingsDto {
+	return s.VideoConversion
+}
+
+// GetWorkflow returns the value of Workflow.
+func (s *AdminConfigJobDto) GetWorkflow() AdminConfigJobSettingsDto {
+	return s.Workflow
+}
+
+// SetBackgroundTask sets the value of BackgroundTask.
+func (s *AdminConfigJobDto) SetBackgroundTask(val AdminConfigJobSettingsDto) {
+	s.BackgroundTask = val
+}
+
+// SetEditor sets the value of Editor.
+func (s *AdminConfigJobDto) SetEditor(val AdminConfigJobSettingsDto) {
+	s.Editor = val
+}
+
+// SetFaceDetection sets the value of FaceDetection.
+func (s *AdminConfigJobDto) SetFaceDetection(val AdminConfigJobSettingsDto) {
+	s.FaceDetection = val
+}
+
+// SetIntegrityCheck sets the value of IntegrityCheck.
+func (s *AdminConfigJobDto) SetIntegrityCheck(val AdminConfigJobSettingsDto) {
+	s.IntegrityCheck = val
+}
+
+// SetLibrary sets the value of Library.
+func (s *AdminConfigJobDto) SetLibrary(val AdminConfigJobSettingsDto) {
+	s.Library = val
+}
+
+// SetMetadataExtraction sets the value of MetadataExtraction.
+func (s *AdminConfigJobDto) SetMetadataExtraction(val AdminConfigJobSettingsDto) {
+	s.MetadataExtraction = val
+}
+
+// SetMigration sets the value of Migration.
+func (s *AdminConfigJobDto) SetMigration(val AdminConfigJobSettingsDto) {
+	s.Migration = val
+}
+
+// SetNotifications sets the value of Notifications.
+func (s *AdminConfigJobDto) SetNotifications(val AdminConfigJobSettingsDto) {
+	s.Notifications = val
+}
+
+// SetOcr sets the value of Ocr.
+func (s *AdminConfigJobDto) SetOcr(val AdminConfigJobSettingsDto) {
+	s.Ocr = val
+}
+
+// SetSearch sets the value of Search.
+func (s *AdminConfigJobDto) SetSearch(val AdminConfigJobSettingsDto) {
+	s.Search = val
+}
+
+// SetSidecar sets the value of Sidecar.
+func (s *AdminConfigJobDto) SetSidecar(val AdminConfigJobSettingsDto) {
+	s.Sidecar = val
+}
+
+// SetSmartSearch sets the value of SmartSearch.
+func (s *AdminConfigJobDto) SetSmartSearch(val AdminConfigJobSettingsDto) {
+	s.SmartSearch = val
+}
+
+// SetThumbnailGeneration sets the value of ThumbnailGeneration.
+func (s *AdminConfigJobDto) SetThumbnailGeneration(val AdminConfigJobSettingsDto) {
+	s.ThumbnailGeneration = val
+}
+
+// SetVideoConversion sets the value of VideoConversion.
+func (s *AdminConfigJobDto) SetVideoConversion(val AdminConfigJobSettingsDto) {
+	s.VideoConversion = val
+}
+
+// SetWorkflow sets the value of Workflow.
+func (s *AdminConfigJobDto) SetWorkflow(val AdminConfigJobSettingsDto) {
+	s.Workflow = val
+}
+
+// Ref: #/components/schemas/AdminConfigJobSettingsDto
+type AdminConfigJobSettingsDto struct {
+	// Concurrency.
+	Concurrency int `json:"concurrency"`
+}
+
+// GetConcurrency returns the value of Concurrency.
+func (s *AdminConfigJobSettingsDto) GetConcurrency() int {
+	return s.Concurrency
+}
+
+// SetConcurrency sets the value of Concurrency.
+func (s *AdminConfigJobSettingsDto) SetConcurrency(val int) {
+	s.Concurrency = val
+}
+
+// Ref: #/components/schemas/AdminConfigLibraryDto
+type AdminConfigLibraryDto struct {
+	Scan  AdminConfigLibraryScanDto  `json:"scan"`
+	Watch AdminConfigLibraryWatchDto `json:"watch"`
+}
+
+// GetScan returns the value of Scan.
+func (s *AdminConfigLibraryDto) GetScan() AdminConfigLibraryScanDto {
+	return s.Scan
+}
+
+// GetWatch returns the value of Watch.
+func (s *AdminConfigLibraryDto) GetWatch() AdminConfigLibraryWatchDto {
+	return s.Watch
+}
+
+// SetScan sets the value of Scan.
+func (s *AdminConfigLibraryDto) SetScan(val AdminConfigLibraryScanDto) {
+	s.Scan = val
+}
+
+// SetWatch sets the value of Watch.
+func (s *AdminConfigLibraryDto) SetWatch(val AdminConfigLibraryWatchDto) {
+	s.Watch = val
+}
+
+// Ref: #/components/schemas/AdminConfigLibraryScanDto
+type AdminConfigLibraryScanDto struct {
+	// Cron expression.
+	CronExpression string `json:"cronExpression"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetCronExpression returns the value of CronExpression.
+func (s *AdminConfigLibraryScanDto) GetCronExpression() string {
+	return s.CronExpression
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigLibraryScanDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetCronExpression sets the value of CronExpression.
+func (s *AdminConfigLibraryScanDto) SetCronExpression(val string) {
+	s.CronExpression = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigLibraryScanDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/AdminConfigLibraryWatchDto
+type AdminConfigLibraryWatchDto struct {
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigLibraryWatchDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigLibraryWatchDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/AdminConfigLoggingDto
+type AdminConfigLoggingDto struct {
+	// Enabled.
+	Enabled bool     `json:"enabled"`
+	Level   LogLevel `json:"level"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigLoggingDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetLevel returns the value of Level.
+func (s *AdminConfigLoggingDto) GetLevel() LogLevel {
+	return s.Level
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigLoggingDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetLevel sets the value of Level.
+func (s *AdminConfigLoggingDto) SetLevel(val LogLevel) {
+	s.Level = val
+}
+
+// Ref: #/components/schemas/AdminConfigMachineLearningAvailabilityChecksDto
+type AdminConfigMachineLearningAvailabilityChecksDto struct {
+	// Enabled.
+	Enabled  bool `json:"enabled"`
+	Interval int  `json:"interval"`
+	Timeout  int  `json:"timeout"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigMachineLearningAvailabilityChecksDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetInterval returns the value of Interval.
+func (s *AdminConfigMachineLearningAvailabilityChecksDto) GetInterval() int {
+	return s.Interval
+}
+
+// GetTimeout returns the value of Timeout.
+func (s *AdminConfigMachineLearningAvailabilityChecksDto) GetTimeout() int {
+	return s.Timeout
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigMachineLearningAvailabilityChecksDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetInterval sets the value of Interval.
+func (s *AdminConfigMachineLearningAvailabilityChecksDto) SetInterval(val int) {
+	s.Interval = val
+}
+
+// SetTimeout sets the value of Timeout.
+func (s *AdminConfigMachineLearningAvailabilityChecksDto) SetTimeout(val int) {
+	s.Timeout = val
+}
+
+// Ref: #/components/schemas/AdminConfigMachineLearningDto
+type AdminConfigMachineLearningDto struct {
+	AvailabilityChecks AdminConfigMachineLearningAvailabilityChecksDto `json:"availabilityChecks"`
+	Clip               AdminConfigClipDto                              `json:"clip"`
+	DuplicateDetection AdminConfigDuplicateDetectionDto                `json:"duplicateDetection"`
+	// Enabled.
+	Enabled           bool                            `json:"enabled"`
+	FacialRecognition AdminConfigFacialRecognitionDto `json:"facialRecognition"`
+	Ocr               AdminConfigOcrDto               `json:"ocr"`
+	// ML service URLs.
+	Urls []string `json:"urls"`
+}
+
+// GetAvailabilityChecks returns the value of AvailabilityChecks.
+func (s *AdminConfigMachineLearningDto) GetAvailabilityChecks() AdminConfigMachineLearningAvailabilityChecksDto {
+	return s.AvailabilityChecks
+}
+
+// GetClip returns the value of Clip.
+func (s *AdminConfigMachineLearningDto) GetClip() AdminConfigClipDto {
+	return s.Clip
+}
+
+// GetDuplicateDetection returns the value of DuplicateDetection.
+func (s *AdminConfigMachineLearningDto) GetDuplicateDetection() AdminConfigDuplicateDetectionDto {
+	return s.DuplicateDetection
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigMachineLearningDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetFacialRecognition returns the value of FacialRecognition.
+func (s *AdminConfigMachineLearningDto) GetFacialRecognition() AdminConfigFacialRecognitionDto {
+	return s.FacialRecognition
+}
+
+// GetOcr returns the value of Ocr.
+func (s *AdminConfigMachineLearningDto) GetOcr() AdminConfigOcrDto {
+	return s.Ocr
+}
+
+// GetUrls returns the value of Urls.
+func (s *AdminConfigMachineLearningDto) GetUrls() []string {
+	return s.Urls
+}
+
+// SetAvailabilityChecks sets the value of AvailabilityChecks.
+func (s *AdminConfigMachineLearningDto) SetAvailabilityChecks(val AdminConfigMachineLearningAvailabilityChecksDto) {
+	s.AvailabilityChecks = val
+}
+
+// SetClip sets the value of Clip.
+func (s *AdminConfigMachineLearningDto) SetClip(val AdminConfigClipDto) {
+	s.Clip = val
+}
+
+// SetDuplicateDetection sets the value of DuplicateDetection.
+func (s *AdminConfigMachineLearningDto) SetDuplicateDetection(val AdminConfigDuplicateDetectionDto) {
+	s.DuplicateDetection = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigMachineLearningDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetFacialRecognition sets the value of FacialRecognition.
+func (s *AdminConfigMachineLearningDto) SetFacialRecognition(val AdminConfigFacialRecognitionDto) {
+	s.FacialRecognition = val
+}
+
+// SetOcr sets the value of Ocr.
+func (s *AdminConfigMachineLearningDto) SetOcr(val AdminConfigOcrDto) {
+	s.Ocr = val
+}
+
+// SetUrls sets the value of Urls.
+func (s *AdminConfigMachineLearningDto) SetUrls(val []string) {
+	s.Urls = val
+}
+
+// Ref: #/components/schemas/AdminConfigMapDto
+type AdminConfigMapDto struct {
+	// Dark map style URL.
+	DarkStyle url.URL `json:"darkStyle"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+	// Light map style URL.
+	LightStyle url.URL `json:"lightStyle"`
+}
+
+// GetDarkStyle returns the value of DarkStyle.
+func (s *AdminConfigMapDto) GetDarkStyle() url.URL {
+	return s.DarkStyle
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigMapDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetLightStyle returns the value of LightStyle.
+func (s *AdminConfigMapDto) GetLightStyle() url.URL {
+	return s.LightStyle
+}
+
+// SetDarkStyle sets the value of DarkStyle.
+func (s *AdminConfigMapDto) SetDarkStyle(val url.URL) {
+	s.DarkStyle = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigMapDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetLightStyle sets the value of LightStyle.
+func (s *AdminConfigMapDto) SetLightStyle(val url.URL) {
+	s.LightStyle = val
+}
+
+// Ref: #/components/schemas/AdminConfigMetadataDto
+type AdminConfigMetadataDto struct {
+	Faces AdminConfigFacesDto `json:"faces"`
+}
+
+// GetFaces returns the value of Faces.
+func (s *AdminConfigMetadataDto) GetFaces() AdminConfigFacesDto {
+	return s.Faces
+}
+
+// SetFaces sets the value of Faces.
+func (s *AdminConfigMetadataDto) SetFaces(val AdminConfigFacesDto) {
+	s.Faces = val
+}
+
+// Ref: #/components/schemas/AdminConfigNewVersionCheckDto
+type AdminConfigNewVersionCheckDto struct {
+	Channel ReleaseChannel `json:"channel"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetChannel returns the value of Channel.
+func (s *AdminConfigNewVersionCheckDto) GetChannel() ReleaseChannel {
+	return s.Channel
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigNewVersionCheckDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetChannel sets the value of Channel.
+func (s *AdminConfigNewVersionCheckDto) SetChannel(val ReleaseChannel) {
+	s.Channel = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigNewVersionCheckDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/AdminConfigNightlyTasksDto
+type AdminConfigNightlyTasksDto struct {
+	// Cluster new faces.
+	ClusterNewFaces bool `json:"clusterNewFaces"`
+	// Database cleanup.
+	DatabaseCleanup bool `json:"databaseCleanup"`
+	// Generate memories.
+	GenerateMemories bool `json:"generateMemories"`
+	// Missing thumbnails.
+	MissingThumbnails bool `json:"missingThumbnails"`
+	// Start time (HH:MM).
+	StartTime string `json:"startTime"`
+	// Sync quota usage.
+	SyncQuotaUsage bool `json:"syncQuotaUsage"`
+}
+
+// GetClusterNewFaces returns the value of ClusterNewFaces.
+func (s *AdminConfigNightlyTasksDto) GetClusterNewFaces() bool {
+	return s.ClusterNewFaces
+}
+
+// GetDatabaseCleanup returns the value of DatabaseCleanup.
+func (s *AdminConfigNightlyTasksDto) GetDatabaseCleanup() bool {
+	return s.DatabaseCleanup
+}
+
+// GetGenerateMemories returns the value of GenerateMemories.
+func (s *AdminConfigNightlyTasksDto) GetGenerateMemories() bool {
+	return s.GenerateMemories
+}
+
+// GetMissingThumbnails returns the value of MissingThumbnails.
+func (s *AdminConfigNightlyTasksDto) GetMissingThumbnails() bool {
+	return s.MissingThumbnails
+}
+
+// GetStartTime returns the value of StartTime.
+func (s *AdminConfigNightlyTasksDto) GetStartTime() string {
+	return s.StartTime
+}
+
+// GetSyncQuotaUsage returns the value of SyncQuotaUsage.
+func (s *AdminConfigNightlyTasksDto) GetSyncQuotaUsage() bool {
+	return s.SyncQuotaUsage
+}
+
+// SetClusterNewFaces sets the value of ClusterNewFaces.
+func (s *AdminConfigNightlyTasksDto) SetClusterNewFaces(val bool) {
+	s.ClusterNewFaces = val
+}
+
+// SetDatabaseCleanup sets the value of DatabaseCleanup.
+func (s *AdminConfigNightlyTasksDto) SetDatabaseCleanup(val bool) {
+	s.DatabaseCleanup = val
+}
+
+// SetGenerateMemories sets the value of GenerateMemories.
+func (s *AdminConfigNightlyTasksDto) SetGenerateMemories(val bool) {
+	s.GenerateMemories = val
+}
+
+// SetMissingThumbnails sets the value of MissingThumbnails.
+func (s *AdminConfigNightlyTasksDto) SetMissingThumbnails(val bool) {
+	s.MissingThumbnails = val
+}
+
+// SetStartTime sets the value of StartTime.
+func (s *AdminConfigNightlyTasksDto) SetStartTime(val string) {
+	s.StartTime = val
+}
+
+// SetSyncQuotaUsage sets the value of SyncQuotaUsage.
+func (s *AdminConfigNightlyTasksDto) SetSyncQuotaUsage(val bool) {
+	s.SyncQuotaUsage = val
+}
+
+// Ref: #/components/schemas/AdminConfigNotificationsDto
+type AdminConfigNotificationsDto struct {
+	Apprise AdminConfigAppriseDto `json:"apprise"`
+	SMTP    AdminConfigSmtpDto    `json:"smtp"`
+}
+
+// GetApprise returns the value of Apprise.
+func (s *AdminConfigNotificationsDto) GetApprise() AdminConfigAppriseDto {
+	return s.Apprise
+}
+
+// GetSMTP returns the value of SMTP.
+func (s *AdminConfigNotificationsDto) GetSMTP() AdminConfigSmtpDto {
+	return s.SMTP
+}
+
+// SetApprise sets the value of Apprise.
+func (s *AdminConfigNotificationsDto) SetApprise(val AdminConfigAppriseDto) {
+	s.Apprise = val
+}
+
+// SetSMTP sets the value of SMTP.
+func (s *AdminConfigNotificationsDto) SetSMTP(val AdminConfigSmtpDto) {
+	s.SMTP = val
+}
+
+// Ref: #/components/schemas/AdminConfigOAuthDto
+type AdminConfigOAuthDto struct {
+	// Account management URL.
+	AccountManagementUrl OptString `json:"accountManagementUrl"`
+	// Allow insecure requests.
+	AllowInsecureRequests bool `json:"allowInsecureRequests"`
+	// Auto launch.
+	AutoLaunch bool `json:"autoLaunch"`
+	// Auto register.
+	AutoRegister bool `json:"autoRegister"`
+	// Button text.
+	ButtonText string `json:"buttonText"`
+	// Client ID.
+	ClientId string `json:"clientId"`
+	// Client secret.
+	ClientSecret string `json:"clientSecret"`
+	// Default storage quota.
+	DefaultStorageQuota NilInt `json:"defaultStorageQuota"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+	// End session endpoint.
+	EndSessionEndpoint string `json:"endSessionEndpoint"`
+	// Issuer URL.
+	IssuerUrl string `json:"issuerUrl"`
+	// Mobile override enabled.
+	MobileOverrideEnabled bool `json:"mobileOverrideEnabled"`
+	// Mobile redirect URI (set to empty string to disable).
+	MobileRedirectUri string `json:"mobileRedirectUri"`
+	// Profile signing algorithm.
+	ProfileSigningAlgorithm string `json:"profileSigningAlgorithm"`
+	// OAuth prompt parameter (e.g. select_account, login, consent).
+	Prompt string `json:"prompt"`
+	// Role claim.
+	RoleClaim string `json:"roleClaim"`
+	// Scope.
+	Scope string `json:"scope"`
+	// Signing algorithm.
+	SigningAlgorithm string `json:"signingAlgorithm"`
+	// Storage label claim.
+	StorageLabelClaim string `json:"storageLabelClaim"`
+	// Storage quota claim.
+	StorageQuotaClaim string `json:"storageQuotaClaim"`
+	// Timeout.
+	Timeout                 int                          `json:"timeout"`
+	TokenEndpointAuthMethod OAuthTokenEndpointAuthMethod `json:"tokenEndpointAuthMethod"`
+}
+
+// GetAccountManagementUrl returns the value of AccountManagementUrl.
+func (s *AdminConfigOAuthDto) GetAccountManagementUrl() OptString {
+	return s.AccountManagementUrl
+}
+
+// GetAllowInsecureRequests returns the value of AllowInsecureRequests.
+func (s *AdminConfigOAuthDto) GetAllowInsecureRequests() bool {
+	return s.AllowInsecureRequests
+}
+
+// GetAutoLaunch returns the value of AutoLaunch.
+func (s *AdminConfigOAuthDto) GetAutoLaunch() bool {
+	return s.AutoLaunch
+}
+
+// GetAutoRegister returns the value of AutoRegister.
+func (s *AdminConfigOAuthDto) GetAutoRegister() bool {
+	return s.AutoRegister
+}
+
+// GetButtonText returns the value of ButtonText.
+func (s *AdminConfigOAuthDto) GetButtonText() string {
+	return s.ButtonText
+}
+
+// GetClientId returns the value of ClientId.
+func (s *AdminConfigOAuthDto) GetClientId() string {
+	return s.ClientId
+}
+
+// GetClientSecret returns the value of ClientSecret.
+func (s *AdminConfigOAuthDto) GetClientSecret() string {
+	return s.ClientSecret
+}
+
+// GetDefaultStorageQuota returns the value of DefaultStorageQuota.
+func (s *AdminConfigOAuthDto) GetDefaultStorageQuota() NilInt {
+	return s.DefaultStorageQuota
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigOAuthDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetEndSessionEndpoint returns the value of EndSessionEndpoint.
+func (s *AdminConfigOAuthDto) GetEndSessionEndpoint() string {
+	return s.EndSessionEndpoint
+}
+
+// GetIssuerUrl returns the value of IssuerUrl.
+func (s *AdminConfigOAuthDto) GetIssuerUrl() string {
+	return s.IssuerUrl
+}
+
+// GetMobileOverrideEnabled returns the value of MobileOverrideEnabled.
+func (s *AdminConfigOAuthDto) GetMobileOverrideEnabled() bool {
+	return s.MobileOverrideEnabled
+}
+
+// GetMobileRedirectUri returns the value of MobileRedirectUri.
+func (s *AdminConfigOAuthDto) GetMobileRedirectUri() string {
+	return s.MobileRedirectUri
+}
+
+// GetProfileSigningAlgorithm returns the value of ProfileSigningAlgorithm.
+func (s *AdminConfigOAuthDto) GetProfileSigningAlgorithm() string {
+	return s.ProfileSigningAlgorithm
+}
+
+// GetPrompt returns the value of Prompt.
+func (s *AdminConfigOAuthDto) GetPrompt() string {
+	return s.Prompt
+}
+
+// GetRoleClaim returns the value of RoleClaim.
+func (s *AdminConfigOAuthDto) GetRoleClaim() string {
+	return s.RoleClaim
+}
+
+// GetScope returns the value of Scope.
+func (s *AdminConfigOAuthDto) GetScope() string {
+	return s.Scope
+}
+
+// GetSigningAlgorithm returns the value of SigningAlgorithm.
+func (s *AdminConfigOAuthDto) GetSigningAlgorithm() string {
+	return s.SigningAlgorithm
+}
+
+// GetStorageLabelClaim returns the value of StorageLabelClaim.
+func (s *AdminConfigOAuthDto) GetStorageLabelClaim() string {
+	return s.StorageLabelClaim
+}
+
+// GetStorageQuotaClaim returns the value of StorageQuotaClaim.
+func (s *AdminConfigOAuthDto) GetStorageQuotaClaim() string {
+	return s.StorageQuotaClaim
+}
+
+// GetTimeout returns the value of Timeout.
+func (s *AdminConfigOAuthDto) GetTimeout() int {
+	return s.Timeout
+}
+
+// GetTokenEndpointAuthMethod returns the value of TokenEndpointAuthMethod.
+func (s *AdminConfigOAuthDto) GetTokenEndpointAuthMethod() OAuthTokenEndpointAuthMethod {
+	return s.TokenEndpointAuthMethod
+}
+
+// SetAccountManagementUrl sets the value of AccountManagementUrl.
+func (s *AdminConfigOAuthDto) SetAccountManagementUrl(val OptString) {
+	s.AccountManagementUrl = val
+}
+
+// SetAllowInsecureRequests sets the value of AllowInsecureRequests.
+func (s *AdminConfigOAuthDto) SetAllowInsecureRequests(val bool) {
+	s.AllowInsecureRequests = val
+}
+
+// SetAutoLaunch sets the value of AutoLaunch.
+func (s *AdminConfigOAuthDto) SetAutoLaunch(val bool) {
+	s.AutoLaunch = val
+}
+
+// SetAutoRegister sets the value of AutoRegister.
+func (s *AdminConfigOAuthDto) SetAutoRegister(val bool) {
+	s.AutoRegister = val
+}
+
+// SetButtonText sets the value of ButtonText.
+func (s *AdminConfigOAuthDto) SetButtonText(val string) {
+	s.ButtonText = val
+}
+
+// SetClientId sets the value of ClientId.
+func (s *AdminConfigOAuthDto) SetClientId(val string) {
+	s.ClientId = val
+}
+
+// SetClientSecret sets the value of ClientSecret.
+func (s *AdminConfigOAuthDto) SetClientSecret(val string) {
+	s.ClientSecret = val
+}
+
+// SetDefaultStorageQuota sets the value of DefaultStorageQuota.
+func (s *AdminConfigOAuthDto) SetDefaultStorageQuota(val NilInt) {
+	s.DefaultStorageQuota = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigOAuthDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetEndSessionEndpoint sets the value of EndSessionEndpoint.
+func (s *AdminConfigOAuthDto) SetEndSessionEndpoint(val string) {
+	s.EndSessionEndpoint = val
+}
+
+// SetIssuerUrl sets the value of IssuerUrl.
+func (s *AdminConfigOAuthDto) SetIssuerUrl(val string) {
+	s.IssuerUrl = val
+}
+
+// SetMobileOverrideEnabled sets the value of MobileOverrideEnabled.
+func (s *AdminConfigOAuthDto) SetMobileOverrideEnabled(val bool) {
+	s.MobileOverrideEnabled = val
+}
+
+// SetMobileRedirectUri sets the value of MobileRedirectUri.
+func (s *AdminConfigOAuthDto) SetMobileRedirectUri(val string) {
+	s.MobileRedirectUri = val
+}
+
+// SetProfileSigningAlgorithm sets the value of ProfileSigningAlgorithm.
+func (s *AdminConfigOAuthDto) SetProfileSigningAlgorithm(val string) {
+	s.ProfileSigningAlgorithm = val
+}
+
+// SetPrompt sets the value of Prompt.
+func (s *AdminConfigOAuthDto) SetPrompt(val string) {
+	s.Prompt = val
+}
+
+// SetRoleClaim sets the value of RoleClaim.
+func (s *AdminConfigOAuthDto) SetRoleClaim(val string) {
+	s.RoleClaim = val
+}
+
+// SetScope sets the value of Scope.
+func (s *AdminConfigOAuthDto) SetScope(val string) {
+	s.Scope = val
+}
+
+// SetSigningAlgorithm sets the value of SigningAlgorithm.
+func (s *AdminConfigOAuthDto) SetSigningAlgorithm(val string) {
+	s.SigningAlgorithm = val
+}
+
+// SetStorageLabelClaim sets the value of StorageLabelClaim.
+func (s *AdminConfigOAuthDto) SetStorageLabelClaim(val string) {
+	s.StorageLabelClaim = val
+}
+
+// SetStorageQuotaClaim sets the value of StorageQuotaClaim.
+func (s *AdminConfigOAuthDto) SetStorageQuotaClaim(val string) {
+	s.StorageQuotaClaim = val
+}
+
+// SetTimeout sets the value of Timeout.
+func (s *AdminConfigOAuthDto) SetTimeout(val int) {
+	s.Timeout = val
+}
+
+// SetTokenEndpointAuthMethod sets the value of TokenEndpointAuthMethod.
+func (s *AdminConfigOAuthDto) SetTokenEndpointAuthMethod(val OAuthTokenEndpointAuthMethod) {
+	s.TokenEndpointAuthMethod = val
+}
+
+// Ref: #/components/schemas/AdminConfigOcrDto
+type AdminConfigOcrDto struct {
+	// Whether the task is enabled.
+	Enabled bool `json:"enabled"`
+	// Maximum resolution for OCR processing.
+	MaxResolution int `json:"maxResolution"`
+	// Minimum confidence score for text detection.
+	MinDetectionScore float64 `json:"minDetectionScore"`
+	// Minimum confidence score for text recognition.
+	MinRecognitionScore float64 `json:"minRecognitionScore"`
+	// Name of the model to use.
+	ModelName string `json:"modelName"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigOcrDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetMaxResolution returns the value of MaxResolution.
+func (s *AdminConfigOcrDto) GetMaxResolution() int {
+	return s.MaxResolution
+}
+
+// GetMinDetectionScore returns the value of MinDetectionScore.
+func (s *AdminConfigOcrDto) GetMinDetectionScore() float64 {
+	return s.MinDetectionScore
+}
+
+// GetMinRecognitionScore returns the value of MinRecognitionScore.
+func (s *AdminConfigOcrDto) GetMinRecognitionScore() float64 {
+	return s.MinRecognitionScore
+}
+
+// GetModelName returns the value of ModelName.
+func (s *AdminConfigOcrDto) GetModelName() string {
+	return s.ModelName
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigOcrDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetMaxResolution sets the value of MaxResolution.
+func (s *AdminConfigOcrDto) SetMaxResolution(val int) {
+	s.MaxResolution = val
+}
+
+// SetMinDetectionScore sets the value of MinDetectionScore.
+func (s *AdminConfigOcrDto) SetMinDetectionScore(val float64) {
+	s.MinDetectionScore = val
+}
+
+// SetMinRecognitionScore sets the value of MinRecognitionScore.
+func (s *AdminConfigOcrDto) SetMinRecognitionScore(val float64) {
+	s.MinRecognitionScore = val
+}
+
+// SetModelName sets the value of ModelName.
+func (s *AdminConfigOcrDto) SetModelName(val string) {
+	s.ModelName = val
+}
+
+// Ref: #/components/schemas/AdminConfigPasskeyDto
+type AdminConfigPasskeyDto struct {
+	// Additional domains.
+	AdditionalDomains []url.URL `json:"additionalDomains"`
+	// Passkey domain.
+	Domain NilURI `json:"domain"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetAdditionalDomains returns the value of AdditionalDomains.
+func (s *AdminConfigPasskeyDto) GetAdditionalDomains() []url.URL {
+	return s.AdditionalDomains
+}
+
+// GetDomain returns the value of Domain.
+func (s *AdminConfigPasskeyDto) GetDomain() NilURI {
+	return s.Domain
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigPasskeyDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetAdditionalDomains sets the value of AdditionalDomains.
+func (s *AdminConfigPasskeyDto) SetAdditionalDomains(val []url.URL) {
+	s.AdditionalDomains = val
+}
+
+// SetDomain sets the value of Domain.
+func (s *AdminConfigPasskeyDto) SetDomain(val NilURI) {
+	s.Domain = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigPasskeyDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/AdminConfigPasswordLoginDto
+type AdminConfigPasswordLoginDto struct {
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigPasswordLoginDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigPasswordLoginDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/AdminConfigReverseGeocodingDto
+type AdminConfigReverseGeocodingDto struct {
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigReverseGeocodingDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigReverseGeocodingDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/AdminConfigServerDto
+type AdminConfigServerDto struct {
+	// External domain.
+	ExternalDomain string `json:"externalDomain"`
+	// Login page message.
+	LoginPageMessage string `json:"loginPageMessage"`
+	// Public users.
+	PublicUsers bool `json:"publicUsers"`
+}
+
+// GetExternalDomain returns the value of ExternalDomain.
+func (s *AdminConfigServerDto) GetExternalDomain() string {
+	return s.ExternalDomain
+}
+
+// GetLoginPageMessage returns the value of LoginPageMessage.
+func (s *AdminConfigServerDto) GetLoginPageMessage() string {
+	return s.LoginPageMessage
+}
+
+// GetPublicUsers returns the value of PublicUsers.
+func (s *AdminConfigServerDto) GetPublicUsers() bool {
+	return s.PublicUsers
+}
+
+// SetExternalDomain sets the value of ExternalDomain.
+func (s *AdminConfigServerDto) SetExternalDomain(val string) {
+	s.ExternalDomain = val
+}
+
+// SetLoginPageMessage sets the value of LoginPageMessage.
+func (s *AdminConfigServerDto) SetLoginPageMessage(val string) {
+	s.LoginPageMessage = val
+}
+
+// SetPublicUsers sets the value of PublicUsers.
+func (s *AdminConfigServerDto) SetPublicUsers(val bool) {
+	s.PublicUsers = val
+}
+
+// Ref: #/components/schemas/AdminConfigSmtpDto
+type AdminConfigSmtpDto struct {
+	// Whether SMTP email notifications are enabled.
+	Enabled bool `json:"enabled"`
+	// Email address to send from.
+	From string `json:"from"`
+	// Email address for replies.
+	ReplyTo   string                      `json:"replyTo"`
+	Transport AdminConfigSmtpTransportDto `json:"transport"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigSmtpDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetFrom returns the value of From.
+func (s *AdminConfigSmtpDto) GetFrom() string {
+	return s.From
+}
+
+// GetReplyTo returns the value of ReplyTo.
+func (s *AdminConfigSmtpDto) GetReplyTo() string {
+	return s.ReplyTo
+}
+
+// GetTransport returns the value of Transport.
+func (s *AdminConfigSmtpDto) GetTransport() AdminConfigSmtpTransportDto {
+	return s.Transport
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigSmtpDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetFrom sets the value of From.
+func (s *AdminConfigSmtpDto) SetFrom(val string) {
+	s.From = val
+}
+
+// SetReplyTo sets the value of ReplyTo.
+func (s *AdminConfigSmtpDto) SetReplyTo(val string) {
+	s.ReplyTo = val
+}
+
+// SetTransport sets the value of Transport.
+func (s *AdminConfigSmtpDto) SetTransport(val AdminConfigSmtpTransportDto) {
+	s.Transport = val
+}
+
+// Ref: #/components/schemas/AdminConfigSmtpTransportDto
+type AdminConfigSmtpTransportDto struct {
+	// SMTP server hostname.
+	Host string `json:"host"`
+	// Whether to ignore SSL certificate errors.
+	IgnoreCert bool `json:"ignoreCert"`
+	// SMTP password.
+	Password string `json:"password"`
+	// SMTP server port.
+	Port int `json:"port"`
+	// Whether to use secure connection (TLS/SSL).
+	Secure bool `json:"secure"`
+	// SMTP username.
+	Username string `json:"username"`
+}
+
+// GetHost returns the value of Host.
+func (s *AdminConfigSmtpTransportDto) GetHost() string {
+	return s.Host
+}
+
+// GetIgnoreCert returns the value of IgnoreCert.
+func (s *AdminConfigSmtpTransportDto) GetIgnoreCert() bool {
+	return s.IgnoreCert
+}
+
+// GetPassword returns the value of Password.
+func (s *AdminConfigSmtpTransportDto) GetPassword() string {
+	return s.Password
+}
+
+// GetPort returns the value of Port.
+func (s *AdminConfigSmtpTransportDto) GetPort() int {
+	return s.Port
+}
+
+// GetSecure returns the value of Secure.
+func (s *AdminConfigSmtpTransportDto) GetSecure() bool {
+	return s.Secure
+}
+
+// GetUsername returns the value of Username.
+func (s *AdminConfigSmtpTransportDto) GetUsername() string {
+	return s.Username
+}
+
+// SetHost sets the value of Host.
+func (s *AdminConfigSmtpTransportDto) SetHost(val string) {
+	s.Host = val
+}
+
+// SetIgnoreCert sets the value of IgnoreCert.
+func (s *AdminConfigSmtpTransportDto) SetIgnoreCert(val bool) {
+	s.IgnoreCert = val
+}
+
+// SetPassword sets the value of Password.
+func (s *AdminConfigSmtpTransportDto) SetPassword(val string) {
+	s.Password = val
+}
+
+// SetPort sets the value of Port.
+func (s *AdminConfigSmtpTransportDto) SetPort(val int) {
+	s.Port = val
+}
+
+// SetSecure sets the value of Secure.
+func (s *AdminConfigSmtpTransportDto) SetSecure(val bool) {
+	s.Secure = val
+}
+
+// SetUsername sets the value of Username.
+func (s *AdminConfigSmtpTransportDto) SetUsername(val string) {
+	s.Username = val
+}
+
+// Ref: #/components/schemas/AdminConfigStorageTemplateDto
+type AdminConfigStorageTemplateDto struct {
+	// Enabled.
+	Enabled bool `json:"enabled"`
+	// Hash verification enabled.
+	HashVerificationEnabled bool `json:"hashVerificationEnabled"`
+	// Template.
+	Template string `json:"template"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigStorageTemplateDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetHashVerificationEnabled returns the value of HashVerificationEnabled.
+func (s *AdminConfigStorageTemplateDto) GetHashVerificationEnabled() bool {
+	return s.HashVerificationEnabled
+}
+
+// GetTemplate returns the value of Template.
+func (s *AdminConfigStorageTemplateDto) GetTemplate() string {
+	return s.Template
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigStorageTemplateDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetHashVerificationEnabled sets the value of HashVerificationEnabled.
+func (s *AdminConfigStorageTemplateDto) SetHashVerificationEnabled(val bool) {
+	s.HashVerificationEnabled = val
+}
+
+// SetTemplate sets the value of Template.
+func (s *AdminConfigStorageTemplateDto) SetTemplate(val string) {
+	s.Template = val
+}
+
+// Ref: #/components/schemas/AdminConfigTemplateEmailsDto
+type AdminConfigTemplateEmailsDto struct {
+	// Album invite template.
+	AlbumInviteTemplate string `json:"albumInviteTemplate"`
+	// Album update template.
+	AlbumUpdateTemplate string `json:"albumUpdateTemplate"`
+	// Welcome template.
+	WelcomeTemplate string `json:"welcomeTemplate"`
+}
+
+// GetAlbumInviteTemplate returns the value of AlbumInviteTemplate.
+func (s *AdminConfigTemplateEmailsDto) GetAlbumInviteTemplate() string {
+	return s.AlbumInviteTemplate
+}
+
+// GetAlbumUpdateTemplate returns the value of AlbumUpdateTemplate.
+func (s *AdminConfigTemplateEmailsDto) GetAlbumUpdateTemplate() string {
+	return s.AlbumUpdateTemplate
+}
+
+// GetWelcomeTemplate returns the value of WelcomeTemplate.
+func (s *AdminConfigTemplateEmailsDto) GetWelcomeTemplate() string {
+	return s.WelcomeTemplate
+}
+
+// SetAlbumInviteTemplate sets the value of AlbumInviteTemplate.
+func (s *AdminConfigTemplateEmailsDto) SetAlbumInviteTemplate(val string) {
+	s.AlbumInviteTemplate = val
+}
+
+// SetAlbumUpdateTemplate sets the value of AlbumUpdateTemplate.
+func (s *AdminConfigTemplateEmailsDto) SetAlbumUpdateTemplate(val string) {
+	s.AlbumUpdateTemplate = val
+}
+
+// SetWelcomeTemplate sets the value of WelcomeTemplate.
+func (s *AdminConfigTemplateEmailsDto) SetWelcomeTemplate(val string) {
+	s.WelcomeTemplate = val
+}
+
+// Ref: #/components/schemas/AdminConfigTemplatesDto
+type AdminConfigTemplatesDto struct {
+	Email AdminConfigTemplateEmailsDto `json:"email"`
+}
+
+// GetEmail returns the value of Email.
+func (s *AdminConfigTemplatesDto) GetEmail() AdminConfigTemplateEmailsDto {
+	return s.Email
+}
+
+// SetEmail sets the value of Email.
+func (s *AdminConfigTemplatesDto) SetEmail(val AdminConfigTemplateEmailsDto) {
+	s.Email = val
+}
+
+// Ref: #/components/schemas/AdminConfigThemeDto
+type AdminConfigThemeDto struct {
+	// Custom CSS for theming.
+	CustomCss string `json:"customCss"`
+}
+
+// GetCustomCss returns the value of CustomCss.
+func (s *AdminConfigThemeDto) GetCustomCss() string {
+	return s.CustomCss
+}
+
+// SetCustomCss sets the value of CustomCss.
+func (s *AdminConfigThemeDto) SetCustomCss(val string) {
+	s.CustomCss = val
+}
+
+// Ref: #/components/schemas/AdminConfigTrashDto
+type AdminConfigTrashDto struct {
+	// Days.
+	Days int `json:"days"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetDays returns the value of Days.
+func (s *AdminConfigTrashDto) GetDays() int {
+	return s.Days
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AdminConfigTrashDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetDays sets the value of Days.
+func (s *AdminConfigTrashDto) SetDays(val int) {
+	s.Days = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AdminConfigTrashDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/AdminConfigUserDto
+type AdminConfigUserDto struct {
+	// Delete delay.
+	DeleteDelay int `json:"deleteDelay"`
+}
+
+// GetDeleteDelay returns the value of DeleteDelay.
+func (s *AdminConfigUserDto) GetDeleteDelay() int {
+	return s.DeleteDelay
+}
+
+// SetDeleteDelay sets the value of DeleteDelay.
+func (s *AdminConfigUserDto) SetDeleteDelay(val int) {
+	s.DeleteDelay = val
+}
+
 // Ref: #/components/schemas/AdminOnboardingUpdateDto
 type AdminOnboardingUpdateDto struct {
 	// Is admin onboarded.
@@ -239,8 +2778,8 @@ type AlbumResponseDto struct {
 	// Creation date.
 	CreatedAt time.Time `json:"createdAt"`
 	// Album description.
-	Description string `json:"description"`
-	// End date (latest asset).
+	Description NilString `json:"description"`
+	// UTC representation of (local) end date (latest asset).
 	EndDate OptDateTime `json:"endDate"`
 	// Has shared link.
 	HasSharedLink bool `json:"hasSharedLink"`
@@ -248,12 +2787,14 @@ type AlbumResponseDto struct {
 	ID uuid.UUID `json:"id"`
 	// Activity feed enabled.
 	IsActivityEnabled bool `json:"isActivityEnabled"`
+	// Is album pinned.
+	IsPinned bool `json:"isPinned"`
 	// Last modified asset timestamp.
 	LastModifiedAssetTimestamp OptDateTime   `json:"lastModifiedAssetTimestamp"`
 	Order                      OptAssetOrder `json:"order"`
 	// Is shared album.
 	Shared bool `json:"shared"`
-	// Start date (earliest asset).
+	// UTC representation of (local) start date (earliest asset).
 	StartDate OptDateTime `json:"startDate"`
 	// Last update date.
 	UpdatedAt time.Time `json:"updatedAt"`
@@ -290,7 +2831,7 @@ func (s *AlbumResponseDto) GetCreatedAt() time.Time {
 }
 
 // GetDescription returns the value of Description.
-func (s *AlbumResponseDto) GetDescription() string {
+func (s *AlbumResponseDto) GetDescription() NilString {
 	return s.Description
 }
 
@@ -312,6 +2853,11 @@ func (s *AlbumResponseDto) GetID() uuid.UUID {
 // GetIsActivityEnabled returns the value of IsActivityEnabled.
 func (s *AlbumResponseDto) GetIsActivityEnabled() bool {
 	return s.IsActivityEnabled
+}
+
+// GetIsPinned returns the value of IsPinned.
+func (s *AlbumResponseDto) GetIsPinned() bool {
+	return s.IsPinned
 }
 
 // GetLastModifiedAssetTimestamp returns the value of LastModifiedAssetTimestamp.
@@ -370,7 +2916,7 @@ func (s *AlbumResponseDto) SetCreatedAt(val time.Time) {
 }
 
 // SetDescription sets the value of Description.
-func (s *AlbumResponseDto) SetDescription(val string) {
+func (s *AlbumResponseDto) SetDescription(val NilString) {
 	s.Description = val
 }
 
@@ -392,6 +2938,11 @@ func (s *AlbumResponseDto) SetID(val uuid.UUID) {
 // SetIsActivityEnabled sets the value of IsActivityEnabled.
 func (s *AlbumResponseDto) SetIsActivityEnabled(val bool) {
 	s.IsActivityEnabled = val
+}
+
+// SetIsPinned sets the value of IsPinned.
+func (s *AlbumResponseDto) SetIsPinned(val bool) {
+	s.IsPinned = val
 }
 
 // SetLastModifiedAssetTimestamp sets the value of LastModifiedAssetTimestamp.
@@ -707,8 +3258,18 @@ func (s *ApiKeyCreateDto) SetPermissions(val []Permission) {
 // Ref: #/components/schemas/ApiKeyCreateResponseDto
 type ApiKeyCreateResponseDto struct {
 	ApiKey ApiKeyResponseDto `json:"apiKey"`
+	// Creation date.
+	CreatedAt time.Time `json:"createdAt"`
+	// API key ID.
+	ID uuid.UUID `json:"id"`
+	// API key name.
+	Name string `json:"name"`
+	// List of permissions.
+	Permissions []Permission `json:"permissions"`
 	// API key secret (only shown once).
 	Secret string `json:"secret"`
+	// Last update date.
+	UpdatedAt time.Time `json:"updatedAt"`
 }
 
 // GetApiKey returns the value of ApiKey.
@@ -716,9 +3277,34 @@ func (s *ApiKeyCreateResponseDto) GetApiKey() ApiKeyResponseDto {
 	return s.ApiKey
 }
 
+// GetCreatedAt returns the value of CreatedAt.
+func (s *ApiKeyCreateResponseDto) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// GetID returns the value of ID.
+func (s *ApiKeyCreateResponseDto) GetID() uuid.UUID {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *ApiKeyCreateResponseDto) GetName() string {
+	return s.Name
+}
+
+// GetPermissions returns the value of Permissions.
+func (s *ApiKeyCreateResponseDto) GetPermissions() []Permission {
+	return s.Permissions
+}
+
 // GetSecret returns the value of Secret.
 func (s *ApiKeyCreateResponseDto) GetSecret() string {
 	return s.Secret
+}
+
+// GetUpdatedAt returns the value of UpdatedAt.
+func (s *ApiKeyCreateResponseDto) GetUpdatedAt() time.Time {
+	return s.UpdatedAt
 }
 
 // SetApiKey sets the value of ApiKey.
@@ -726,9 +3312,34 @@ func (s *ApiKeyCreateResponseDto) SetApiKey(val ApiKeyResponseDto) {
 	s.ApiKey = val
 }
 
+// SetCreatedAt sets the value of CreatedAt.
+func (s *ApiKeyCreateResponseDto) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+// SetID sets the value of ID.
+func (s *ApiKeyCreateResponseDto) SetID(val uuid.UUID) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *ApiKeyCreateResponseDto) SetName(val string) {
+	s.Name = val
+}
+
+// SetPermissions sets the value of Permissions.
+func (s *ApiKeyCreateResponseDto) SetPermissions(val []Permission) {
+	s.Permissions = val
+}
+
 // SetSecret sets the value of Secret.
 func (s *ApiKeyCreateResponseDto) SetSecret(val string) {
 	s.Secret = val
+}
+
+// SetUpdatedAt sets the value of UpdatedAt.
+func (s *ApiKeyCreateResponseDto) SetUpdatedAt(val time.Time) {
+	s.UpdatedAt = val
 }
 
 // Ref: #/components/schemas/ApiKeyResponseDto
@@ -823,6 +3434,186 @@ func (s *ApiKeyUpdateDto) SetPermissions(val []Permission) {
 	s.Permissions = val
 }
 
+// Ref: #/components/schemas/AppriseNotificationsResponse
+type AppriseNotificationsResponse struct {
+	// Whether to receive Apprise notifications for album invites.
+	AlbumInvite bool `json:"albumInvite"`
+	// Whether to receive Apprise notifications for album updates.
+	AlbumUpdate bool `json:"albumUpdate"`
+	// Whether Apprise notifications are enabled.
+	Enabled bool `json:"enabled"`
+	// Tag to notify in that configuration.
+	Tag string `json:"tag"`
+	// Apprise URLs to notify.
+	Urls []string `json:"urls"`
+	// Whether to notify through the Apprise configuration set by the administrator instead of the URLs.
+	UseServerConfig bool `json:"useServerConfig"`
+}
+
+// GetAlbumInvite returns the value of AlbumInvite.
+func (s *AppriseNotificationsResponse) GetAlbumInvite() bool {
+	return s.AlbumInvite
+}
+
+// GetAlbumUpdate returns the value of AlbumUpdate.
+func (s *AppriseNotificationsResponse) GetAlbumUpdate() bool {
+	return s.AlbumUpdate
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AppriseNotificationsResponse) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetTag returns the value of Tag.
+func (s *AppriseNotificationsResponse) GetTag() string {
+	return s.Tag
+}
+
+// GetUrls returns the value of Urls.
+func (s *AppriseNotificationsResponse) GetUrls() []string {
+	return s.Urls
+}
+
+// GetUseServerConfig returns the value of UseServerConfig.
+func (s *AppriseNotificationsResponse) GetUseServerConfig() bool {
+	return s.UseServerConfig
+}
+
+// SetAlbumInvite sets the value of AlbumInvite.
+func (s *AppriseNotificationsResponse) SetAlbumInvite(val bool) {
+	s.AlbumInvite = val
+}
+
+// SetAlbumUpdate sets the value of AlbumUpdate.
+func (s *AppriseNotificationsResponse) SetAlbumUpdate(val bool) {
+	s.AlbumUpdate = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AppriseNotificationsResponse) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetTag sets the value of Tag.
+func (s *AppriseNotificationsResponse) SetTag(val string) {
+	s.Tag = val
+}
+
+// SetUrls sets the value of Urls.
+func (s *AppriseNotificationsResponse) SetUrls(val []string) {
+	s.Urls = val
+}
+
+// SetUseServerConfig sets the value of UseServerConfig.
+func (s *AppriseNotificationsResponse) SetUseServerConfig(val bool) {
+	s.UseServerConfig = val
+}
+
+// Ref: #/components/schemas/AppriseNotificationsUpdate
+type AppriseNotificationsUpdate struct {
+	// Whether to receive Apprise notifications for album invites.
+	AlbumInvite OptBool `json:"albumInvite"`
+	// Whether to receive Apprise notifications for album updates.
+	AlbumUpdate OptBool `json:"albumUpdate"`
+	// Whether Apprise notifications are enabled.
+	Enabled OptBool `json:"enabled"`
+	// Tag to notify in that configuration.
+	Tag OptString `json:"tag"`
+	// Apprise URLs to notify.
+	Urls []string `json:"urls"`
+	// Whether to notify through the Apprise configuration set by the administrator instead of the URLs.
+	UseServerConfig OptBool `json:"useServerConfig"`
+}
+
+// GetAlbumInvite returns the value of AlbumInvite.
+func (s *AppriseNotificationsUpdate) GetAlbumInvite() OptBool {
+	return s.AlbumInvite
+}
+
+// GetAlbumUpdate returns the value of AlbumUpdate.
+func (s *AppriseNotificationsUpdate) GetAlbumUpdate() OptBool {
+	return s.AlbumUpdate
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AppriseNotificationsUpdate) GetEnabled() OptBool {
+	return s.Enabled
+}
+
+// GetTag returns the value of Tag.
+func (s *AppriseNotificationsUpdate) GetTag() OptString {
+	return s.Tag
+}
+
+// GetUrls returns the value of Urls.
+func (s *AppriseNotificationsUpdate) GetUrls() []string {
+	return s.Urls
+}
+
+// GetUseServerConfig returns the value of UseServerConfig.
+func (s *AppriseNotificationsUpdate) GetUseServerConfig() OptBool {
+	return s.UseServerConfig
+}
+
+// SetAlbumInvite sets the value of AlbumInvite.
+func (s *AppriseNotificationsUpdate) SetAlbumInvite(val OptBool) {
+	s.AlbumInvite = val
+}
+
+// SetAlbumUpdate sets the value of AlbumUpdate.
+func (s *AppriseNotificationsUpdate) SetAlbumUpdate(val OptBool) {
+	s.AlbumUpdate = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AppriseNotificationsUpdate) SetEnabled(val OptBool) {
+	s.Enabled = val
+}
+
+// SetTag sets the value of Tag.
+func (s *AppriseNotificationsUpdate) SetTag(val OptString) {
+	s.Tag = val
+}
+
+// SetUrls sets the value of Urls.
+func (s *AppriseNotificationsUpdate) SetUrls(val []string) {
+	s.Urls = val
+}
+
+// SetUseServerConfig sets the value of UseServerConfig.
+func (s *AppriseNotificationsUpdate) SetUseServerConfig(val OptBool) {
+	s.UseServerConfig = val
+}
+
+// Ref: #/components/schemas/AppriseTagsResponseDto
+type AppriseTagsResponseDto struct {
+	// Whether the Apprise configuration set by the administrator can be used.
+	Enabled bool `json:"enabled"`
+	// Tags in that configuration.
+	Tags []string `json:"tags"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *AppriseTagsResponseDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetTags returns the value of Tags.
+func (s *AppriseTagsResponseDto) GetTags() []string {
+	return s.Tags
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *AppriseTagsResponseDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetTags sets the value of Tags.
+func (s *AppriseTagsResponseDto) SetTags(val []string) {
+	s.Tags = val
+}
+
 // Ref: #/components/schemas/AssetBulkDeleteDto
 type AssetBulkDeleteDto struct {
 	// Force delete even if in use.
@@ -858,7 +3649,7 @@ type AssetBulkUpdateDto struct {
 	// Relative time offset in minutes.
 	DateTimeRelative OptInt `json:"dateTimeRelative"`
 	// Asset description.
-	Description OptString `json:"description"`
+	Description OptNilString `json:"description"`
 	// Duplicate ID.
 	DuplicateId OptNilString `json:"duplicateId"`
 	// Asset IDs to update.
@@ -887,7 +3678,7 @@ func (s *AssetBulkUpdateDto) GetDateTimeRelative() OptInt {
 }
 
 // GetDescription returns the value of Description.
-func (s *AssetBulkUpdateDto) GetDescription() OptString {
+func (s *AssetBulkUpdateDto) GetDescription() OptNilString {
 	return s.Description
 }
 
@@ -942,7 +3733,7 @@ func (s *AssetBulkUpdateDto) SetDateTimeRelative(val OptInt) {
 }
 
 // SetDescription sets the value of Description.
-func (s *AssetBulkUpdateDto) SetDescription(val OptString) {
+func (s *AssetBulkUpdateDto) SetDescription(val OptNilString) {
 	s.Description = val
 }
 
@@ -1208,6 +3999,8 @@ type AssetFaceCreateDto struct {
 	ImageWidth int `json:"imageWidth"`
 	// Person ID.
 	PersonId uuid.UUID `json:"personId"`
+	// User ID.
+	UserId OptUUID `json:"userId"`
 	// Face bounding box width.
 	Width int `json:"width"`
 	// Face bounding box X coordinate.
@@ -1239,6 +4032,11 @@ func (s *AssetFaceCreateDto) GetImageWidth() int {
 // GetPersonId returns the value of PersonId.
 func (s *AssetFaceCreateDto) GetPersonId() uuid.UUID {
 	return s.PersonId
+}
+
+// GetUserId returns the value of UserId.
+func (s *AssetFaceCreateDto) GetUserId() OptUUID {
+	return s.UserId
 }
 
 // GetWidth returns the value of Width.
@@ -1279,6 +4077,11 @@ func (s *AssetFaceCreateDto) SetImageWidth(val int) {
 // SetPersonId sets the value of PersonId.
 func (s *AssetFaceCreateDto) SetPersonId(val uuid.UUID) {
 	s.PersonId = val
+}
+
+// SetUserId sets the value of UserId.
+func (s *AssetFaceCreateDto) SetUserId(val OptUUID) {
+	s.UserId = val
 }
 
 // SetWidth sets the value of Width.
@@ -1445,6 +4248,8 @@ type AssetFaceUpdateItem struct {
 	AssetId uuid.UUID `json:"assetId"`
 	// Person ID.
 	PersonId uuid.UUID `json:"personId"`
+	// User ID.
+	UserId OptUUID `json:"userId"`
 }
 
 // GetAssetId returns the value of AssetId.
@@ -1457,6 +4262,11 @@ func (s *AssetFaceUpdateItem) GetPersonId() uuid.UUID {
 	return s.PersonId
 }
 
+// GetUserId returns the value of UserId.
+func (s *AssetFaceUpdateItem) GetUserId() OptUUID {
+	return s.UserId
+}
+
 // SetAssetId sets the value of AssetId.
 func (s *AssetFaceUpdateItem) SetAssetId(val uuid.UUID) {
 	s.AssetId = val
@@ -1465,6 +4275,174 @@ func (s *AssetFaceUpdateItem) SetAssetId(val uuid.UUID) {
 // SetPersonId sets the value of PersonId.
 func (s *AssetFaceUpdateItem) SetPersonId(val uuid.UUID) {
 	s.PersonId = val
+}
+
+// SetUserId sets the value of UserId.
+func (s *AssetFaceUpdateItem) SetUserId(val OptUUID) {
+	s.UserId = val
+}
+
+// Ref: #/components/schemas/AssetFileResponseDto
+type AssetFileResponseDto struct {
+	// Creation date.
+	CreatedAt time.Time `json:"createdAt"`
+	// Asset file ID.
+	ID uuid.UUID `json:"id"`
+	// The file was generated from an edit.
+	IsEdited bool `json:"isEdited"`
+	// The file is a progressively encoded JPEG.
+	IsProgressive bool `json:"isProgressive"`
+	// The file is transparent.
+	IsTransparent bool `json:"isTransparent"`
+	// File path.
+	Path string        `json:"path"`
+	Type AssetFileType `json:"type"`
+	// Update date.
+	UpdatedAt time.Time `json:"updatedAt"`
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AssetFileResponseDto) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// GetID returns the value of ID.
+func (s *AssetFileResponseDto) GetID() uuid.UUID {
+	return s.ID
+}
+
+// GetIsEdited returns the value of IsEdited.
+func (s *AssetFileResponseDto) GetIsEdited() bool {
+	return s.IsEdited
+}
+
+// GetIsProgressive returns the value of IsProgressive.
+func (s *AssetFileResponseDto) GetIsProgressive() bool {
+	return s.IsProgressive
+}
+
+// GetIsTransparent returns the value of IsTransparent.
+func (s *AssetFileResponseDto) GetIsTransparent() bool {
+	return s.IsTransparent
+}
+
+// GetPath returns the value of Path.
+func (s *AssetFileResponseDto) GetPath() string {
+	return s.Path
+}
+
+// GetType returns the value of Type.
+func (s *AssetFileResponseDto) GetType() AssetFileType {
+	return s.Type
+}
+
+// GetUpdatedAt returns the value of UpdatedAt.
+func (s *AssetFileResponseDto) GetUpdatedAt() time.Time {
+	return s.UpdatedAt
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AssetFileResponseDto) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+// SetID sets the value of ID.
+func (s *AssetFileResponseDto) SetID(val uuid.UUID) {
+	s.ID = val
+}
+
+// SetIsEdited sets the value of IsEdited.
+func (s *AssetFileResponseDto) SetIsEdited(val bool) {
+	s.IsEdited = val
+}
+
+// SetIsProgressive sets the value of IsProgressive.
+func (s *AssetFileResponseDto) SetIsProgressive(val bool) {
+	s.IsProgressive = val
+}
+
+// SetIsTransparent sets the value of IsTransparent.
+func (s *AssetFileResponseDto) SetIsTransparent(val bool) {
+	s.IsTransparent = val
+}
+
+// SetPath sets the value of Path.
+func (s *AssetFileResponseDto) SetPath(val string) {
+	s.Path = val
+}
+
+// SetType sets the value of Type.
+func (s *AssetFileResponseDto) SetType(val AssetFileType) {
+	s.Type = val
+}
+
+// SetUpdatedAt sets the value of UpdatedAt.
+func (s *AssetFileResponseDto) SetUpdatedAt(val time.Time) {
+	s.UpdatedAt = val
+}
+
+// Type of file.
+// Ref: #/components/schemas/AssetFileType
+type AssetFileType string
+
+const (
+	AssetFileTypeFullsize     AssetFileType = "fullsize"
+	AssetFileTypePreview      AssetFileType = "preview"
+	AssetFileTypeThumbnail    AssetFileType = "thumbnail"
+	AssetFileTypeSidecar      AssetFileType = "sidecar"
+	AssetFileTypeEncodedVideo AssetFileType = "encoded_video"
+)
+
+// AllValues returns all AssetFileType values.
+func (AssetFileType) AllValues() []AssetFileType {
+	return []AssetFileType{
+		AssetFileTypeFullsize,
+		AssetFileTypePreview,
+		AssetFileTypeThumbnail,
+		AssetFileTypeSidecar,
+		AssetFileTypeEncodedVideo,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AssetFileType) MarshalText() ([]byte, error) {
+	switch s {
+	case AssetFileTypeFullsize:
+		return []byte(s), nil
+	case AssetFileTypePreview:
+		return []byte(s), nil
+	case AssetFileTypeThumbnail:
+		return []byte(s), nil
+	case AssetFileTypeSidecar:
+		return []byte(s), nil
+	case AssetFileTypeEncodedVideo:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AssetFileType) UnmarshalText(data []byte) error {
+	switch AssetFileType(data) {
+	case AssetFileTypeFullsize:
+		*s = AssetFileTypeFullsize
+		return nil
+	case AssetFileTypePreview:
+		*s = AssetFileTypePreview
+		return nil
+	case AssetFileTypeThumbnail:
+		*s = AssetFileTypeThumbnail
+		return nil
+	case AssetFileTypeSidecar:
+		*s = AssetFileTypeSidecar
+		return nil
+	case AssetFileTypeEncodedVideo:
+		*s = AssetFileTypeEncodedVideo
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Error reason if failed.
@@ -1811,7 +4789,6 @@ func (s *AssetMediaResponseDto) SetStatus(val AssetMediaStatus) {
 type AssetMediaSize string
 
 const (
-	AssetMediaSizeOriginal  AssetMediaSize = "original"
 	AssetMediaSizeFullsize  AssetMediaSize = "fullsize"
 	AssetMediaSizePreview   AssetMediaSize = "preview"
 	AssetMediaSizeThumbnail AssetMediaSize = "thumbnail"
@@ -1820,7 +4797,6 @@ const (
 // AllValues returns all AssetMediaSize values.
 func (AssetMediaSize) AllValues() []AssetMediaSize {
 	return []AssetMediaSize{
-		AssetMediaSizeOriginal,
 		AssetMediaSizeFullsize,
 		AssetMediaSizePreview,
 		AssetMediaSizeThumbnail,
@@ -1830,8 +4806,6 @@ func (AssetMediaSize) AllValues() []AssetMediaSize {
 // MarshalText implements encoding.TextMarshaler.
 func (s AssetMediaSize) MarshalText() ([]byte, error) {
 	switch s {
-	case AssetMediaSizeOriginal:
-		return []byte(s), nil
 	case AssetMediaSizeFullsize:
 		return []byte(s), nil
 	case AssetMediaSizePreview:
@@ -1846,9 +4820,6 @@ func (s AssetMediaSize) MarshalText() ([]byte, error) {
 // UnmarshalText implements encoding.TextUnmarshaler.
 func (s *AssetMediaSize) UnmarshalText(data []byte) error {
 	switch AssetMediaSize(data) {
-	case AssetMediaSizeOriginal:
-		*s = AssetMediaSizeOriginal
-		return nil
 	case AssetMediaSizeFullsize:
 		*s = AssetMediaSizeFullsize
 		return nil
@@ -2527,10 +5498,8 @@ type AssetResponseDto struct {
 	OriginalPath string             `json:"originalPath"`
 	Owner        OptUserResponseDto `json:"owner"`
 	// Owner user ID.
-	OwnerId uuid.UUID           `json:"ownerId"`
-	People  []PersonResponseDto `json:"people"`
-	// Is resized.
-	Resized OptBool                     `json:"resized"`
+	OwnerId uuid.UUID                   `json:"ownerId"`
+	People  []PersonResponseDto         `json:"people"`
 	Stack   OptNilAssetStackResponseDto `json:"stack"`
 	Tags    []TagResponseDto            `json:"tags"`
 	// Thumbhash for thumbnail generation (base64) also used as the c query param for thumbnail cache
@@ -2663,11 +5632,6 @@ func (s *AssetResponseDto) GetOwnerId() uuid.UUID {
 // GetPeople returns the value of People.
 func (s *AssetResponseDto) GetPeople() []PersonResponseDto {
 	return s.People
-}
-
-// GetResized returns the value of Resized.
-func (s *AssetResponseDto) GetResized() OptBool {
-	return s.Resized
 }
 
 // GetStack returns the value of Stack.
@@ -2823,11 +5787,6 @@ func (s *AssetResponseDto) SetOwnerId(val uuid.UUID) {
 // SetPeople sets the value of People.
 func (s *AssetResponseDto) SetPeople(val []PersonResponseDto) {
 	s.People = val
-}
-
-// SetResized sets the value of Resized.
-func (s *AssetResponseDto) SetResized(val OptBool) {
-	s.Resized = val
 }
 
 // SetStack sets the value of Stack.
@@ -3159,6 +6118,66 @@ func (s *AudioCodec) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/AuthCodeCreateDto
+type AuthCodeCreateDto struct {
+	// PKCE code challenge (S256, base64url).
+	CodeChallenge string `json:"codeChallenge"`
+}
+
+// GetCodeChallenge returns the value of CodeChallenge.
+func (s *AuthCodeCreateDto) GetCodeChallenge() string {
+	return s.CodeChallenge
+}
+
+// SetCodeChallenge sets the value of CodeChallenge.
+func (s *AuthCodeCreateDto) SetCodeChallenge(val string) {
+	s.CodeChallenge = val
+}
+
+// Ref: #/components/schemas/AuthCodeExchangeDto
+type AuthCodeExchangeDto struct {
+	// One-time code.
+	Code string `json:"code"`
+	// PKCE code verifier (base64url).
+	CodeVerifier string `json:"codeVerifier"`
+}
+
+// GetCode returns the value of Code.
+func (s *AuthCodeExchangeDto) GetCode() string {
+	return s.Code
+}
+
+// GetCodeVerifier returns the value of CodeVerifier.
+func (s *AuthCodeExchangeDto) GetCodeVerifier() string {
+	return s.CodeVerifier
+}
+
+// SetCode sets the value of Code.
+func (s *AuthCodeExchangeDto) SetCode(val string) {
+	s.Code = val
+}
+
+// SetCodeVerifier sets the value of CodeVerifier.
+func (s *AuthCodeExchangeDto) SetCodeVerifier(val string) {
+	s.CodeVerifier = val
+}
+
+// Ref: #/components/schemas/AuthCodeResponseDto
+type AuthCodeResponseDto struct {
+	// One-time code.
+	Code string `json:"code"`
+}
+
+// GetCode returns the value of Code.
+func (s *AuthCodeResponseDto) GetCode() string {
+	return s.Code
+}
+
+// SetCode sets the value of Code.
+func (s *AuthCodeResponseDto) SetCode(val string) {
+	s.Code = val
+}
+
 // Ref: #/components/schemas/AuthStatusResponseDto
 type AuthStatusResponseDto struct {
 	// Session expiration date.
@@ -3261,6 +6280,21 @@ func (s *Bearer) SetToken(val string) {
 // SetRoles sets the value of Roles.
 func (s *Bearer) SetRoles(val []string) {
 	s.Roles = val
+}
+
+// Ref: #/components/schemas/BoolFilter
+type BoolFilter struct {
+	Eq bool `json:"eq"`
+}
+
+// GetEq returns the value of Eq.
+func (s *BoolFilter) GetEq() bool {
+	return s.Eq
+}
+
+// SetEq sets the value of Eq.
+func (s *BoolFilter) SetEq(val bool) {
+	s.Eq = val
 }
 
 // Error reason.
@@ -3391,34 +6425,6 @@ func (s *BulkIdsDto) GetIds() []uuid.UUID {
 // SetIds sets the value of Ids.
 func (s *BulkIdsDto) SetIds(val []uuid.UUID) {
 	s.Ids = val
-}
-
-// Ref: #/components/schemas/CLIPConfig
-type CLIPConfig struct {
-	// Whether the task is enabled.
-	Enabled bool `json:"enabled"`
-	// Name of the model to use.
-	ModelName string `json:"modelName"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *CLIPConfig) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetModelName returns the value of ModelName.
-func (s *CLIPConfig) GetModelName() string {
-	return s.ModelName
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *CLIPConfig) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetModelName sets the value of ModelName.
-func (s *CLIPConfig) SetModelName(val string) {
-	s.ModelName = val
 }
 
 // CQ mode.
@@ -3667,6 +6673,77 @@ func (s *ChangePasswordDto) SetPassword(val string) {
 // ChangePinCodeNoContent is response for ChangePinCode operation.
 type ChangePinCodeNoContent struct{}
 
+// ClusterGroupRegeneratePeopleNoContent is response for ClusterGroupRegeneratePeople operation.
+type ClusterGroupRegeneratePeopleNoContent struct{}
+
+// Ref: #/components/schemas/ClusterGroupRequestCreateDto
+type ClusterGroupRequestCreateDto struct {
+	// User to invite into the cluster group.
+	UserId uuid.UUID `json:"userId"`
+}
+
+// GetUserId returns the value of UserId.
+func (s *ClusterGroupRequestCreateDto) GetUserId() uuid.UUID {
+	return s.UserId
+}
+
+// SetUserId sets the value of UserId.
+func (s *ClusterGroupRequestCreateDto) SetUserId(val uuid.UUID) {
+	s.UserId = val
+}
+
+// Ref: #/components/schemas/ClusterGroupRequestResponseDto
+type ClusterGroupRequestResponseDto struct {
+	// Cluster group the user is invited to join.
+	ClusterGroupId uuid.UUID `json:"clusterGroupId"`
+	// Creation date.
+	CreatedAt time.Time `json:"createdAt"`
+	// Request ID.
+	ID uuid.UUID `json:"id"`
+	// User the request was created for.
+	UserId uuid.UUID `json:"userId"`
+}
+
+// GetClusterGroupId returns the value of ClusterGroupId.
+func (s *ClusterGroupRequestResponseDto) GetClusterGroupId() uuid.UUID {
+	return s.ClusterGroupId
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *ClusterGroupRequestResponseDto) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// GetID returns the value of ID.
+func (s *ClusterGroupRequestResponseDto) GetID() uuid.UUID {
+	return s.ID
+}
+
+// GetUserId returns the value of UserId.
+func (s *ClusterGroupRequestResponseDto) GetUserId() uuid.UUID {
+	return s.UserId
+}
+
+// SetClusterGroupId sets the value of ClusterGroupId.
+func (s *ClusterGroupRequestResponseDto) SetClusterGroupId(val uuid.UUID) {
+	s.ClusterGroupId = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *ClusterGroupRequestResponseDto) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+// SetID sets the value of ID.
+func (s *ClusterGroupRequestResponseDto) SetID(val uuid.UUID) {
+	s.ID = val
+}
+
+// SetUserId sets the value of UserId.
+func (s *ClusterGroupRequestResponseDto) SetUserId(val uuid.UUID) {
+	s.UserId = val
+}
+
 // Colorspace.
 // Ref: #/components/schemas/Colorspace
 type Colorspace string
@@ -3704,6 +6781,63 @@ func (s *Colorspace) UnmarshalText(data []byte) error {
 		return nil
 	case ColorspaceP3:
 		*s = ColorspaceP3
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Where a configuration value comes from.
+// Ref: #/components/schemas/ConfigSource
+type ConfigSource string
+
+const (
+	ConfigSourceDefault  ConfigSource = "default"
+	ConfigSourceDatabase ConfigSource = "database"
+	ConfigSourceFile     ConfigSource = "file"
+	ConfigSourceEnv      ConfigSource = "env"
+)
+
+// AllValues returns all ConfigSource values.
+func (ConfigSource) AllValues() []ConfigSource {
+	return []ConfigSource{
+		ConfigSourceDefault,
+		ConfigSourceDatabase,
+		ConfigSourceFile,
+		ConfigSourceEnv,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ConfigSource) MarshalText() ([]byte, error) {
+	switch s {
+	case ConfigSourceDefault:
+		return []byte(s), nil
+	case ConfigSourceDatabase:
+		return []byte(s), nil
+	case ConfigSourceFile:
+		return []byte(s), nil
+	case ConfigSourceEnv:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ConfigSource) UnmarshalText(data []byte) error {
+	switch ConfigSource(data) {
+	case ConfigSourceDefault:
+		*s = ConfigSourceDefault
+		return nil
+	case ConfigSourceDatabase:
+		*s = ConfigSourceDatabase
+		return nil
+	case ConfigSourceFile:
+		*s = ConfigSourceFile
+		return nil
+	case ConfigSourceEnv:
+		*s = ConfigSourceEnv
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -3932,46 +7066,6 @@ func (s *CreateProfileImageResponseDto) SetUserId(val uuid.UUID) {
 	s.UserId = val
 }
 
-// Ref: #/components/schemas/DatabaseBackupConfig
-type DatabaseBackupConfig struct {
-	// Cron expression.
-	CronExpression string `json:"cronExpression"`
-	// Enabled.
-	Enabled bool `json:"enabled"`
-	// Keep last amount.
-	KeepLastAmount int `json:"keepLastAmount"`
-}
-
-// GetCronExpression returns the value of CronExpression.
-func (s *DatabaseBackupConfig) GetCronExpression() string {
-	return s.CronExpression
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *DatabaseBackupConfig) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetKeepLastAmount returns the value of KeepLastAmount.
-func (s *DatabaseBackupConfig) GetKeepLastAmount() int {
-	return s.KeepLastAmount
-}
-
-// SetCronExpression sets the value of CronExpression.
-func (s *DatabaseBackupConfig) SetCronExpression(val string) {
-	s.CronExpression = val
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *DatabaseBackupConfig) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetKeepLastAmount sets the value of KeepLastAmount.
-func (s *DatabaseBackupConfig) SetKeepLastAmount(val int) {
-	s.KeepLastAmount = val
-}
-
 // Ref: #/components/schemas/DatabaseBackupDeleteDto
 type DatabaseBackupDeleteDto struct {
 	// Backup filenames to delete.
@@ -4060,6 +7154,146 @@ func (s *DatabaseBackupUploadDtoMultipart) SetFile(val OptMultipartFile) {
 	s.File = val
 }
 
+// Ref: #/components/schemas/DateFilter
+type DateFilter struct {
+	Eq  OptDateTime `json:"eq"`
+	Gt  OptDateTime `json:"gt"`
+	Gte OptDateTime `json:"gte"`
+	Lt  OptDateTime `json:"lt"`
+	Lte OptDateTime `json:"lte"`
+	Ne  OptDateTime `json:"ne"`
+}
+
+// GetEq returns the value of Eq.
+func (s *DateFilter) GetEq() OptDateTime {
+	return s.Eq
+}
+
+// GetGt returns the value of Gt.
+func (s *DateFilter) GetGt() OptDateTime {
+	return s.Gt
+}
+
+// GetGte returns the value of Gte.
+func (s *DateFilter) GetGte() OptDateTime {
+	return s.Gte
+}
+
+// GetLt returns the value of Lt.
+func (s *DateFilter) GetLt() OptDateTime {
+	return s.Lt
+}
+
+// GetLte returns the value of Lte.
+func (s *DateFilter) GetLte() OptDateTime {
+	return s.Lte
+}
+
+// GetNe returns the value of Ne.
+func (s *DateFilter) GetNe() OptDateTime {
+	return s.Ne
+}
+
+// SetEq sets the value of Eq.
+func (s *DateFilter) SetEq(val OptDateTime) {
+	s.Eq = val
+}
+
+// SetGt sets the value of Gt.
+func (s *DateFilter) SetGt(val OptDateTime) {
+	s.Gt = val
+}
+
+// SetGte sets the value of Gte.
+func (s *DateFilter) SetGte(val OptDateTime) {
+	s.Gte = val
+}
+
+// SetLt sets the value of Lt.
+func (s *DateFilter) SetLt(val OptDateTime) {
+	s.Lt = val
+}
+
+// SetLte sets the value of Lte.
+func (s *DateFilter) SetLte(val OptDateTime) {
+	s.Lte = val
+}
+
+// SetNe sets the value of Ne.
+func (s *DateFilter) SetNe(val OptDateTime) {
+	s.Ne = val
+}
+
+// Ref: #/components/schemas/DateFilterNullable
+type DateFilterNullable struct {
+	Eq  OptNilDateTime `json:"eq"`
+	Gt  OptDateTime    `json:"gt"`
+	Gte OptDateTime    `json:"gte"`
+	Lt  OptDateTime    `json:"lt"`
+	Lte OptDateTime    `json:"lte"`
+	Ne  OptNilDateTime `json:"ne"`
+}
+
+// GetEq returns the value of Eq.
+func (s *DateFilterNullable) GetEq() OptNilDateTime {
+	return s.Eq
+}
+
+// GetGt returns the value of Gt.
+func (s *DateFilterNullable) GetGt() OptDateTime {
+	return s.Gt
+}
+
+// GetGte returns the value of Gte.
+func (s *DateFilterNullable) GetGte() OptDateTime {
+	return s.Gte
+}
+
+// GetLt returns the value of Lt.
+func (s *DateFilterNullable) GetLt() OptDateTime {
+	return s.Lt
+}
+
+// GetLte returns the value of Lte.
+func (s *DateFilterNullable) GetLte() OptDateTime {
+	return s.Lte
+}
+
+// GetNe returns the value of Ne.
+func (s *DateFilterNullable) GetNe() OptNilDateTime {
+	return s.Ne
+}
+
+// SetEq sets the value of Eq.
+func (s *DateFilterNullable) SetEq(val OptNilDateTime) {
+	s.Eq = val
+}
+
+// SetGt sets the value of Gt.
+func (s *DateFilterNullable) SetGt(val OptDateTime) {
+	s.Gt = val
+}
+
+// SetGte sets the value of Gte.
+func (s *DateFilterNullable) SetGte(val OptDateTime) {
+	s.Gte = val
+}
+
+// SetLt sets the value of Lt.
+func (s *DateFilterNullable) SetLt(val OptDateTime) {
+	s.Lt = val
+}
+
+// SetLte sets the value of Lte.
+func (s *DateFilterNullable) SetLte(val OptDateTime) {
+	s.Lte = val
+}
+
+// SetNe sets the value of Ne.
+func (s *DateFilterNullable) SetNe(val OptNilDateTime) {
+	s.Ne = val
+}
+
 // DeleteActivityNoContent is response for DeleteActivity operation.
 type DeleteActivityNoContent struct{}
 
@@ -4072,6 +7306,9 @@ type DeleteAllSessionsNoContent struct{}
 // DeleteApiKeyNoContent is response for DeleteApiKey operation.
 type DeleteApiKeyNoContent struct{}
 
+// DeleteAssetFileNoContent is response for DeleteAssetFile operation.
+type DeleteAssetFileNoContent struct{}
+
 // DeleteAssetMetadataNoContent is response for DeleteAssetMetadata operation.
 type DeleteAssetMetadataNoContent struct{}
 
@@ -4080,6 +7317,9 @@ type DeleteAssetsNoContent struct{}
 
 // DeleteBulkAssetMetadataNoContent is response for DeleteBulkAssetMetadata operation.
 type DeleteBulkAssetMetadataNoContent struct{}
+
+// DeleteClusterGroupRequestNoContent is response for DeleteClusterGroupRequest operation.
+type DeleteClusterGroupRequestNoContent struct{}
 
 // DeleteDatabaseBackupOK is response for DeleteDatabaseBackup operation.
 type DeleteDatabaseBackupOK struct{}
@@ -4107,6 +7347,9 @@ type DeleteNotificationNoContent struct{}
 
 // DeleteNotificationsNoContent is response for DeleteNotifications operation.
 type DeleteNotificationsNoContent struct{}
+
+// DeletePasskeyNoContent is response for DeletePasskey operation.
+type DeletePasskeyNoContent struct{}
 
 // DeletePeopleNoContent is response for DeletePeople operation.
 type DeletePeopleNoContent struct{}
@@ -4146,10 +7389,17 @@ type DeleteWorkflowNoContent struct{}
 
 // Ref: #/components/schemas/DownloadArchiveDto
 type DownloadArchiveDto struct {
+	// The name of the archive to download, without extension.
+	ArchiveName OptString `json:"archiveName"`
 	// Asset IDs.
 	AssetIds []uuid.UUID `json:"assetIds"`
 	// Download edited asset if available.
 	Edited OptBool `json:"edited"`
+}
+
+// GetArchiveName returns the value of ArchiveName.
+func (s *DownloadArchiveDto) GetArchiveName() OptString {
+	return s.ArchiveName
 }
 
 // GetAssetIds returns the value of AssetIds.
@@ -4160,6 +7410,11 @@ func (s *DownloadArchiveDto) GetAssetIds() []uuid.UUID {
 // GetEdited returns the value of Edited.
 func (s *DownloadArchiveDto) GetEdited() OptBool {
 	return s.Edited
+}
+
+// SetArchiveName sets the value of ArchiveName.
+func (s *DownloadArchiveDto) SetArchiveName(val OptString) {
+	s.ArchiveName = val
 }
 
 // SetAssetIds sets the value of AssetIds.
@@ -4208,6 +7463,20 @@ type DownloadArchiveOK struct {
 //
 // Kept to satisfy the io.Reader interface.
 func (s DownloadArchiveOK) Read(p []byte) (n int, err error) {
+	if s.Data == nil {
+		return 0, io.EOF
+	}
+	return s.Data.Read(p)
+}
+
+type DownloadAssetFileOK struct {
+	Data io.Reader
+}
+
+// Read reads data from the Data reader.
+//
+// Kept to satisfy the io.Reader interface.
+func (s DownloadAssetFileOK) Read(p []byte) (n int, err error) {
 	if s.Data == nil {
 		return 0, io.EOF
 	}
@@ -4376,34 +7645,6 @@ func (s *DownloadUpdate) SetArchiveSize(val OptInt) {
 // SetIncludeEmbeddedVideos sets the value of IncludeEmbeddedVideos.
 func (s *DownloadUpdate) SetIncludeEmbeddedVideos(val OptBool) {
 	s.IncludeEmbeddedVideos = val
-}
-
-// Ref: #/components/schemas/DuplicateDetectionConfig
-type DuplicateDetectionConfig struct {
-	// Whether the task is enabled.
-	Enabled bool `json:"enabled"`
-	// Maximum distance threshold for duplicate detection.
-	MaxDistance float64 `json:"maxDistance"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *DuplicateDetectionConfig) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetMaxDistance returns the value of MaxDistance.
-func (s *DuplicateDetectionConfig) GetMaxDistance() float64 {
-	return s.MaxDistance
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *DuplicateDetectionConfig) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetMaxDistance sets the value of MaxDistance.
-func (s *DuplicateDetectionConfig) SetMaxDistance(val float64) {
-	s.MaxDistance = val
 }
 
 // Ref: #/components/schemas/DuplicateResolveDto
@@ -4581,11 +7822,171 @@ func (s *EmailNotificationsUpdate) SetEnabled(val OptBool) {
 	s.Enabled = val
 }
 
+// Email template name.
+// Ref: #/components/schemas/EmailTemplate
+type EmailTemplate string
+
+const (
+	EmailTemplateTest          EmailTemplate = "test"
+	EmailTemplateWelcome       EmailTemplate = "welcome"
+	EmailTemplateResetPassword EmailTemplate = "reset-password"
+	EmailTemplateAlbumInvite   EmailTemplate = "album-invite"
+	EmailTemplateAlbumUpdate   EmailTemplate = "album-update"
+)
+
+// AllValues returns all EmailTemplate values.
+func (EmailTemplate) AllValues() []EmailTemplate {
+	return []EmailTemplate{
+		EmailTemplateTest,
+		EmailTemplateWelcome,
+		EmailTemplateResetPassword,
+		EmailTemplateAlbumInvite,
+		EmailTemplateAlbumUpdate,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s EmailTemplate) MarshalText() ([]byte, error) {
+	switch s {
+	case EmailTemplateTest:
+		return []byte(s), nil
+	case EmailTemplateWelcome:
+		return []byte(s), nil
+	case EmailTemplateResetPassword:
+		return []byte(s), nil
+	case EmailTemplateAlbumInvite:
+		return []byte(s), nil
+	case EmailTemplateAlbumUpdate:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *EmailTemplate) UnmarshalText(data []byte) error {
+	switch EmailTemplate(data) {
+	case EmailTemplateTest:
+		*s = EmailTemplateTest
+		return nil
+	case EmailTemplateWelcome:
+		*s = EmailTemplateWelcome
+		return nil
+	case EmailTemplateResetPassword:
+		*s = EmailTemplateResetPassword
+		return nil
+	case EmailTemplateAlbumInvite:
+		*s = EmailTemplateAlbumInvite
+		return nil
+	case EmailTemplateAlbumUpdate:
+		*s = EmailTemplateAlbumUpdate
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // EmptyQueueNoContent is response for EmptyQueue operation.
 type EmptyQueueNoContent struct{}
 
 // EndSessionNoContent is response for EndSession operation.
 type EndSessionNoContent struct{}
+
+// Ref: #/components/schemas/EnumFilterAssetType
+type EnumFilterAssetType struct {
+	Eq    OptAssetTypeEnum `json:"eq"`
+	In    []AssetTypeEnum  `json:"in"`
+	Ne    OptAssetTypeEnum `json:"ne"`
+	NotIn []AssetTypeEnum  `json:"notIn"`
+}
+
+// GetEq returns the value of Eq.
+func (s *EnumFilterAssetType) GetEq() OptAssetTypeEnum {
+	return s.Eq
+}
+
+// GetIn returns the value of In.
+func (s *EnumFilterAssetType) GetIn() []AssetTypeEnum {
+	return s.In
+}
+
+// GetNe returns the value of Ne.
+func (s *EnumFilterAssetType) GetNe() OptAssetTypeEnum {
+	return s.Ne
+}
+
+// GetNotIn returns the value of NotIn.
+func (s *EnumFilterAssetType) GetNotIn() []AssetTypeEnum {
+	return s.NotIn
+}
+
+// SetEq sets the value of Eq.
+func (s *EnumFilterAssetType) SetEq(val OptAssetTypeEnum) {
+	s.Eq = val
+}
+
+// SetIn sets the value of In.
+func (s *EnumFilterAssetType) SetIn(val []AssetTypeEnum) {
+	s.In = val
+}
+
+// SetNe sets the value of Ne.
+func (s *EnumFilterAssetType) SetNe(val OptAssetTypeEnum) {
+	s.Ne = val
+}
+
+// SetNotIn sets the value of NotIn.
+func (s *EnumFilterAssetType) SetNotIn(val []AssetTypeEnum) {
+	s.NotIn = val
+}
+
+// Ref: #/components/schemas/EnumFilterAssetVisibility
+type EnumFilterAssetVisibility struct {
+	Eq    OptAssetVisibility `json:"eq"`
+	In    []AssetVisibility  `json:"in"`
+	Ne    OptAssetVisibility `json:"ne"`
+	NotIn []AssetVisibility  `json:"notIn"`
+}
+
+// GetEq returns the value of Eq.
+func (s *EnumFilterAssetVisibility) GetEq() OptAssetVisibility {
+	return s.Eq
+}
+
+// GetIn returns the value of In.
+func (s *EnumFilterAssetVisibility) GetIn() []AssetVisibility {
+	return s.In
+}
+
+// GetNe returns the value of Ne.
+func (s *EnumFilterAssetVisibility) GetNe() OptAssetVisibility {
+	return s.Ne
+}
+
+// GetNotIn returns the value of NotIn.
+func (s *EnumFilterAssetVisibility) GetNotIn() []AssetVisibility {
+	return s.NotIn
+}
+
+// SetEq sets the value of Eq.
+func (s *EnumFilterAssetVisibility) SetEq(val OptAssetVisibility) {
+	s.Eq = val
+}
+
+// SetIn sets the value of In.
+func (s *EnumFilterAssetVisibility) SetIn(val []AssetVisibility) {
+	s.In = val
+}
+
+// SetNe sets the value of Ne.
+func (s *EnumFilterAssetVisibility) SetNe(val OptAssetVisibility) {
+	s.Ne = val
+}
+
+// SetNotIn sets the value of NotIn.
+func (s *EnumFilterAssetVisibility) SetNotIn(val []AssetVisibility) {
+	s.NotIn = val
+}
 
 // EXIF response.
 // Ref: #/components/schemas/ExifResponseDto
@@ -4872,70 +8273,6 @@ func (s *FaceDto) SetID(val uuid.UUID) {
 	s.ID = val
 }
 
-// Ref: #/components/schemas/FacialRecognitionConfig
-type FacialRecognitionConfig struct {
-	// Whether the task is enabled.
-	Enabled bool `json:"enabled"`
-	// Maximum distance threshold for face recognition.
-	MaxDistance float64 `json:"maxDistance"`
-	// Minimum number of faces required for recognition.
-	MinFaces int `json:"minFaces"`
-	// Minimum confidence score for face detection.
-	MinScore float64 `json:"minScore"`
-	// Name of the model to use.
-	ModelName string `json:"modelName"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *FacialRecognitionConfig) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetMaxDistance returns the value of MaxDistance.
-func (s *FacialRecognitionConfig) GetMaxDistance() float64 {
-	return s.MaxDistance
-}
-
-// GetMinFaces returns the value of MinFaces.
-func (s *FacialRecognitionConfig) GetMinFaces() int {
-	return s.MinFaces
-}
-
-// GetMinScore returns the value of MinScore.
-func (s *FacialRecognitionConfig) GetMinScore() float64 {
-	return s.MinScore
-}
-
-// GetModelName returns the value of ModelName.
-func (s *FacialRecognitionConfig) GetModelName() string {
-	return s.ModelName
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *FacialRecognitionConfig) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetMaxDistance sets the value of MaxDistance.
-func (s *FacialRecognitionConfig) SetMaxDistance(val float64) {
-	s.MaxDistance = val
-}
-
-// SetMinFaces sets the value of MinFaces.
-func (s *FacialRecognitionConfig) SetMinFaces(val int) {
-	s.MinFaces = val
-}
-
-// SetMinScore sets the value of MinScore.
-func (s *FacialRecognitionConfig) SetMinScore(val float64) {
-	s.MinScore = val
-}
-
-// SetModelName sets the value of ModelName.
-func (s *FacialRecognitionConfig) SetModelName(val string) {
-	s.ModelName = val
-}
-
 // Ref: #/components/schemas/FoldersResponse
 type FoldersResponse struct {
 	// Whether folders are enabled.
@@ -5121,12 +8458,159 @@ func (HlsVideoResolution) AllValues() []HlsVideoResolution {
 	}
 }
 
+// Ref: #/components/schemas/IdFilter
+type IdFilter struct {
+	Eq OptUUID `json:"eq"`
+	Ne OptUUID `json:"ne"`
+}
+
+// GetEq returns the value of Eq.
+func (s *IdFilter) GetEq() OptUUID {
+	return s.Eq
+}
+
+// GetNe returns the value of Ne.
+func (s *IdFilter) GetNe() OptUUID {
+	return s.Ne
+}
+
+// SetEq sets the value of Eq.
+func (s *IdFilter) SetEq(val OptUUID) {
+	s.Eq = val
+}
+
+// SetNe sets the value of Ne.
+func (s *IdFilter) SetNe(val OptUUID) {
+	s.Ne = val
+}
+
+// Ref: #/components/schemas/IdFilterNullable
+type IdFilterNullable struct {
+	Eq OptNilUUID `json:"eq"`
+	Ne OptNilUUID `json:"ne"`
+}
+
+// GetEq returns the value of Eq.
+func (s *IdFilterNullable) GetEq() OptNilUUID {
+	return s.Eq
+}
+
+// GetNe returns the value of Ne.
+func (s *IdFilterNullable) GetNe() OptNilUUID {
+	return s.Ne
+}
+
+// SetEq sets the value of Eq.
+func (s *IdFilterNullable) SetEq(val OptNilUUID) {
+	s.Eq = val
+}
+
+// SetNe sets the value of Ne.
+func (s *IdFilterNullable) SetNe(val OptNilUUID) {
+	s.Ne = val
+}
+
+// Ref: #/components/schemas/IdsFilter
+type IdsFilter struct {
+	All  []uuid.UUID `json:"all"`
+	Any  []uuid.UUID `json:"any"`
+	None []uuid.UUID `json:"none"`
+}
+
+// GetAll returns the value of All.
+func (s *IdsFilter) GetAll() []uuid.UUID {
+	return s.All
+}
+
+// GetAny returns the value of Any.
+func (s *IdsFilter) GetAny() []uuid.UUID {
+	return s.Any
+}
+
+// GetNone returns the value of None.
+func (s *IdsFilter) GetNone() []uuid.UUID {
+	return s.None
+}
+
+// SetAll sets the value of All.
+func (s *IdsFilter) SetAll(val []uuid.UUID) {
+	s.All = val
+}
+
+// SetAny sets the value of Any.
+func (s *IdsFilter) SetAny(val []uuid.UUID) {
+	s.Any = val
+}
+
+// SetNone sets the value of None.
+func (s *IdsFilter) SetNone(val []uuid.UUID) {
+	s.None = val
+}
+
+// Image effort.
+// Ref: #/components/schemas/ImageEffort
+type ImageEffort string
+
+const (
+	ImageEffortLow    ImageEffort = "low"
+	ImageEffortMedium ImageEffort = "medium"
+	ImageEffortHigh   ImageEffort = "high"
+	ImageEffortMax    ImageEffort = "max"
+)
+
+// AllValues returns all ImageEffort values.
+func (ImageEffort) AllValues() []ImageEffort {
+	return []ImageEffort{
+		ImageEffortLow,
+		ImageEffortMedium,
+		ImageEffortHigh,
+		ImageEffortMax,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ImageEffort) MarshalText() ([]byte, error) {
+	switch s {
+	case ImageEffortLow:
+		return []byte(s), nil
+	case ImageEffortMedium:
+		return []byte(s), nil
+	case ImageEffortHigh:
+		return []byte(s), nil
+	case ImageEffortMax:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ImageEffort) UnmarshalText(data []byte) error {
+	switch ImageEffort(data) {
+	case ImageEffortLow:
+		*s = ImageEffortLow
+		return nil
+	case ImageEffortMedium:
+		*s = ImageEffortMedium
+		return nil
+	case ImageEffortHigh:
+		*s = ImageEffortHigh
+		return nil
+	case ImageEffortMax:
+		*s = ImageEffortMax
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Image format.
 // Ref: #/components/schemas/ImageFormat
 type ImageFormat string
 
 const (
 	ImageFormatJpeg ImageFormat = "jpeg"
+	ImageFormatJxl  ImageFormat = "jxl"
 	ImageFormatWEBP ImageFormat = "webp"
 )
 
@@ -5134,6 +8618,7 @@ const (
 func (ImageFormat) AllValues() []ImageFormat {
 	return []ImageFormat{
 		ImageFormatJpeg,
+		ImageFormatJxl,
 		ImageFormatWEBP,
 	}
 }
@@ -5142,6 +8627,8 @@ func (ImageFormat) AllValues() []ImageFormat {
 func (s ImageFormat) MarshalText() ([]byte, error) {
 	switch s {
 	case ImageFormatJpeg:
+		return []byte(s), nil
+	case ImageFormatJxl:
 		return []byte(s), nil
 	case ImageFormatWEBP:
 		return []byte(s), nil
@@ -5155,6 +8642,9 @@ func (s *ImageFormat) UnmarshalText(data []byte) error {
 	switch ImageFormat(data) {
 	case ImageFormatJpeg:
 		*s = ImageFormatJpeg
+		return nil
+	case ImageFormatJxl:
+		*s = ImageFormatJxl
 		return nil
 	case ImageFormatWEBP:
 		*s = ImageFormatWEBP
@@ -5351,6 +8841,7 @@ const (
 	JobNameAssetGenerateThumbnailsQueueAll JobName = "AssetGenerateThumbnailsQueueAll"
 	JobNameAssetGenerateThumbnails         JobName = "AssetGenerateThumbnails"
 	JobNameAuditTableCleanup               JobName = "AuditTableCleanup"
+	JobNameAuthChallengeCleanup            JobName = "AuthChallengeCleanup"
 	JobNameDatabaseBackup                  JobName = "DatabaseBackup"
 	JobNameFacialRecognitionQueueAll       JobName = "FacialRecognitionQueueAll"
 	JobNameFacialRecognition               JobName = "FacialRecognition"
@@ -5359,8 +8850,6 @@ const (
 	JobNameLibraryDeleteCheck              JobName = "LibraryDeleteCheck"
 	JobNameLibraryDelete                   JobName = "LibraryDelete"
 	JobNameLibraryRemoveAsset              JobName = "LibraryRemoveAsset"
-	JobNameLibraryScanAssetsQueueAll       JobName = "LibraryScanAssetsQueueAll"
-	JobNameLibrarySyncAssets               JobName = "LibrarySyncAssets"
 	JobNameLibrarySyncFilesQueueAll        JobName = "LibrarySyncFilesQueueAll"
 	JobNameLibrarySyncFiles                JobName = "LibrarySyncFiles"
 	JobNameLibraryScanQueueAll             JobName = "LibraryScanQueueAll"
@@ -5379,6 +8868,7 @@ const (
 	JobNamePersonGenerateThumbnail         JobName = "PersonGenerateThumbnail"
 	JobNameSessionCleanup                  JobName = "SessionCleanup"
 	JobNameSendMail                        JobName = "SendMail"
+	JobNameSendApprise                     JobName = "SendApprise"
 	JobNameSidecarQueueAll                 JobName = "SidecarQueueAll"
 	JobNameSidecarCheck                    JobName = "SidecarCheck"
 	JobNameSidecarWrite                    JobName = "SidecarWrite"
@@ -5422,6 +8912,7 @@ func (JobName) AllValues() []JobName {
 		JobNameAssetGenerateThumbnailsQueueAll,
 		JobNameAssetGenerateThumbnails,
 		JobNameAuditTableCleanup,
+		JobNameAuthChallengeCleanup,
 		JobNameDatabaseBackup,
 		JobNameFacialRecognitionQueueAll,
 		JobNameFacialRecognition,
@@ -5430,8 +8921,6 @@ func (JobName) AllValues() []JobName {
 		JobNameLibraryDeleteCheck,
 		JobNameLibraryDelete,
 		JobNameLibraryRemoveAsset,
-		JobNameLibraryScanAssetsQueueAll,
-		JobNameLibrarySyncAssets,
 		JobNameLibrarySyncFilesQueueAll,
 		JobNameLibrarySyncFiles,
 		JobNameLibraryScanQueueAll,
@@ -5450,6 +8939,7 @@ func (JobName) AllValues() []JobName {
 		JobNamePersonGenerateThumbnail,
 		JobNameSessionCleanup,
 		JobNameSendMail,
+		JobNameSendApprise,
 		JobNameSidecarQueueAll,
 		JobNameSidecarCheck,
 		JobNameSidecarWrite,
@@ -5510,6 +9000,8 @@ func (s JobName) MarshalText() ([]byte, error) {
 		return []byte(s), nil
 	case JobNameAuditTableCleanup:
 		return []byte(s), nil
+	case JobNameAuthChallengeCleanup:
+		return []byte(s), nil
 	case JobNameDatabaseBackup:
 		return []byte(s), nil
 	case JobNameFacialRecognitionQueueAll:
@@ -5525,10 +9017,6 @@ func (s JobName) MarshalText() ([]byte, error) {
 	case JobNameLibraryDelete:
 		return []byte(s), nil
 	case JobNameLibraryRemoveAsset:
-		return []byte(s), nil
-	case JobNameLibraryScanAssetsQueueAll:
-		return []byte(s), nil
-	case JobNameLibrarySyncAssets:
 		return []byte(s), nil
 	case JobNameLibrarySyncFilesQueueAll:
 		return []byte(s), nil
@@ -5565,6 +9053,8 @@ func (s JobName) MarshalText() ([]byte, error) {
 	case JobNameSessionCleanup:
 		return []byte(s), nil
 	case JobNameSendMail:
+		return []byte(s), nil
+	case JobNameSendApprise:
 		return []byte(s), nil
 	case JobNameSidecarQueueAll:
 		return []byte(s), nil
@@ -5666,6 +9156,9 @@ func (s *JobName) UnmarshalText(data []byte) error {
 	case JobNameAuditTableCleanup:
 		*s = JobNameAuditTableCleanup
 		return nil
+	case JobNameAuthChallengeCleanup:
+		*s = JobNameAuthChallengeCleanup
+		return nil
 	case JobNameDatabaseBackup:
 		*s = JobNameDatabaseBackup
 		return nil
@@ -5689,12 +9182,6 @@ func (s *JobName) UnmarshalText(data []byte) error {
 		return nil
 	case JobNameLibraryRemoveAsset:
 		*s = JobNameLibraryRemoveAsset
-		return nil
-	case JobNameLibraryScanAssetsQueueAll:
-		*s = JobNameLibraryScanAssetsQueueAll
-		return nil
-	case JobNameLibrarySyncAssets:
-		*s = JobNameLibrarySyncAssets
 		return nil
 	case JobNameLibrarySyncFilesQueueAll:
 		*s = JobNameLibrarySyncFilesQueueAll
@@ -5749,6 +9236,9 @@ func (s *JobName) UnmarshalText(data []byte) error {
 		return nil
 	case JobNameSendMail:
 		*s = JobNameSendMail
+		return nil
+	case JobNameSendApprise:
+		*s = JobNameSendApprise
 		return nil
 	case JobNameSidecarQueueAll:
 		*s = JobNameSidecarQueueAll
@@ -5821,21 +9311,8 @@ func (s *JobName) UnmarshalText(data []byte) error {
 	}
 }
 
-// Ref: #/components/schemas/JobSettingsDto
-type JobSettingsDto struct {
-	// Concurrency.
-	Concurrency int `json:"concurrency"`
-}
-
-// GetConcurrency returns the value of Concurrency.
-func (s *JobSettingsDto) GetConcurrency() int {
-	return s.Concurrency
-}
-
-// SetConcurrency sets the value of Concurrency.
-func (s *JobSettingsDto) SetConcurrency(val int) {
-	s.Concurrency = val
-}
+// LeaveClusterGroupNoContent is response for LeaveClusterGroup operation.
+type LeaveClusterGroupNoContent struct{}
 
 // Ref: #/components/schemas/LibraryResponseDto
 type LibraryResponseDto struct {
@@ -6143,9 +9620,9 @@ type LoginResponseDto struct {
 	// Is onboarded.
 	IsOnboarded bool `json:"isOnboarded"`
 	// User name.
-	Name string `json:"name"`
+	Name NilString `json:"name"`
 	// Profile image path.
-	ProfileImagePath string `json:"profileImagePath"`
+	ProfileImagePath NilString `json:"profileImagePath"`
 	// Should change password.
 	ShouldChangePassword bool `json:"shouldChangePassword"`
 	// User email.
@@ -6170,12 +9647,12 @@ func (s *LoginResponseDto) GetIsOnboarded() bool {
 }
 
 // GetName returns the value of Name.
-func (s *LoginResponseDto) GetName() string {
+func (s *LoginResponseDto) GetName() NilString {
 	return s.Name
 }
 
 // GetProfileImagePath returns the value of ProfileImagePath.
-func (s *LoginResponseDto) GetProfileImagePath() string {
+func (s *LoginResponseDto) GetProfileImagePath() NilString {
 	return s.ProfileImagePath
 }
 
@@ -6210,12 +9687,12 @@ func (s *LoginResponseDto) SetIsOnboarded(val bool) {
 }
 
 // SetName sets the value of Name.
-func (s *LoginResponseDto) SetName(val string) {
+func (s *LoginResponseDto) SetName(val NilString) {
 	s.Name = val
 }
 
 // SetProfileImagePath sets the value of ProfileImagePath.
-func (s *LoginResponseDto) SetProfileImagePath(val string) {
+func (s *LoginResponseDto) SetProfileImagePath(val NilString) {
 	s.ProfileImagePath = val
 }
 
@@ -6265,44 +9742,6 @@ func (s *LogoutResponseDto) SetSuccessful(val bool) {
 	s.Successful = val
 }
 
-// Ref: #/components/schemas/MachineLearningAvailabilityChecksDto
-type MachineLearningAvailabilityChecksDto struct {
-	// Enabled.
-	Enabled  bool `json:"enabled"`
-	Interval int  `json:"interval"`
-	Timeout  int  `json:"timeout"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *MachineLearningAvailabilityChecksDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetInterval returns the value of Interval.
-func (s *MachineLearningAvailabilityChecksDto) GetInterval() int {
-	return s.Interval
-}
-
-// GetTimeout returns the value of Timeout.
-func (s *MachineLearningAvailabilityChecksDto) GetTimeout() int {
-	return s.Timeout
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *MachineLearningAvailabilityChecksDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetInterval sets the value of Interval.
-func (s *MachineLearningAvailabilityChecksDto) SetInterval(val int) {
-	s.Interval = val
-}
-
-// SetTimeout sets the value of Timeout.
-func (s *MachineLearningAvailabilityChecksDto) SetTimeout(val int) {
-	s.Timeout = val
-}
-
 // Maintenance action.
 // Ref: #/components/schemas/MaintenanceAction
 type MaintenanceAction string
@@ -6312,6 +9751,7 @@ const (
 	MaintenanceActionEnd                   MaintenanceAction = "end"
 	MaintenanceActionSelectDatabaseRestore MaintenanceAction = "select_database_restore"
 	MaintenanceActionRestoreDatabase       MaintenanceAction = "restore_database"
+	MaintenanceActionRollback              MaintenanceAction = "rollback"
 )
 
 // AllValues returns all MaintenanceAction values.
@@ -6321,6 +9761,7 @@ func (MaintenanceAction) AllValues() []MaintenanceAction {
 		MaintenanceActionEnd,
 		MaintenanceActionSelectDatabaseRestore,
 		MaintenanceActionRestoreDatabase,
+		MaintenanceActionRollback,
 	}
 }
 
@@ -6334,6 +9775,8 @@ func (s MaintenanceAction) MarshalText() ([]byte, error) {
 	case MaintenanceActionSelectDatabaseRestore:
 		return []byte(s), nil
 	case MaintenanceActionRestoreDatabase:
+		return []byte(s), nil
+	case MaintenanceActionRollback:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -6354,6 +9797,9 @@ func (s *MaintenanceAction) UnmarshalText(data []byte) error {
 		return nil
 	case MaintenanceActionRestoreDatabase:
 		*s = MaintenanceActionRestoreDatabase
+		return nil
+	case MaintenanceActionRollback:
+		*s = MaintenanceActionRollback
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -6460,11 +9906,13 @@ func (s *MaintenanceLoginDto) SetToken(val OptString) {
 
 // Ref: #/components/schemas/MaintenanceStatusResponseDto
 type MaintenanceStatusResponseDto struct {
-	Action   MaintenanceAction `json:"action"`
-	Active   bool              `json:"active"`
-	Error    OptString         `json:"error"`
-	Progress OptInt            `json:"progress"`
-	Task     OptString         `json:"task"`
+	Action MaintenanceAction `json:"action"`
+	Active bool              `json:"active"`
+	Error  OptString         `json:"error"`
+	// FUTO Backups job ID.
+	FutoBackupsJobId OptString `json:"futoBackupsJobId"`
+	Progress         OptInt    `json:"progress"`
+	Task             OptString `json:"task"`
 }
 
 // GetAction returns the value of Action.
@@ -6480,6 +9928,11 @@ func (s *MaintenanceStatusResponseDto) GetActive() bool {
 // GetError returns the value of Error.
 func (s *MaintenanceStatusResponseDto) GetError() OptString {
 	return s.Error
+}
+
+// GetFutoBackupsJobId returns the value of FutoBackupsJobId.
+func (s *MaintenanceStatusResponseDto) GetFutoBackupsJobId() OptString {
+	return s.FutoBackupsJobId
 }
 
 // GetProgress returns the value of Progress.
@@ -6505,6 +9958,11 @@ func (s *MaintenanceStatusResponseDto) SetActive(val bool) {
 // SetError sets the value of Error.
 func (s *MaintenanceStatusResponseDto) SetError(val OptString) {
 	s.Error = val
+}
+
+// SetFutoBackupsJobId sets the value of FutoBackupsJobId.
+func (s *MaintenanceStatusResponseDto) SetFutoBackupsJobId(val OptString) {
+	s.FutoBackupsJobId = val
 }
 
 // SetProgress sets the value of Progress.
@@ -6773,6 +10231,8 @@ type MemoriesResponse struct {
 	Duration int `json:"duration"`
 	// Whether memories are enabled.
 	Enabled bool `json:"enabled"`
+	// Whether memories appear in web sidebar.
+	SidebarWeb bool `json:"sidebarWeb"`
 }
 
 // GetDuration returns the value of Duration.
@@ -6785,6 +10245,11 @@ func (s *MemoriesResponse) GetEnabled() bool {
 	return s.Enabled
 }
 
+// GetSidebarWeb returns the value of SidebarWeb.
+func (s *MemoriesResponse) GetSidebarWeb() bool {
+	return s.SidebarWeb
+}
+
 // SetDuration sets the value of Duration.
 func (s *MemoriesResponse) SetDuration(val int) {
 	s.Duration = val
@@ -6795,12 +10260,19 @@ func (s *MemoriesResponse) SetEnabled(val bool) {
 	s.Enabled = val
 }
 
+// SetSidebarWeb sets the value of SidebarWeb.
+func (s *MemoriesResponse) SetSidebarWeb(val bool) {
+	s.SidebarWeb = val
+}
+
 // Ref: #/components/schemas/MemoriesUpdate
 type MemoriesUpdate struct {
 	// Memory duration in seconds.
 	Duration OptInt `json:"duration"`
 	// Whether memories are enabled.
 	Enabled OptBool `json:"enabled"`
+	// Whether memories appear in web sidebar.
+	SidebarWeb OptBool `json:"sidebarWeb"`
 }
 
 // GetDuration returns the value of Duration.
@@ -6813,6 +10285,11 @@ func (s *MemoriesUpdate) GetEnabled() OptBool {
 	return s.Enabled
 }
 
+// GetSidebarWeb returns the value of SidebarWeb.
+func (s *MemoriesUpdate) GetSidebarWeb() OptBool {
+	return s.SidebarWeb
+}
+
 // SetDuration sets the value of Duration.
 func (s *MemoriesUpdate) SetDuration(val OptInt) {
 	s.Duration = val
@@ -6823,11 +10300,16 @@ func (s *MemoriesUpdate) SetEnabled(val OptBool) {
 	s.Enabled = val
 }
 
+// SetSidebarWeb sets the value of SidebarWeb.
+func (s *MemoriesUpdate) SetSidebarWeb(val OptBool) {
+	s.SidebarWeb = val
+}
+
 // Ref: #/components/schemas/MemoryCreateDto
 type MemoryCreateDto struct {
 	// Asset IDs to associate with memory.
-	AssetIds []uuid.UUID  `json:"assetIds"`
-	Data     OnThisDayDto `json:"data"`
+	AssetIds []uuid.UUID   `json:"assetIds"`
+	Data     MemoryDataDto `json:"data"`
 	// Date when memory should be hidden.
 	HideAt OptDateTime `json:"hideAt"`
 	// Is memory saved.
@@ -6847,7 +10329,7 @@ func (s *MemoryCreateDto) GetAssetIds() []uuid.UUID {
 }
 
 // GetData returns the value of Data.
-func (s *MemoryCreateDto) GetData() OnThisDayDto {
+func (s *MemoryCreateDto) GetData() MemoryDataDto {
 	return s.Data
 }
 
@@ -6887,7 +10369,7 @@ func (s *MemoryCreateDto) SetAssetIds(val []uuid.UUID) {
 }
 
 // SetData sets the value of Data.
-func (s *MemoryCreateDto) SetData(val OnThisDayDto) {
+func (s *MemoryCreateDto) SetData(val MemoryDataDto) {
 	s.Data = val
 }
 
@@ -6921,12 +10403,52 @@ func (s *MemoryCreateDto) SetType(val MemoryType) {
 	s.Type = val
 }
 
+// Ref: #/components/schemas/MemoryDataDto
+type MemoryDataDto struct {
+	// Person ID (birthday memories).
+	PersonId OptUUID `json:"personId"`
+	// Name of the person when the memory was created (birthday memories).
+	PersonName OptString `json:"personName"`
+	// Year of the memory.
+	Year int `json:"year"`
+}
+
+// GetPersonId returns the value of PersonId.
+func (s *MemoryDataDto) GetPersonId() OptUUID {
+	return s.PersonId
+}
+
+// GetPersonName returns the value of PersonName.
+func (s *MemoryDataDto) GetPersonName() OptString {
+	return s.PersonName
+}
+
+// GetYear returns the value of Year.
+func (s *MemoryDataDto) GetYear() int {
+	return s.Year
+}
+
+// SetPersonId sets the value of PersonId.
+func (s *MemoryDataDto) SetPersonId(val OptUUID) {
+	s.PersonId = val
+}
+
+// SetPersonName sets the value of PersonName.
+func (s *MemoryDataDto) SetPersonName(val OptString) {
+	s.PersonName = val
+}
+
+// SetYear sets the value of Year.
+func (s *MemoryDataDto) SetYear(val int) {
+	s.Year = val
+}
+
 // Ref: #/components/schemas/MemoryResponseDto
 type MemoryResponseDto struct {
 	Assets []AssetResponseDto `json:"assets"`
 	// Creation date.
-	CreatedAt time.Time    `json:"createdAt"`
-	Data      OnThisDayDto `json:"data"`
+	CreatedAt time.Time     `json:"createdAt"`
+	Data      MemoryDataDto `json:"data"`
 	// Deletion date.
 	DeletedAt OptDateTime `json:"deletedAt"`
 	// Date when memory should be hidden.
@@ -6959,7 +10481,7 @@ func (s *MemoryResponseDto) GetCreatedAt() time.Time {
 }
 
 // GetData returns the value of Data.
-func (s *MemoryResponseDto) GetData() OnThisDayDto {
+func (s *MemoryResponseDto) GetData() MemoryDataDto {
 	return s.Data
 }
 
@@ -7024,7 +10546,7 @@ func (s *MemoryResponseDto) SetCreatedAt(val time.Time) {
 }
 
 // SetData sets the value of Data.
-func (s *MemoryResponseDto) SetData(val OnThisDayDto) {
+func (s *MemoryResponseDto) SetData(val MemoryDataDto) {
 	s.Data = val
 }
 
@@ -7150,12 +10672,14 @@ type MemoryType string
 
 const (
 	MemoryTypeOnThisDay MemoryType = "on_this_day"
+	MemoryTypeBirthday  MemoryType = "birthday"
 )
 
 // AllValues returns all MemoryType values.
 func (MemoryType) AllValues() []MemoryType {
 	return []MemoryType{
 		MemoryTypeOnThisDay,
+		MemoryTypeBirthday,
 	}
 }
 
@@ -7163,6 +10687,8 @@ func (MemoryType) AllValues() []MemoryType {
 func (s MemoryType) MarshalText() ([]byte, error) {
 	switch s {
 	case MemoryTypeOnThisDay:
+		return []byte(s), nil
+	case MemoryTypeBirthday:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -7174,6 +10700,9 @@ func (s *MemoryType) UnmarshalText(data []byte) error {
 	switch MemoryType(data) {
 	case MemoryTypeOnThisDay:
 		*s = MemoryTypeOnThisDay
+		return nil
+	case MemoryTypeBirthday:
+		*s = MemoryTypeBirthday
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -7239,80 +10768,154 @@ func (s *MergePersonDto) SetIds(val []uuid.UUID) {
 // Ref: #/components/schemas/MetadataSearchDto
 type MetadataSearchDto struct {
 	// Filter by album IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	AlbumIds []uuid.UUID `json:"albumIds"`
 	// Filter by file checksum.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Checksum OptString `json:"checksum"`
 	// Filter by city name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	City OptNilString `json:"city"`
 	// Filter by country name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Country OptNilString `json:"country"`
 	// Filter by creation date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	CreatedAfter OptDateTime `json:"createdAfter"`
 	// Filter by creation date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	CreatedBefore OptDateTime `json:"createdBefore"`
+	// Cursor for the next page of results.
+	Cursor OptString `json:"cursor"`
 	// Filter by description text.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Description OptString `json:"description"`
 	// Filter by encoded video file path.
-	EncodedVideoPath OptString `json:"encodedVideoPath"`
+	//
+	// Deprecated: schema marks this property as deprecated.
+	EncodedVideoPath OptString       `json:"encodedVideoPath"`
+	Filter           OptSearchFilter `json:"filter"`
 	// Filter by asset ID.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	ID OptUUID `json:"id"`
 	// Filter by encoded status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsEncoded OptBool `json:"isEncoded"`
 	// Filter by favorite status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsFavorite OptBool `json:"isFavorite"`
 	// Filter by motion photo status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsMotion OptBool `json:"isMotion"`
 	// Filter assets not in any album.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsNotInAlbum OptBool `json:"isNotInAlbum"`
 	// Filter by offline status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsOffline OptBool `json:"isOffline"`
 	// Filter by lens model.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	LensModel OptNilString `json:"lensModel"`
 	// Library ID to filter by.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	LibraryId OptNilUUID `json:"libraryId"`
 	// Filter by camera make.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Make OptNilString `json:"make"`
 	// Filter by camera model.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Model OptNilString `json:"model"`
 	// Filter by OCR text content.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Ocr OptString `json:"ocr"`
 	// Sort order.
-	Order OptAssetOrder `json:"order"`
+	Order   OptAssetOrder  `json:"order"`
+	OrderBy OptSearchOrder `json:"orderBy"`
 	// Filter by original file name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	OriginalFileName OptString `json:"originalFileName"`
 	// Filter by original file path.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	OriginalPath OptString `json:"originalPath"`
 	// Page number.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Page OptInt `json:"page"`
 	// Filter by person IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	PersonIds []uuid.UUID `json:"personIds"`
 	// Filter by preview file path.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	PreviewPath OptString `json:"previewPath"`
 	// Filter by rating [1-5], or null for unrated.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Rating OptNilInt `json:"rating"`
 	// Number of results to return.
 	Size OptInt `json:"size"`
 	// Filter by state/province name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	State OptNilString `json:"state"`
 	// Filter by tag IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TagIds OptNilUUIDArray `json:"tagIds"`
 	// Filter by taken date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TakenAfter OptDateTime `json:"takenAfter"`
 	// Filter by taken date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TakenBefore OptDateTime `json:"takenBefore"`
 	// Filter by thumbnail file path.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	ThumbnailPath OptString `json:"thumbnailPath"`
 	// Filter by trash date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TrashedAfter OptDateTime `json:"trashedAfter"`
 	// Filter by trash date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TrashedBefore OptDateTime      `json:"trashedBefore"`
 	Type          OptAssetTypeEnum `json:"type"`
 	// Filter by update date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	UpdatedAfter OptDateTime `json:"updatedAfter"`
 	// Filter by update date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	UpdatedBefore OptDateTime        `json:"updatedBefore"`
 	Visibility    OptAssetVisibility `json:"visibility"`
 	// Include deleted assets.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	WithDeleted OptBool `json:"withDeleted"`
 	// Include EXIF data in response.
 	WithExif OptBool `json:"withExif"`
@@ -7352,6 +10955,11 @@ func (s *MetadataSearchDto) GetCreatedBefore() OptDateTime {
 	return s.CreatedBefore
 }
 
+// GetCursor returns the value of Cursor.
+func (s *MetadataSearchDto) GetCursor() OptString {
+	return s.Cursor
+}
+
 // GetDescription returns the value of Description.
 func (s *MetadataSearchDto) GetDescription() OptString {
 	return s.Description
@@ -7360,6 +10968,11 @@ func (s *MetadataSearchDto) GetDescription() OptString {
 // GetEncodedVideoPath returns the value of EncodedVideoPath.
 func (s *MetadataSearchDto) GetEncodedVideoPath() OptString {
 	return s.EncodedVideoPath
+}
+
+// GetFilter returns the value of Filter.
+func (s *MetadataSearchDto) GetFilter() OptSearchFilter {
+	return s.Filter
 }
 
 // GetID returns the value of ID.
@@ -7420,6 +11033,11 @@ func (s *MetadataSearchDto) GetOcr() OptString {
 // GetOrder returns the value of Order.
 func (s *MetadataSearchDto) GetOrder() OptAssetOrder {
 	return s.Order
+}
+
+// GetOrderBy returns the value of OrderBy.
+func (s *MetadataSearchDto) GetOrderBy() OptSearchOrder {
+	return s.OrderBy
 }
 
 // GetOriginalFileName returns the value of OriginalFileName.
@@ -7562,6 +11180,11 @@ func (s *MetadataSearchDto) SetCreatedBefore(val OptDateTime) {
 	s.CreatedBefore = val
 }
 
+// SetCursor sets the value of Cursor.
+func (s *MetadataSearchDto) SetCursor(val OptString) {
+	s.Cursor = val
+}
+
 // SetDescription sets the value of Description.
 func (s *MetadataSearchDto) SetDescription(val OptString) {
 	s.Description = val
@@ -7570,6 +11193,11 @@ func (s *MetadataSearchDto) SetDescription(val OptString) {
 // SetEncodedVideoPath sets the value of EncodedVideoPath.
 func (s *MetadataSearchDto) SetEncodedVideoPath(val OptString) {
 	s.EncodedVideoPath = val
+}
+
+// SetFilter sets the value of Filter.
+func (s *MetadataSearchDto) SetFilter(val OptSearchFilter) {
+	s.Filter = val
 }
 
 // SetID sets the value of ID.
@@ -7630,6 +11258,11 @@ func (s *MetadataSearchDto) SetOcr(val OptString) {
 // SetOrder sets the value of Order.
 func (s *MetadataSearchDto) SetOrder(val OptAssetOrder) {
 	s.Order = val
+}
+
+// SetOrderBy sets the value of OrderBy.
+func (s *MetadataSearchDto) SetOrderBy(val OptSearchOrder) {
+	s.OrderBy = val
 }
 
 // SetOriginalFileName sets the value of OriginalFileName.
@@ -8051,6 +11684,51 @@ func (o NilString) Get() (v string, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o NilString) Or(d string) string {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilURI returns new NilURI with value set to v.
+func NewNilURI(v url.URL) NilURI {
+	return NilURI{
+		Value: v,
+	}
+}
+
+// NilURI is nullable url.URL.
+type NilURI struct {
+	Value url.URL
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilURI) SetTo(v url.URL) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilURI) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilURI) SetToNull() {
+	o.Null = true
+	var v url.URL
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilURI) Get() (v url.URL, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilURI) Or(d url.URL) url.URL {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -8523,12 +12201,13 @@ func (s *NotificationLevel) UnmarshalText(data []byte) error {
 type NotificationType string
 
 const (
-	NotificationTypeJobFailed     NotificationType = "JobFailed"
-	NotificationTypeBackupFailed  NotificationType = "BackupFailed"
-	NotificationTypeSystemMessage NotificationType = "SystemMessage"
-	NotificationTypeAlbumInvite   NotificationType = "AlbumInvite"
-	NotificationTypeAlbumUpdate   NotificationType = "AlbumUpdate"
-	NotificationTypeCustom        NotificationType = "Custom"
+	NotificationTypeJobFailed           NotificationType = "JobFailed"
+	NotificationTypeBackupFailed        NotificationType = "BackupFailed"
+	NotificationTypeSystemMessage       NotificationType = "SystemMessage"
+	NotificationTypeAlbumInvite         NotificationType = "AlbumInvite"
+	NotificationTypeAlbumUpdate         NotificationType = "AlbumUpdate"
+	NotificationTypeClusterGroupRequest NotificationType = "ClusterGroupRequest"
+	NotificationTypeCustom              NotificationType = "Custom"
 )
 
 // AllValues returns all NotificationType values.
@@ -8539,6 +12218,7 @@ func (NotificationType) AllValues() []NotificationType {
 		NotificationTypeSystemMessage,
 		NotificationTypeAlbumInvite,
 		NotificationTypeAlbumUpdate,
+		NotificationTypeClusterGroupRequest,
 		NotificationTypeCustom,
 	}
 }
@@ -8555,6 +12235,8 @@ func (s NotificationType) MarshalText() ([]byte, error) {
 	case NotificationTypeAlbumInvite:
 		return []byte(s), nil
 	case NotificationTypeAlbumUpdate:
+		return []byte(s), nil
+	case NotificationTypeClusterGroupRequest:
 		return []byte(s), nil
 	case NotificationTypeCustom:
 		return []byte(s), nil
@@ -8580,6 +12262,9 @@ func (s *NotificationType) UnmarshalText(data []byte) error {
 		return nil
 	case NotificationTypeAlbumUpdate:
 		*s = NotificationTypeAlbumUpdate
+		return nil
+	case NotificationTypeClusterGroupRequest:
+		*s = NotificationTypeClusterGroupRequest
 		return nil
 	case NotificationTypeCustom:
 		*s = NotificationTypeCustom
@@ -8631,6 +12316,190 @@ func (s *NotificationUpdateDto) GetReadAt() OptNilDateTime {
 // SetReadAt sets the value of ReadAt.
 func (s *NotificationUpdateDto) SetReadAt(val OptNilDateTime) {
 	s.ReadAt = val
+}
+
+// Ref: #/components/schemas/NumberFilter
+type NumberFilter struct {
+	Eq    OptFloat64 `json:"eq"`
+	Gt    OptFloat64 `json:"gt"`
+	Gte   OptFloat64 `json:"gte"`
+	In    []float64  `json:"in"`
+	Lt    OptFloat64 `json:"lt"`
+	Lte   OptFloat64 `json:"lte"`
+	Ne    OptFloat64 `json:"ne"`
+	NotIn []float64  `json:"notIn"`
+}
+
+// GetEq returns the value of Eq.
+func (s *NumberFilter) GetEq() OptFloat64 {
+	return s.Eq
+}
+
+// GetGt returns the value of Gt.
+func (s *NumberFilter) GetGt() OptFloat64 {
+	return s.Gt
+}
+
+// GetGte returns the value of Gte.
+func (s *NumberFilter) GetGte() OptFloat64 {
+	return s.Gte
+}
+
+// GetIn returns the value of In.
+func (s *NumberFilter) GetIn() []float64 {
+	return s.In
+}
+
+// GetLt returns the value of Lt.
+func (s *NumberFilter) GetLt() OptFloat64 {
+	return s.Lt
+}
+
+// GetLte returns the value of Lte.
+func (s *NumberFilter) GetLte() OptFloat64 {
+	return s.Lte
+}
+
+// GetNe returns the value of Ne.
+func (s *NumberFilter) GetNe() OptFloat64 {
+	return s.Ne
+}
+
+// GetNotIn returns the value of NotIn.
+func (s *NumberFilter) GetNotIn() []float64 {
+	return s.NotIn
+}
+
+// SetEq sets the value of Eq.
+func (s *NumberFilter) SetEq(val OptFloat64) {
+	s.Eq = val
+}
+
+// SetGt sets the value of Gt.
+func (s *NumberFilter) SetGt(val OptFloat64) {
+	s.Gt = val
+}
+
+// SetGte sets the value of Gte.
+func (s *NumberFilter) SetGte(val OptFloat64) {
+	s.Gte = val
+}
+
+// SetIn sets the value of In.
+func (s *NumberFilter) SetIn(val []float64) {
+	s.In = val
+}
+
+// SetLt sets the value of Lt.
+func (s *NumberFilter) SetLt(val OptFloat64) {
+	s.Lt = val
+}
+
+// SetLte sets the value of Lte.
+func (s *NumberFilter) SetLte(val OptFloat64) {
+	s.Lte = val
+}
+
+// SetNe sets the value of Ne.
+func (s *NumberFilter) SetNe(val OptFloat64) {
+	s.Ne = val
+}
+
+// SetNotIn sets the value of NotIn.
+func (s *NumberFilter) SetNotIn(val []float64) {
+	s.NotIn = val
+}
+
+// Ref: #/components/schemas/NumberFilterNullable
+type NumberFilterNullable struct {
+	Eq    OptNilFloat64 `json:"eq"`
+	Gt    OptFloat64    `json:"gt"`
+	Gte   OptFloat64    `json:"gte"`
+	In    []float64     `json:"in"`
+	Lt    OptFloat64    `json:"lt"`
+	Lte   OptFloat64    `json:"lte"`
+	Ne    OptNilFloat64 `json:"ne"`
+	NotIn []float64     `json:"notIn"`
+}
+
+// GetEq returns the value of Eq.
+func (s *NumberFilterNullable) GetEq() OptNilFloat64 {
+	return s.Eq
+}
+
+// GetGt returns the value of Gt.
+func (s *NumberFilterNullable) GetGt() OptFloat64 {
+	return s.Gt
+}
+
+// GetGte returns the value of Gte.
+func (s *NumberFilterNullable) GetGte() OptFloat64 {
+	return s.Gte
+}
+
+// GetIn returns the value of In.
+func (s *NumberFilterNullable) GetIn() []float64 {
+	return s.In
+}
+
+// GetLt returns the value of Lt.
+func (s *NumberFilterNullable) GetLt() OptFloat64 {
+	return s.Lt
+}
+
+// GetLte returns the value of Lte.
+func (s *NumberFilterNullable) GetLte() OptFloat64 {
+	return s.Lte
+}
+
+// GetNe returns the value of Ne.
+func (s *NumberFilterNullable) GetNe() OptNilFloat64 {
+	return s.Ne
+}
+
+// GetNotIn returns the value of NotIn.
+func (s *NumberFilterNullable) GetNotIn() []float64 {
+	return s.NotIn
+}
+
+// SetEq sets the value of Eq.
+func (s *NumberFilterNullable) SetEq(val OptNilFloat64) {
+	s.Eq = val
+}
+
+// SetGt sets the value of Gt.
+func (s *NumberFilterNullable) SetGt(val OptFloat64) {
+	s.Gt = val
+}
+
+// SetGte sets the value of Gte.
+func (s *NumberFilterNullable) SetGte(val OptFloat64) {
+	s.Gte = val
+}
+
+// SetIn sets the value of In.
+func (s *NumberFilterNullable) SetIn(val []float64) {
+	s.In = val
+}
+
+// SetLt sets the value of Lt.
+func (s *NumberFilterNullable) SetLt(val OptFloat64) {
+	s.Lt = val
+}
+
+// SetLte sets the value of Lte.
+func (s *NumberFilterNullable) SetLte(val OptFloat64) {
+	s.Lte = val
+}
+
+// SetNe sets the value of Ne.
+func (s *NumberFilterNullable) SetNe(val OptNilFloat64) {
+	s.Ne = val
+}
+
+// SetNotIn sets the value of NotIn.
+func (s *NumberFilterNullable) SetNotIn(val []float64) {
+	s.NotIn = val
 }
 
 // Ref: #/components/schemas/OAuthAuthorizeResponseDto
@@ -8786,86 +12655,6 @@ func (s *OAuthTokenEndpointAuthMethod) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
-}
-
-// Ref: #/components/schemas/OcrConfig
-type OcrConfig struct {
-	// Whether the task is enabled.
-	Enabled bool `json:"enabled"`
-	// Maximum resolution for OCR processing.
-	MaxResolution int `json:"maxResolution"`
-	// Minimum confidence score for text detection.
-	MinDetectionScore float64 `json:"minDetectionScore"`
-	// Minimum confidence score for text recognition.
-	MinRecognitionScore float64 `json:"minRecognitionScore"`
-	// Name of the model to use.
-	ModelName string `json:"modelName"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *OcrConfig) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetMaxResolution returns the value of MaxResolution.
-func (s *OcrConfig) GetMaxResolution() int {
-	return s.MaxResolution
-}
-
-// GetMinDetectionScore returns the value of MinDetectionScore.
-func (s *OcrConfig) GetMinDetectionScore() float64 {
-	return s.MinDetectionScore
-}
-
-// GetMinRecognitionScore returns the value of MinRecognitionScore.
-func (s *OcrConfig) GetMinRecognitionScore() float64 {
-	return s.MinRecognitionScore
-}
-
-// GetModelName returns the value of ModelName.
-func (s *OcrConfig) GetModelName() string {
-	return s.ModelName
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *OcrConfig) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetMaxResolution sets the value of MaxResolution.
-func (s *OcrConfig) SetMaxResolution(val int) {
-	s.MaxResolution = val
-}
-
-// SetMinDetectionScore sets the value of MinDetectionScore.
-func (s *OcrConfig) SetMinDetectionScore(val float64) {
-	s.MinDetectionScore = val
-}
-
-// SetMinRecognitionScore sets the value of MinRecognitionScore.
-func (s *OcrConfig) SetMinRecognitionScore(val float64) {
-	s.MinRecognitionScore = val
-}
-
-// SetModelName sets the value of ModelName.
-func (s *OcrConfig) SetModelName(val string) {
-	s.ModelName = val
-}
-
-// Ref: #/components/schemas/OnThisDayDto
-type OnThisDayDto struct {
-	// Year for on this day memory.
-	Year int `json:"year"`
-}
-
-// GetYear returns the value of Year.
-func (s *OnThisDayDto) GetYear() int {
-	return s.Year
-}
-
-// SetYear sets the value of Year.
-func (s *OnThisDayDto) SetYear(val int) {
-	s.Year = val
 }
 
 // Ref: #/components/schemas/OnboardingDto
@@ -9032,6 +12821,98 @@ func (o OptAlbumsUpdate) Get() (v AlbumsUpdate, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAlbumsUpdate) Or(d AlbumsUpdate) AlbumsUpdate {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAppriseNotificationsUpdate returns new OptAppriseNotificationsUpdate with value set to v.
+func NewOptAppriseNotificationsUpdate(v AppriseNotificationsUpdate) OptAppriseNotificationsUpdate {
+	return OptAppriseNotificationsUpdate{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAppriseNotificationsUpdate is optional AppriseNotificationsUpdate.
+type OptAppriseNotificationsUpdate struct {
+	Value AppriseNotificationsUpdate
+	Set   bool
+}
+
+// IsSet returns true if OptAppriseNotificationsUpdate was set.
+func (o OptAppriseNotificationsUpdate) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAppriseNotificationsUpdate) Reset() {
+	var v AppriseNotificationsUpdate
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAppriseNotificationsUpdate) SetTo(v AppriseNotificationsUpdate) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAppriseNotificationsUpdate) Get() (v AppriseNotificationsUpdate, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAppriseNotificationsUpdate) Or(d AppriseNotificationsUpdate) AppriseNotificationsUpdate {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAssetFileType returns new OptAssetFileType with value set to v.
+func NewOptAssetFileType(v AssetFileType) OptAssetFileType {
+	return OptAssetFileType{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAssetFileType is optional AssetFileType.
+type OptAssetFileType struct {
+	Value AssetFileType
+	Set   bool
+}
+
+// IsSet returns true if OptAssetFileType was set.
+func (o OptAssetFileType) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAssetFileType) Reset() {
+	var v AssetFileType
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAssetFileType) SetTo(v AssetFileType) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAssetFileType) Get() (v AssetFileType, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAssetFileType) Or(d AssetFileType) AssetFileType {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -9452,6 +13333,52 @@ func (o OptBool) Or(d bool) bool {
 	return d
 }
 
+// NewOptBoolFilter returns new OptBoolFilter with value set to v.
+func NewOptBoolFilter(v BoolFilter) OptBoolFilter {
+	return OptBoolFilter{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptBoolFilter is optional BoolFilter.
+type OptBoolFilter struct {
+	Value BoolFilter
+	Set   bool
+}
+
+// IsSet returns true if OptBoolFilter was set.
+func (o OptBoolFilter) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptBoolFilter) Reset() {
+	var v BoolFilter
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptBoolFilter) SetTo(v BoolFilter) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptBoolFilter) Get() (v BoolFilter, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptBoolFilter) Or(d BoolFilter) BoolFilter {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptBulkIdErrorReason returns new OptBulkIdErrorReason with value set to v.
 func NewOptBulkIdErrorReason(v BulkIdErrorReason) OptBulkIdErrorReason {
 	return OptBulkIdErrorReason{
@@ -9636,6 +13563,98 @@ func (o OptDate) Or(d time.Time) time.Time {
 	return d
 }
 
+// NewOptDateFilter returns new OptDateFilter with value set to v.
+func NewOptDateFilter(v DateFilter) OptDateFilter {
+	return OptDateFilter{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptDateFilter is optional DateFilter.
+type OptDateFilter struct {
+	Value DateFilter
+	Set   bool
+}
+
+// IsSet returns true if OptDateFilter was set.
+func (o OptDateFilter) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptDateFilter) Reset() {
+	var v DateFilter
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptDateFilter) SetTo(v DateFilter) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptDateFilter) Get() (v DateFilter, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptDateFilter) Or(d DateFilter) DateFilter {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptDateFilterNullable returns new OptDateFilterNullable with value set to v.
+func NewOptDateFilterNullable(v DateFilterNullable) OptDateFilterNullable {
+	return OptDateFilterNullable{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptDateFilterNullable is optional DateFilterNullable.
+type OptDateFilterNullable struct {
+	Value DateFilterNullable
+	Set   bool
+}
+
+// IsSet returns true if OptDateFilterNullable was set.
+func (o OptDateFilterNullable) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptDateFilterNullable) Reset() {
+	var v DateFilterNullable
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptDateFilterNullable) SetTo(v DateFilterNullable) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptDateFilterNullable) Get() (v DateFilterNullable, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptDateFilterNullable) Or(d DateFilterNullable) DateFilterNullable {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptDateTime returns new OptDateTime with value set to v.
 func NewOptDateTime(v time.Time) OptDateTime {
 	return OptDateTime{
@@ -9774,6 +13793,98 @@ func (o OptEmailNotificationsUpdate) Or(d EmailNotificationsUpdate) EmailNotific
 	return d
 }
 
+// NewOptEnumFilterAssetType returns new OptEnumFilterAssetType with value set to v.
+func NewOptEnumFilterAssetType(v EnumFilterAssetType) OptEnumFilterAssetType {
+	return OptEnumFilterAssetType{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptEnumFilterAssetType is optional EnumFilterAssetType.
+type OptEnumFilterAssetType struct {
+	Value EnumFilterAssetType
+	Set   bool
+}
+
+// IsSet returns true if OptEnumFilterAssetType was set.
+func (o OptEnumFilterAssetType) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptEnumFilterAssetType) Reset() {
+	var v EnumFilterAssetType
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptEnumFilterAssetType) SetTo(v EnumFilterAssetType) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptEnumFilterAssetType) Get() (v EnumFilterAssetType, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptEnumFilterAssetType) Or(d EnumFilterAssetType) EnumFilterAssetType {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptEnumFilterAssetVisibility returns new OptEnumFilterAssetVisibility with value set to v.
+func NewOptEnumFilterAssetVisibility(v EnumFilterAssetVisibility) OptEnumFilterAssetVisibility {
+	return OptEnumFilterAssetVisibility{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptEnumFilterAssetVisibility is optional EnumFilterAssetVisibility.
+type OptEnumFilterAssetVisibility struct {
+	Value EnumFilterAssetVisibility
+	Set   bool
+}
+
+// IsSet returns true if OptEnumFilterAssetVisibility was set.
+func (o OptEnumFilterAssetVisibility) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptEnumFilterAssetVisibility) Reset() {
+	var v EnumFilterAssetVisibility
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptEnumFilterAssetVisibility) SetTo(v EnumFilterAssetVisibility) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptEnumFilterAssetVisibility) Get() (v EnumFilterAssetVisibility, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptEnumFilterAssetVisibility) Or(d EnumFilterAssetVisibility) EnumFilterAssetVisibility {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptExifResponseDto returns new OptExifResponseDto with value set to v.
 func NewOptExifResponseDto(v ExifResponseDto) OptExifResponseDto {
 	return OptExifResponseDto{
@@ -9906,6 +14017,144 @@ func (o OptFoldersUpdate) Get() (v FoldersUpdate, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptFoldersUpdate) Or(d FoldersUpdate) FoldersUpdate {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptIdFilter returns new OptIdFilter with value set to v.
+func NewOptIdFilter(v IdFilter) OptIdFilter {
+	return OptIdFilter{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptIdFilter is optional IdFilter.
+type OptIdFilter struct {
+	Value IdFilter
+	Set   bool
+}
+
+// IsSet returns true if OptIdFilter was set.
+func (o OptIdFilter) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptIdFilter) Reset() {
+	var v IdFilter
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptIdFilter) SetTo(v IdFilter) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptIdFilter) Get() (v IdFilter, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptIdFilter) Or(d IdFilter) IdFilter {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptIdFilterNullable returns new OptIdFilterNullable with value set to v.
+func NewOptIdFilterNullable(v IdFilterNullable) OptIdFilterNullable {
+	return OptIdFilterNullable{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptIdFilterNullable is optional IdFilterNullable.
+type OptIdFilterNullable struct {
+	Value IdFilterNullable
+	Set   bool
+}
+
+// IsSet returns true if OptIdFilterNullable was set.
+func (o OptIdFilterNullable) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptIdFilterNullable) Reset() {
+	var v IdFilterNullable
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptIdFilterNullable) SetTo(v IdFilterNullable) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptIdFilterNullable) Get() (v IdFilterNullable, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptIdFilterNullable) Or(d IdFilterNullable) IdFilterNullable {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptIdsFilter returns new OptIdsFilter with value set to v.
+func NewOptIdsFilter(v IdsFilter) OptIdsFilter {
+	return OptIdsFilter{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptIdsFilter is optional IdsFilter.
+type OptIdsFilter struct {
+	Value IdsFilter
+	Set   bool
+}
+
+// IsSet returns true if OptIdsFilter was set.
+func (o OptIdsFilter) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptIdsFilter) Reset() {
+	var v IdsFilter
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptIdsFilter) SetTo(v IdsFilter) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptIdsFilter) Get() (v IdsFilter, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptIdsFilter) Or(d IdsFilter) IdsFilter {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -10938,6 +15187,98 @@ func (o OptNotificationType) Or(d NotificationType) NotificationType {
 	return d
 }
 
+// NewOptNumberFilter returns new OptNumberFilter with value set to v.
+func NewOptNumberFilter(v NumberFilter) OptNumberFilter {
+	return OptNumberFilter{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNumberFilter is optional NumberFilter.
+type OptNumberFilter struct {
+	Value NumberFilter
+	Set   bool
+}
+
+// IsSet returns true if OptNumberFilter was set.
+func (o OptNumberFilter) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNumberFilter) Reset() {
+	var v NumberFilter
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptNumberFilter) SetTo(v NumberFilter) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNumberFilter) Get() (v NumberFilter, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNumberFilter) Or(d NumberFilter) NumberFilter {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNumberFilterNullable returns new OptNumberFilterNullable with value set to v.
+func NewOptNumberFilterNullable(v NumberFilterNullable) OptNumberFilterNullable {
+	return OptNumberFilterNullable{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNumberFilterNullable is optional NumberFilterNullable.
+type OptNumberFilterNullable struct {
+	Value NumberFilterNullable
+	Set   bool
+}
+
+// IsSet returns true if OptNumberFilterNullable was set.
+func (o OptNumberFilterNullable) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNumberFilterNullable) Reset() {
+	var v NumberFilterNullable
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptNumberFilterNullable) SetTo(v NumberFilterNullable) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNumberFilterNullable) Get() (v NumberFilterNullable, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNumberFilterNullable) Or(d NumberFilterNullable) NumberFilterNullable {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptPeopleUpdate returns new OptPeopleUpdate with value set to v.
 func NewOptPeopleUpdate(v PeopleUpdate) OptPeopleUpdate {
 	return OptPeopleUpdate{
@@ -10978,6 +15319,144 @@ func (o OptPeopleUpdate) Get() (v PeopleUpdate, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptPeopleUpdate) Or(d PeopleUpdate) PeopleUpdate {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPeopleUsersUpsertType returns new OptPeopleUsersUpsertType with value set to v.
+func NewOptPeopleUsersUpsertType(v PeopleUsersUpsertType) OptPeopleUsersUpsertType {
+	return OptPeopleUsersUpsertType{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPeopleUsersUpsertType is optional PeopleUsersUpsertType.
+type OptPeopleUsersUpsertType struct {
+	Value PeopleUsersUpsertType
+	Set   bool
+}
+
+// IsSet returns true if OptPeopleUsersUpsertType was set.
+func (o OptPeopleUsersUpsertType) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPeopleUsersUpsertType) Reset() {
+	var v PeopleUsersUpsertType
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPeopleUsersUpsertType) SetTo(v PeopleUsersUpsertType) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPeopleUsersUpsertType) Get() (v PeopleUsersUpsertType, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPeopleUsersUpsertType) Or(d PeopleUsersUpsertType) PeopleUsersUpsertType {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPersonUpdateStrategy returns new OptPersonUpdateStrategy with value set to v.
+func NewOptPersonUpdateStrategy(v PersonUpdateStrategy) OptPersonUpdateStrategy {
+	return OptPersonUpdateStrategy{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPersonUpdateStrategy is optional PersonUpdateStrategy.
+type OptPersonUpdateStrategy struct {
+	Value PersonUpdateStrategy
+	Set   bool
+}
+
+// IsSet returns true if OptPersonUpdateStrategy was set.
+func (o OptPersonUpdateStrategy) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPersonUpdateStrategy) Reset() {
+	var v PersonUpdateStrategy
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPersonUpdateStrategy) SetTo(v PersonUpdateStrategy) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPersonUpdateStrategy) Get() (v PersonUpdateStrategy, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPersonUpdateStrategy) Or(d PersonUpdateStrategy) PersonUpdateStrategy {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPersonUserRole returns new OptPersonUserRole with value set to v.
+func NewOptPersonUserRole(v PersonUserRole) OptPersonUserRole {
+	return OptPersonUserRole{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPersonUserRole is optional PersonUserRole.
+type OptPersonUserRole struct {
+	Value PersonUserRole
+	Set   bool
+}
+
+// IsSet returns true if OptPersonUserRole was set.
+func (o OptPersonUserRole) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPersonUserRole) Reset() {
+	var v PersonUserRole
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPersonUserRole) SetTo(v PersonUserRole) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPersonUserRole) Get() (v PersonUserRole, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPersonUserRole) Or(d PersonUserRole) PersonUserRole {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -11214,6 +15693,144 @@ func (o OptRecentlyAddedUpdate) Or(d RecentlyAddedUpdate) RecentlyAddedUpdate {
 	return d
 }
 
+// NewOptSearchFilter returns new OptSearchFilter with value set to v.
+func NewOptSearchFilter(v SearchFilter) OptSearchFilter {
+	return OptSearchFilter{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptSearchFilter is optional SearchFilter.
+type OptSearchFilter struct {
+	Value SearchFilter
+	Set   bool
+}
+
+// IsSet returns true if OptSearchFilter was set.
+func (o OptSearchFilter) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptSearchFilter) Reset() {
+	var v SearchFilter
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptSearchFilter) SetTo(v SearchFilter) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptSearchFilter) Get() (v SearchFilter, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptSearchFilter) Or(d SearchFilter) SearchFilter {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptSearchOrder returns new OptSearchOrder with value set to v.
+func NewOptSearchOrder(v SearchOrder) OptSearchOrder {
+	return OptSearchOrder{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptSearchOrder is optional SearchOrder.
+type OptSearchOrder struct {
+	Value SearchOrder
+	Set   bool
+}
+
+// IsSet returns true if OptSearchOrder was set.
+func (o OptSearchOrder) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptSearchOrder) Reset() {
+	var v SearchOrder
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptSearchOrder) SetTo(v SearchOrder) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptSearchOrder) Get() (v SearchOrder, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptSearchOrder) Or(d SearchOrder) SearchOrder {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptSearchOrderField returns new OptSearchOrderField with value set to v.
+func NewOptSearchOrderField(v SearchOrderField) OptSearchOrderField {
+	return OptSearchOrderField{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptSearchOrderField is optional SearchOrderField.
+type OptSearchOrderField struct {
+	Value SearchOrderField
+	Set   bool
+}
+
+// IsSet returns true if OptSearchOrderField was set.
+func (o OptSearchOrderField) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptSearchOrderField) Reset() {
+	var v SearchOrderField
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptSearchOrderField) SetTo(v SearchOrderField) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptSearchOrderField) Get() (v SearchOrderField, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptSearchOrderField) Or(d SearchOrderField) SearchOrderField {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptSharedLinksUpdate returns new OptSharedLinksUpdate with value set to v.
 func NewOptSharedLinksUpdate(v SharedLinksUpdate) OptSharedLinksUpdate {
 	return OptSharedLinksUpdate{
@@ -11254,6 +15871,52 @@ func (o OptSharedLinksUpdate) Get() (v SharedLinksUpdate, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptSharedLinksUpdate) Or(d SharedLinksUpdate) SharedLinksUpdate {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptSharingDirection returns new OptSharingDirection with value set to v.
+func NewOptSharingDirection(v SharingDirection) OptSharingDirection {
+	return OptSharingDirection{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptSharingDirection is optional SharingDirection.
+type OptSharingDirection struct {
+	Value SharingDirection
+	Set   bool
+}
+
+// IsSet returns true if OptSharingDirection was set.
+func (o OptSharingDirection) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptSharingDirection) Reset() {
+	var v SharingDirection
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptSharingDirection) SetTo(v SharingDirection) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptSharingDirection) Get() (v SharingDirection, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptSharingDirection) Or(d SharingDirection) SharingDirection {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -11346,6 +16009,190 @@ func (o OptString) Get() (v string, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptString) Or(d string) string {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptStringFilter returns new OptStringFilter with value set to v.
+func NewOptStringFilter(v StringFilter) OptStringFilter {
+	return OptStringFilter{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptStringFilter is optional StringFilter.
+type OptStringFilter struct {
+	Value StringFilter
+	Set   bool
+}
+
+// IsSet returns true if OptStringFilter was set.
+func (o OptStringFilter) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptStringFilter) Reset() {
+	var v StringFilter
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptStringFilter) SetTo(v StringFilter) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptStringFilter) Get() (v StringFilter, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptStringFilter) Or(d StringFilter) StringFilter {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptStringFilterNullable returns new OptStringFilterNullable with value set to v.
+func NewOptStringFilterNullable(v StringFilterNullable) OptStringFilterNullable {
+	return OptStringFilterNullable{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptStringFilterNullable is optional StringFilterNullable.
+type OptStringFilterNullable struct {
+	Value StringFilterNullable
+	Set   bool
+}
+
+// IsSet returns true if OptStringFilterNullable was set.
+func (o OptStringFilterNullable) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptStringFilterNullable) Reset() {
+	var v StringFilterNullable
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptStringFilterNullable) SetTo(v StringFilterNullable) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptStringFilterNullable) Get() (v StringFilterNullable, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptStringFilterNullable) Or(d StringFilterNullable) StringFilterNullable {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptStringPatternFilter returns new OptStringPatternFilter with value set to v.
+func NewOptStringPatternFilter(v StringPatternFilter) OptStringPatternFilter {
+	return OptStringPatternFilter{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptStringPatternFilter is optional StringPatternFilter.
+type OptStringPatternFilter struct {
+	Value StringPatternFilter
+	Set   bool
+}
+
+// IsSet returns true if OptStringPatternFilter was set.
+func (o OptStringPatternFilter) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptStringPatternFilter) Reset() {
+	var v StringPatternFilter
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptStringPatternFilter) SetTo(v StringPatternFilter) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptStringPatternFilter) Get() (v StringPatternFilter, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptStringPatternFilter) Or(d StringPatternFilter) StringPatternFilter {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptStringSimilarityFilter returns new OptStringSimilarityFilter with value set to v.
+func NewOptStringSimilarityFilter(v StringSimilarityFilter) OptStringSimilarityFilter {
+	return OptStringSimilarityFilter{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptStringSimilarityFilter is optional StringSimilarityFilter.
+type OptStringSimilarityFilter struct {
+	Value StringSimilarityFilter
+	Set   bool
+}
+
+// IsSet returns true if OptStringSimilarityFilter was set.
+func (o OptStringSimilarityFilter) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptStringSimilarityFilter) Reset() {
+	var v StringSimilarityFilter
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptStringSimilarityFilter) SetTo(v StringSimilarityFilter) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptStringSimilarityFilter) Get() (v StringSimilarityFilter, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptStringSimilarityFilter) Or(d StringSimilarityFilter) StringSimilarityFilter {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -11790,11 +16637,11 @@ type PartnerResponseDto struct {
 	// Show in timeline.
 	InTimeline OptBool `json:"inTimeline"`
 	// User name.
-	Name string `json:"name"`
+	Name NilString `json:"name"`
 	// Profile change date.
 	ProfileChangedAt time.Time `json:"profileChangedAt"`
 	// Profile image path.
-	ProfileImagePath string `json:"profileImagePath"`
+	ProfileImagePath NilString `json:"profileImagePath"`
 }
 
 // GetAvatarColor returns the value of AvatarColor.
@@ -11818,7 +16665,7 @@ func (s *PartnerResponseDto) GetInTimeline() OptBool {
 }
 
 // GetName returns the value of Name.
-func (s *PartnerResponseDto) GetName() string {
+func (s *PartnerResponseDto) GetName() NilString {
 	return s.Name
 }
 
@@ -11828,7 +16675,7 @@ func (s *PartnerResponseDto) GetProfileChangedAt() time.Time {
 }
 
 // GetProfileImagePath returns the value of ProfileImagePath.
-func (s *PartnerResponseDto) GetProfileImagePath() string {
+func (s *PartnerResponseDto) GetProfileImagePath() NilString {
 	return s.ProfileImagePath
 }
 
@@ -11853,7 +16700,7 @@ func (s *PartnerResponseDto) SetInTimeline(val OptBool) {
 }
 
 // SetName sets the value of Name.
-func (s *PartnerResponseDto) SetName(val string) {
+func (s *PartnerResponseDto) SetName(val NilString) {
 	s.Name = val
 }
 
@@ -11863,7 +16710,7 @@ func (s *PartnerResponseDto) SetProfileChangedAt(val time.Time) {
 }
 
 // SetProfileImagePath sets the value of ProfileImagePath.
-func (s *PartnerResponseDto) SetProfileImagePath(val string) {
+func (s *PartnerResponseDto) SetProfileImagePath(val NilString) {
 	s.ProfileImagePath = val
 }
 
@@ -11883,6 +16730,269 @@ func (s *PartnerUpdateDto) SetInTimeline(val bool) {
 	s.InTimeline = val
 }
 
+// Ref: #/components/schemas/PasskeyAuthenticationFinishDto
+type PasskeyAuthenticationFinishDto struct {
+	// Response returned by @simplewebauthn/browser's `startAuthentication()`.
+	Response PasskeyAuthenticationFinishDtoResponse `json:"response"`
+}
+
+// GetResponse returns the value of Response.
+func (s *PasskeyAuthenticationFinishDto) GetResponse() PasskeyAuthenticationFinishDtoResponse {
+	return s.Response
+}
+
+// SetResponse sets the value of Response.
+func (s *PasskeyAuthenticationFinishDto) SetResponse(val PasskeyAuthenticationFinishDtoResponse) {
+	s.Response = val
+}
+
+// Response returned by @simplewebauthn/browser's `startAuthentication()`.
+type PasskeyAuthenticationFinishDtoResponse struct {
+	// Credential ID.
+	ID              string                                         `json:"id"`
+	Response        PasskeyAuthenticationFinishDtoResponseResponse `json:"response"`
+	AdditionalProps PasskeyAuthenticationFinishDtoResponseAdditional
+}
+
+// GetID returns the value of ID.
+func (s *PasskeyAuthenticationFinishDtoResponse) GetID() string {
+	return s.ID
+}
+
+// GetResponse returns the value of Response.
+func (s *PasskeyAuthenticationFinishDtoResponse) GetResponse() PasskeyAuthenticationFinishDtoResponseResponse {
+	return s.Response
+}
+
+// GetAdditionalProps returns the value of AdditionalProps.
+func (s *PasskeyAuthenticationFinishDtoResponse) GetAdditionalProps() PasskeyAuthenticationFinishDtoResponseAdditional {
+	return s.AdditionalProps
+}
+
+// SetID sets the value of ID.
+func (s *PasskeyAuthenticationFinishDtoResponse) SetID(val string) {
+	s.ID = val
+}
+
+// SetResponse sets the value of Response.
+func (s *PasskeyAuthenticationFinishDtoResponse) SetResponse(val PasskeyAuthenticationFinishDtoResponseResponse) {
+	s.Response = val
+}
+
+// SetAdditionalProps sets the value of AdditionalProps.
+func (s *PasskeyAuthenticationFinishDtoResponse) SetAdditionalProps(val PasskeyAuthenticationFinishDtoResponseAdditional) {
+	s.AdditionalProps = val
+}
+
+type PasskeyAuthenticationFinishDtoResponseAdditional map[string]jx.Raw
+
+func (s *PasskeyAuthenticationFinishDtoResponseAdditional) init() PasskeyAuthenticationFinishDtoResponseAdditional {
+	m := *s
+	if m == nil {
+		m = map[string]jx.Raw{}
+		*s = m
+	}
+	return m
+}
+
+type PasskeyAuthenticationFinishDtoResponseResponse struct {
+	// User handle.
+	UserHandle      OptString `json:"userHandle"`
+	AdditionalProps PasskeyAuthenticationFinishDtoResponseResponseAdditional
+}
+
+// GetUserHandle returns the value of UserHandle.
+func (s *PasskeyAuthenticationFinishDtoResponseResponse) GetUserHandle() OptString {
+	return s.UserHandle
+}
+
+// GetAdditionalProps returns the value of AdditionalProps.
+func (s *PasskeyAuthenticationFinishDtoResponseResponse) GetAdditionalProps() PasskeyAuthenticationFinishDtoResponseResponseAdditional {
+	return s.AdditionalProps
+}
+
+// SetUserHandle sets the value of UserHandle.
+func (s *PasskeyAuthenticationFinishDtoResponseResponse) SetUserHandle(val OptString) {
+	s.UserHandle = val
+}
+
+// SetAdditionalProps sets the value of AdditionalProps.
+func (s *PasskeyAuthenticationFinishDtoResponseResponse) SetAdditionalProps(val PasskeyAuthenticationFinishDtoResponseResponseAdditional) {
+	s.AdditionalProps = val
+}
+
+type PasskeyAuthenticationFinishDtoResponseResponseAdditional map[string]jx.Raw
+
+func (s *PasskeyAuthenticationFinishDtoResponseResponseAdditional) init() PasskeyAuthenticationFinishDtoResponseResponseAdditional {
+	m := *s
+	if m == nil {
+		m = map[string]jx.Raw{}
+		*s = m
+	}
+	return m
+}
+
+// Response returned by @simplewebauthn/server's `generateAuthenticationOptions`.
+// Ref: #/components/schemas/PasskeyAuthenticationOptionsDto
+type PasskeyAuthenticationOptionsDto map[string]jx.Raw
+
+func (s *PasskeyAuthenticationOptionsDto) init() PasskeyAuthenticationOptionsDto {
+	m := *s
+	if m == nil {
+		m = map[string]jx.Raw{}
+		*s = m
+	}
+	return m
+}
+
+// Ref: #/components/schemas/PasskeyRegistrationFinishDto
+type PasskeyRegistrationFinishDto struct {
+	// Passkey name.
+	Name OptString `json:"name"`
+	// Response returned by @simplewebauthn/browser's `startAuthentication()`.
+	Response jx.Raw `json:"response"`
+}
+
+// GetName returns the value of Name.
+func (s *PasskeyRegistrationFinishDto) GetName() OptString {
+	return s.Name
+}
+
+// GetResponse returns the value of Response.
+func (s *PasskeyRegistrationFinishDto) GetResponse() jx.Raw {
+	return s.Response
+}
+
+// SetName sets the value of Name.
+func (s *PasskeyRegistrationFinishDto) SetName(val OptString) {
+	s.Name = val
+}
+
+// SetResponse sets the value of Response.
+func (s *PasskeyRegistrationFinishDto) SetResponse(val jx.Raw) {
+	s.Response = val
+}
+
+// Response returned by @simplewebauthn/server's `generateRegistrationOptions`.
+// Ref: #/components/schemas/PasskeyRegistrationOptionsDto
+type PasskeyRegistrationOptionsDto map[string]jx.Raw
+
+func (s *PasskeyRegistrationOptionsDto) init() PasskeyRegistrationOptionsDto {
+	m := *s
+	if m == nil {
+		m = map[string]jx.Raw{}
+		*s = m
+	}
+	return m
+}
+
+// Ref: #/components/schemas/PasskeyResponseDto
+type PasskeyResponseDto struct {
+	// Creation date.
+	CreatedAt time.Time `json:"createdAt"`
+	// Passkey ID.
+	ID uuid.UUID `json:"id"`
+	// Passkey name.
+	Name NilString `json:"name"`
+	// Last update date.
+	UpdatedAt time.Time `json:"updatedAt"`
+	// Last used date.
+	UsedAt NilDateTime `json:"usedAt"`
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *PasskeyResponseDto) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// GetID returns the value of ID.
+func (s *PasskeyResponseDto) GetID() uuid.UUID {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *PasskeyResponseDto) GetName() NilString {
+	return s.Name
+}
+
+// GetUpdatedAt returns the value of UpdatedAt.
+func (s *PasskeyResponseDto) GetUpdatedAt() time.Time {
+	return s.UpdatedAt
+}
+
+// GetUsedAt returns the value of UsedAt.
+func (s *PasskeyResponseDto) GetUsedAt() NilDateTime {
+	return s.UsedAt
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *PasskeyResponseDto) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+// SetID sets the value of ID.
+func (s *PasskeyResponseDto) SetID(val uuid.UUID) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *PasskeyResponseDto) SetName(val NilString) {
+	s.Name = val
+}
+
+// SetUpdatedAt sets the value of UpdatedAt.
+func (s *PasskeyResponseDto) SetUpdatedAt(val time.Time) {
+	s.UpdatedAt = val
+}
+
+// SetUsedAt sets the value of UsedAt.
+func (s *PasskeyResponseDto) SetUsedAt(val NilDateTime) {
+	s.UsedAt = val
+}
+
+// Ref: #/components/schemas/PasskeyUpdateDto
+type PasskeyUpdateDto struct {
+	// Passkey name.
+	Name NilString `json:"name"`
+}
+
+// GetName returns the value of Name.
+func (s *PasskeyUpdateDto) GetName() NilString {
+	return s.Name
+}
+
+// SetName sets the value of Name.
+func (s *PasskeyUpdateDto) SetName(val NilString) {
+	s.Name = val
+}
+
+// Ref: #/components/schemas/PeopleDeleteDto
+type PeopleDeleteDto struct {
+	// IDs to process.
+	Ids    []uuid.UUID `json:"ids"`
+	UserId OptString   `json:"userId"`
+}
+
+// GetIds returns the value of Ids.
+func (s *PeopleDeleteDto) GetIds() []uuid.UUID {
+	return s.Ids
+}
+
+// GetUserId returns the value of UserId.
+func (s *PeopleDeleteDto) GetUserId() OptString {
+	return s.UserId
+}
+
+// SetIds sets the value of Ids.
+func (s *PeopleDeleteDto) SetIds(val []uuid.UUID) {
+	s.Ids = val
+}
+
+// SetUserId sets the value of UserId.
+func (s *PeopleDeleteDto) SetUserId(val OptString) {
+	s.UserId = val
+}
+
 // Ref: #/components/schemas/PeopleResponse
 type PeopleResponse struct {
 	// Whether people are enabled.
@@ -11890,7 +17000,8 @@ type PeopleResponse struct {
 	// People face threshold.
 	MinimumFaces OptInt `json:"minimumFaces"`
 	// Whether people appear in web sidebar.
-	SidebarWeb bool `json:"sidebarWeb"`
+	SidebarWeb     bool                 `json:"sidebarWeb"`
+	UpdateStrategy PersonUpdateStrategy `json:"updateStrategy"`
 }
 
 // GetEnabled returns the value of Enabled.
@@ -11908,6 +17019,11 @@ func (s *PeopleResponse) GetSidebarWeb() bool {
 	return s.SidebarWeb
 }
 
+// GetUpdateStrategy returns the value of UpdateStrategy.
+func (s *PeopleResponse) GetUpdateStrategy() PersonUpdateStrategy {
+	return s.UpdateStrategy
+}
+
 // SetEnabled sets the value of Enabled.
 func (s *PeopleResponse) SetEnabled(val bool) {
 	s.Enabled = val
@@ -11921,6 +17037,11 @@ func (s *PeopleResponse) SetMinimumFaces(val OptInt) {
 // SetSidebarWeb sets the value of SidebarWeb.
 func (s *PeopleResponse) SetSidebarWeb(val bool) {
 	s.SidebarWeb = val
+}
+
+// SetUpdateStrategy sets the value of UpdateStrategy.
+func (s *PeopleResponse) SetUpdateStrategy(val PersonUpdateStrategy) {
+	s.UpdateStrategy = val
 }
 
 // People response.
@@ -11982,7 +17103,8 @@ type PeopleUpdate struct {
 	// People face threshold.
 	MinimumFaces OptInt `json:"minimumFaces"`
 	// Whether people appear in web sidebar.
-	SidebarWeb OptBool `json:"sidebarWeb"`
+	SidebarWeb     OptBool                 `json:"sidebarWeb"`
+	UpdateStrategy OptPersonUpdateStrategy `json:"updateStrategy"`
 }
 
 // GetEnabled returns the value of Enabled.
@@ -12000,6 +17122,11 @@ func (s *PeopleUpdate) GetSidebarWeb() OptBool {
 	return s.SidebarWeb
 }
 
+// GetUpdateStrategy returns the value of UpdateStrategy.
+func (s *PeopleUpdate) GetUpdateStrategy() OptPersonUpdateStrategy {
+	return s.UpdateStrategy
+}
+
 // SetEnabled sets the value of Enabled.
 func (s *PeopleUpdate) SetEnabled(val OptBool) {
 	s.Enabled = val
@@ -12013,6 +17140,11 @@ func (s *PeopleUpdate) SetMinimumFaces(val OptInt) {
 // SetSidebarWeb sets the value of SidebarWeb.
 func (s *PeopleUpdate) SetSidebarWeb(val OptBool) {
 	s.SidebarWeb = val
+}
+
+// SetUpdateStrategy sets the value of UpdateStrategy.
+func (s *PeopleUpdate) SetUpdateStrategy(val OptPersonUpdateStrategy) {
+	s.UpdateStrategy = val
 }
 
 // Ref: #/components/schemas/PeopleUpdateDto
@@ -12046,7 +17178,9 @@ type PeopleUpdateItem struct {
 	// Person visibility (hidden).
 	IsHidden OptBool `json:"isHidden"`
 	// Person name.
-	Name OptString `json:"name"`
+	Name OptNilString `json:"name"`
+	// Restrict the update to the person record of this User ID.
+	UserId OptUUID `json:"userId"`
 }
 
 // GetBirthDate returns the value of BirthDate.
@@ -12080,8 +17214,13 @@ func (s *PeopleUpdateItem) GetIsHidden() OptBool {
 }
 
 // GetName returns the value of Name.
-func (s *PeopleUpdateItem) GetName() OptString {
+func (s *PeopleUpdateItem) GetName() OptNilString {
 	return s.Name
+}
+
+// GetUserId returns the value of UserId.
+func (s *PeopleUpdateItem) GetUserId() OptUUID {
+	return s.UserId
 }
 
 // SetBirthDate sets the value of BirthDate.
@@ -12115,8 +17254,187 @@ func (s *PeopleUpdateItem) SetIsHidden(val OptBool) {
 }
 
 // SetName sets the value of Name.
-func (s *PeopleUpdateItem) SetName(val OptString) {
+func (s *PeopleUpdateItem) SetName(val OptNilString) {
 	s.Name = val
+}
+
+// SetUserId sets the value of UserId.
+func (s *PeopleUpdateItem) SetUserId(val OptUUID) {
+	s.UserId = val
+}
+
+// Ref: #/components/schemas/PeopleUserResponseDto
+type PeopleUserResponseDto struct {
+	AvatarColor UserAvatarColor `json:"avatarColor"`
+	// User email.
+	Email string `json:"email"`
+	// User ID.
+	ID uuid.UUID `json:"id"`
+	// User name.
+	Name NilString `json:"name"`
+	// Profile change date.
+	ProfileChangedAt time.Time `json:"profileChangedAt"`
+	// Profile image path.
+	ProfileImagePath NilString `json:"profileImagePath"`
+	// Access role.
+	Role PersonUserRole `json:"role"`
+}
+
+// GetAvatarColor returns the value of AvatarColor.
+func (s *PeopleUserResponseDto) GetAvatarColor() UserAvatarColor {
+	return s.AvatarColor
+}
+
+// GetEmail returns the value of Email.
+func (s *PeopleUserResponseDto) GetEmail() string {
+	return s.Email
+}
+
+// GetID returns the value of ID.
+func (s *PeopleUserResponseDto) GetID() uuid.UUID {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *PeopleUserResponseDto) GetName() NilString {
+	return s.Name
+}
+
+// GetProfileChangedAt returns the value of ProfileChangedAt.
+func (s *PeopleUserResponseDto) GetProfileChangedAt() time.Time {
+	return s.ProfileChangedAt
+}
+
+// GetProfileImagePath returns the value of ProfileImagePath.
+func (s *PeopleUserResponseDto) GetProfileImagePath() NilString {
+	return s.ProfileImagePath
+}
+
+// GetRole returns the value of Role.
+func (s *PeopleUserResponseDto) GetRole() PersonUserRole {
+	return s.Role
+}
+
+// SetAvatarColor sets the value of AvatarColor.
+func (s *PeopleUserResponseDto) SetAvatarColor(val UserAvatarColor) {
+	s.AvatarColor = val
+}
+
+// SetEmail sets the value of Email.
+func (s *PeopleUserResponseDto) SetEmail(val string) {
+	s.Email = val
+}
+
+// SetID sets the value of ID.
+func (s *PeopleUserResponseDto) SetID(val uuid.UUID) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *PeopleUserResponseDto) SetName(val NilString) {
+	s.Name = val
+}
+
+// SetProfileChangedAt sets the value of ProfileChangedAt.
+func (s *PeopleUserResponseDto) SetProfileChangedAt(val time.Time) {
+	s.ProfileChangedAt = val
+}
+
+// SetProfileImagePath sets the value of ProfileImagePath.
+func (s *PeopleUserResponseDto) SetProfileImagePath(val NilString) {
+	s.ProfileImagePath = val
+}
+
+// SetRole sets the value of Role.
+func (s *PeopleUserResponseDto) SetRole(val PersonUserRole) {
+	s.Role = val
+}
+
+// Ref: #/components/schemas/PeopleUsersUpsertDto
+type PeopleUsersUpsertDto struct {
+	// Person IDs, required when type is omitted.
+	PersonIds []uuid.UUID `json:"personIds"`
+	// Role that should be applied.
+	Role PersonUserRole `json:"role"`
+	// User IDs that should be given access to the person.
+	SharedWithIds []uuid.UUID              `json:"sharedWithIds"`
+	Type          OptPeopleUsersUpsertType `json:"type"`
+}
+
+// GetPersonIds returns the value of PersonIds.
+func (s *PeopleUsersUpsertDto) GetPersonIds() []uuid.UUID {
+	return s.PersonIds
+}
+
+// GetRole returns the value of Role.
+func (s *PeopleUsersUpsertDto) GetRole() PersonUserRole {
+	return s.Role
+}
+
+// GetSharedWithIds returns the value of SharedWithIds.
+func (s *PeopleUsersUpsertDto) GetSharedWithIds() []uuid.UUID {
+	return s.SharedWithIds
+}
+
+// GetType returns the value of Type.
+func (s *PeopleUsersUpsertDto) GetType() OptPeopleUsersUpsertType {
+	return s.Type
+}
+
+// SetPersonIds sets the value of PersonIds.
+func (s *PeopleUsersUpsertDto) SetPersonIds(val []uuid.UUID) {
+	s.PersonIds = val
+}
+
+// SetRole sets the value of Role.
+func (s *PeopleUsersUpsertDto) SetRole(val PersonUserRole) {
+	s.Role = val
+}
+
+// SetSharedWithIds sets the value of SharedWithIds.
+func (s *PeopleUsersUpsertDto) SetSharedWithIds(val []uuid.UUID) {
+	s.SharedWithIds = val
+}
+
+// SetType sets the value of Type.
+func (s *PeopleUsersUpsertDto) SetType(val OptPeopleUsersUpsertType) {
+	s.Type = val
+}
+
+// Which people to update when personIds is omitted.
+// Ref: #/components/schemas/PeopleUsersUpsertType
+type PeopleUsersUpsertType string
+
+const (
+	PeopleUsersUpsertTypeEveryone PeopleUsersUpsertType = "everyone"
+)
+
+// AllValues returns all PeopleUsersUpsertType values.
+func (PeopleUsersUpsertType) AllValues() []PeopleUsersUpsertType {
+	return []PeopleUsersUpsertType{
+		PeopleUsersUpsertTypeEveryone,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PeopleUsersUpsertType) MarshalText() ([]byte, error) {
+	switch s {
+	case PeopleUsersUpsertTypeEveryone:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PeopleUsersUpsertType) UnmarshalText(data []byte) error {
+	switch PeopleUsersUpsertType(data) {
+	case PeopleUsersUpsertTypeEveryone:
+		*s = PeopleUsersUpsertTypeEveryone
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // List of permissions.
@@ -12124,162 +17442,178 @@ func (s *PeopleUpdateItem) SetName(val OptString) {
 type Permission string
 
 const (
-	PermissionAll                    Permission = "all"
-	PermissionActivityCreate         Permission = "activity.create"
-	PermissionActivityRead           Permission = "activity.read"
-	PermissionActivityUpdate         Permission = "activity.update"
-	PermissionActivityDelete         Permission = "activity.delete"
-	PermissionActivityStatistics     Permission = "activity.statistics"
-	PermissionApiKeyCreate           Permission = "apiKey.create"
-	PermissionApiKeyRead             Permission = "apiKey.read"
-	PermissionApiKeyUpdate           Permission = "apiKey.update"
-	PermissionApiKeyDelete           Permission = "apiKey.delete"
-	PermissionAssetRead              Permission = "asset.read"
-	PermissionAssetUpdate            Permission = "asset.update"
-	PermissionAssetDelete            Permission = "asset.delete"
-	PermissionAssetStatistics        Permission = "asset.statistics"
-	PermissionAssetShare             Permission = "asset.share"
-	PermissionAssetView              Permission = "asset.view"
-	PermissionAssetDownload          Permission = "asset.download"
-	PermissionAssetUpload            Permission = "asset.upload"
-	PermissionAssetCopy              Permission = "asset.copy"
-	PermissionAssetDerive            Permission = "asset.derive"
-	PermissionAssetEditGet           Permission = "asset.edit.get"
-	PermissionAssetEditCreate        Permission = "asset.edit.create"
-	PermissionAssetEditDelete        Permission = "asset.edit.delete"
-	PermissionAlbumCreate            Permission = "album.create"
-	PermissionAlbumRead              Permission = "album.read"
-	PermissionAlbumUpdate            Permission = "album.update"
-	PermissionAlbumDelete            Permission = "album.delete"
-	PermissionAlbumStatistics        Permission = "album.statistics"
-	PermissionAlbumShare             Permission = "album.share"
-	PermissionAlbumDownload          Permission = "album.download"
-	PermissionAlbumAssetCreate       Permission = "albumAsset.create"
-	PermissionAlbumAssetDelete       Permission = "albumAsset.delete"
-	PermissionAlbumUserCreate        Permission = "albumUser.create"
-	PermissionAlbumUserUpdate        Permission = "albumUser.update"
-	PermissionAlbumUserDelete        Permission = "albumUser.delete"
-	PermissionAuthChangePassword     Permission = "auth.changePassword"
-	PermissionAuthDeviceDelete       Permission = "authDevice.delete"
-	PermissionArchiveRead            Permission = "archive.read"
-	PermissionBackupList             Permission = "backup.list"
-	PermissionBackupDownload         Permission = "backup.download"
-	PermissionBackupUpload           Permission = "backup.upload"
-	PermissionBackupDelete           Permission = "backup.delete"
-	PermissionDuplicateRead          Permission = "duplicate.read"
-	PermissionDuplicateDelete        Permission = "duplicate.delete"
-	PermissionFaceCreate             Permission = "face.create"
-	PermissionFaceRead               Permission = "face.read"
-	PermissionFaceUpdate             Permission = "face.update"
-	PermissionFaceDelete             Permission = "face.delete"
-	PermissionFolderRead             Permission = "folder.read"
-	PermissionJobCreate              Permission = "job.create"
-	PermissionJobRead                Permission = "job.read"
-	PermissionLibraryCreate          Permission = "library.create"
-	PermissionLibraryRead            Permission = "library.read"
-	PermissionLibraryUpdate          Permission = "library.update"
-	PermissionLibraryDelete          Permission = "library.delete"
-	PermissionLibraryStatistics      Permission = "library.statistics"
-	PermissionTimelineRead           Permission = "timeline.read"
-	PermissionTimelineDownload       Permission = "timeline.download"
-	PermissionMaintenance            Permission = "maintenance"
-	PermissionMapRead                Permission = "map.read"
-	PermissionMapSearch              Permission = "map.search"
-	PermissionMemoryCreate           Permission = "memory.create"
-	PermissionMemoryRead             Permission = "memory.read"
-	PermissionMemoryUpdate           Permission = "memory.update"
-	PermissionMemoryDelete           Permission = "memory.delete"
-	PermissionMemoryStatistics       Permission = "memory.statistics"
-	PermissionMemoryAssetCreate      Permission = "memoryAsset.create"
-	PermissionMemoryAssetDelete      Permission = "memoryAsset.delete"
-	PermissionNotificationCreate     Permission = "notification.create"
-	PermissionNotificationRead       Permission = "notification.read"
-	PermissionNotificationUpdate     Permission = "notification.update"
-	PermissionNotificationDelete     Permission = "notification.delete"
-	PermissionPartnerCreate          Permission = "partner.create"
-	PermissionPartnerRead            Permission = "partner.read"
-	PermissionPartnerUpdate          Permission = "partner.update"
-	PermissionPartnerDelete          Permission = "partner.delete"
-	PermissionPersonCreate           Permission = "person.create"
-	PermissionPersonRead             Permission = "person.read"
-	PermissionPersonUpdate           Permission = "person.update"
-	PermissionPersonDelete           Permission = "person.delete"
-	PermissionPersonStatistics       Permission = "person.statistics"
-	PermissionPersonMerge            Permission = "person.merge"
-	PermissionPersonReassign         Permission = "person.reassign"
-	PermissionPinCodeCreate          Permission = "pinCode.create"
-	PermissionPinCodeUpdate          Permission = "pinCode.update"
-	PermissionPinCodeDelete          Permission = "pinCode.delete"
-	PermissionPluginCreate           Permission = "plugin.create"
-	PermissionPluginRead             Permission = "plugin.read"
-	PermissionPluginUpdate           Permission = "plugin.update"
-	PermissionPluginDelete           Permission = "plugin.delete"
-	PermissionServerAbout            Permission = "server.about"
-	PermissionServerApkLinks         Permission = "server.apkLinks"
-	PermissionServerStorage          Permission = "server.storage"
-	PermissionServerStatistics       Permission = "server.statistics"
-	PermissionServerVersionCheck     Permission = "server.versionCheck"
-	PermissionServerLicenseRead      Permission = "serverLicense.read"
-	PermissionServerLicenseUpdate    Permission = "serverLicense.update"
-	PermissionServerLicenseDelete    Permission = "serverLicense.delete"
-	PermissionSessionCreate          Permission = "session.create"
-	PermissionSessionRead            Permission = "session.read"
-	PermissionSessionUpdate          Permission = "session.update"
-	PermissionSessionDelete          Permission = "session.delete"
-	PermissionSessionLock            Permission = "session.lock"
-	PermissionSharedLinkCreate       Permission = "sharedLink.create"
-	PermissionSharedLinkRead         Permission = "sharedLink.read"
-	PermissionSharedLinkUpdate       Permission = "sharedLink.update"
-	PermissionSharedLinkDelete       Permission = "sharedLink.delete"
-	PermissionStackCreate            Permission = "stack.create"
-	PermissionStackRead              Permission = "stack.read"
-	PermissionStackUpdate            Permission = "stack.update"
-	PermissionStackDelete            Permission = "stack.delete"
-	PermissionSyncStream             Permission = "sync.stream"
-	PermissionSyncCheckpointRead     Permission = "syncCheckpoint.read"
-	PermissionSyncCheckpointUpdate   Permission = "syncCheckpoint.update"
-	PermissionSyncCheckpointDelete   Permission = "syncCheckpoint.delete"
-	PermissionSystemConfigRead       Permission = "systemConfig.read"
-	PermissionSystemConfigUpdate     Permission = "systemConfig.update"
-	PermissionSystemMetadataRead     Permission = "systemMetadata.read"
-	PermissionSystemMetadataUpdate   Permission = "systemMetadata.update"
-	PermissionTagCreate              Permission = "tag.create"
-	PermissionTagRead                Permission = "tag.read"
-	PermissionTagUpdate              Permission = "tag.update"
-	PermissionTagDelete              Permission = "tag.delete"
-	PermissionTagAsset               Permission = "tag.asset"
-	PermissionUserRead               Permission = "user.read"
-	PermissionUserUpdate             Permission = "user.update"
-	PermissionUserLicenseCreate      Permission = "userLicense.create"
-	PermissionUserLicenseRead        Permission = "userLicense.read"
-	PermissionUserLicenseUpdate      Permission = "userLicense.update"
-	PermissionUserLicenseDelete      Permission = "userLicense.delete"
-	PermissionUserOnboardingRead     Permission = "userOnboarding.read"
-	PermissionUserOnboardingUpdate   Permission = "userOnboarding.update"
-	PermissionUserOnboardingDelete   Permission = "userOnboarding.delete"
-	PermissionUserPreferenceRead     Permission = "userPreference.read"
-	PermissionUserPreferenceUpdate   Permission = "userPreference.update"
-	PermissionUserProfileImageCreate Permission = "userProfileImage.create"
-	PermissionUserProfileImageRead   Permission = "userProfileImage.read"
-	PermissionUserProfileImageUpdate Permission = "userProfileImage.update"
-	PermissionUserProfileImageDelete Permission = "userProfileImage.delete"
-	PermissionQueueRead              Permission = "queue.read"
-	PermissionQueueUpdate            Permission = "queue.update"
-	PermissionQueueJobCreate         Permission = "queueJob.create"
-	PermissionQueueJobRead           Permission = "queueJob.read"
-	PermissionQueueJobUpdate         Permission = "queueJob.update"
-	PermissionQueueJobDelete         Permission = "queueJob.delete"
-	PermissionWorkflowCreate         Permission = "workflow.create"
-	PermissionWorkflowRead           Permission = "workflow.read"
-	PermissionWorkflowUpdate         Permission = "workflow.update"
-	PermissionWorkflowDelete         Permission = "workflow.delete"
-	PermissionWorkflowLogs           Permission = "workflow.logs"
-	PermissionAdminUserCreate        Permission = "adminUser.create"
-	PermissionAdminUserRead          Permission = "adminUser.read"
-	PermissionAdminUserUpdate        Permission = "adminUser.update"
-	PermissionAdminUserDelete        Permission = "adminUser.delete"
-	PermissionAdminSessionRead       Permission = "adminSession.read"
-	PermissionAdminAuthUnlinkAll     Permission = "adminAuth.unlinkAll"
+	PermissionAll                       Permission = "all"
+	PermissionActivityCreate            Permission = "activity.create"
+	PermissionActivityRead              Permission = "activity.read"
+	PermissionActivityUpdate            Permission = "activity.update"
+	PermissionActivityDelete            Permission = "activity.delete"
+	PermissionActivityStatistics        Permission = "activity.statistics"
+	PermissionApiKeyCreate              Permission = "apiKey.create"
+	PermissionApiKeyRead                Permission = "apiKey.read"
+	PermissionApiKeyUpdate              Permission = "apiKey.update"
+	PermissionApiKeyDelete              Permission = "apiKey.delete"
+	PermissionApiKeyRotate              Permission = "apiKey.rotate"
+	PermissionAssetRead                 Permission = "asset.read"
+	PermissionAssetUpdate               Permission = "asset.update"
+	PermissionAssetDelete               Permission = "asset.delete"
+	PermissionAssetStatistics           Permission = "asset.statistics"
+	PermissionAssetShare                Permission = "asset.share"
+	PermissionAssetView                 Permission = "asset.view"
+	PermissionAssetDownload             Permission = "asset.download"
+	PermissionAssetUpload               Permission = "asset.upload"
+	PermissionAssetCopy                 Permission = "asset.copy"
+	PermissionAssetDerive               Permission = "asset.derive"
+	PermissionAssetFileRead             Permission = "assetFile.read"
+	PermissionAssetFileDelete           Permission = "assetFile.delete"
+	PermissionAssetFileDownload         Permission = "assetFile.download"
+	PermissionAssetEditGet              Permission = "asset.edit.get"
+	PermissionAssetEditCreate           Permission = "asset.edit.create"
+	PermissionAssetEditDelete           Permission = "asset.edit.delete"
+	PermissionAlbumCreate               Permission = "album.create"
+	PermissionAlbumRead                 Permission = "album.read"
+	PermissionAlbumUpdate               Permission = "album.update"
+	PermissionAlbumDelete               Permission = "album.delete"
+	PermissionAlbumStatistics           Permission = "album.statistics"
+	PermissionAlbumShare                Permission = "album.share"
+	PermissionAlbumDownload             Permission = "album.download"
+	PermissionAlbumAssetCreate          Permission = "albumAsset.create"
+	PermissionAlbumAssetDelete          Permission = "albumAsset.delete"
+	PermissionAlbumUserCreate           Permission = "albumUser.create"
+	PermissionAlbumUserUpdate           Permission = "albumUser.update"
+	PermissionAlbumUserDelete           Permission = "albumUser.delete"
+	PermissionAuthChangePassword        Permission = "auth.changePassword"
+	PermissionAuthDeviceDelete          Permission = "authDevice.delete"
+	PermissionArchiveRead               Permission = "archive.read"
+	PermissionBackupList                Permission = "backup.list"
+	PermissionBackupDownload            Permission = "backup.download"
+	PermissionBackupUpload              Permission = "backup.upload"
+	PermissionBackupDelete              Permission = "backup.delete"
+	PermissionClusterGroupRead          Permission = "clusterGroup.read"
+	PermissionClusterGroupLeave         Permission = "clusterGroup.leave"
+	PermissionClusterGroupAdmin         Permission = "clusterGroup.admin"
+	PermissionClusterGroupRequestCreate Permission = "clusterGroupRequest.create"
+	PermissionClusterGroupRequestRead   Permission = "clusterGroupRequest.read"
+	PermissionClusterGroupRequestDelete Permission = "clusterGroupRequest.delete"
+	PermissionAdminConfigRead           Permission = "adminConfig.read"
+	PermissionAdminConfigUpdate         Permission = "adminConfig.update"
+	PermissionUserConfigRead            Permission = "userConfig.read"
+	PermissionDuplicateRead             Permission = "duplicate.read"
+	PermissionDuplicateDelete           Permission = "duplicate.delete"
+	PermissionFaceCreate                Permission = "face.create"
+	PermissionFaceRead                  Permission = "face.read"
+	PermissionFaceUpdate                Permission = "face.update"
+	PermissionFaceDelete                Permission = "face.delete"
+	PermissionFolderRead                Permission = "folder.read"
+	PermissionJobCreate                 Permission = "job.create"
+	PermissionJobRead                   Permission = "job.read"
+	PermissionLibraryCreate             Permission = "library.create"
+	PermissionLibraryRead               Permission = "library.read"
+	PermissionLibraryUpdate             Permission = "library.update"
+	PermissionLibraryDelete             Permission = "library.delete"
+	PermissionLibraryStatistics         Permission = "library.statistics"
+	PermissionTimelineRead              Permission = "timeline.read"
+	PermissionTimelineDownload          Permission = "timeline.download"
+	PermissionMaintenance               Permission = "maintenance"
+	PermissionMapRead                   Permission = "map.read"
+	PermissionMapSearch                 Permission = "map.search"
+	PermissionMemoryCreate              Permission = "memory.create"
+	PermissionMemoryRead                Permission = "memory.read"
+	PermissionMemoryUpdate              Permission = "memory.update"
+	PermissionMemoryDelete              Permission = "memory.delete"
+	PermissionMemoryStatistics          Permission = "memory.statistics"
+	PermissionMemoryAssetCreate         Permission = "memoryAsset.create"
+	PermissionMemoryAssetDelete         Permission = "memoryAsset.delete"
+	PermissionNotificationCreate        Permission = "notification.create"
+	PermissionNotificationRead          Permission = "notification.read"
+	PermissionNotificationUpdate        Permission = "notification.update"
+	PermissionNotificationDelete        Permission = "notification.delete"
+	PermissionPartnerCreate             Permission = "partner.create"
+	PermissionPartnerRead               Permission = "partner.read"
+	PermissionPartnerUpdate             Permission = "partner.update"
+	PermissionPartnerDelete             Permission = "partner.delete"
+	PermissionPasskeyRead               Permission = "passkey.read"
+	PermissionPasskeyUpdate             Permission = "passkey.update"
+	PermissionPasskeyDelete             Permission = "passkey.delete"
+	PermissionPersonCreate              Permission = "person.create"
+	PermissionPersonRead                Permission = "person.read"
+	PermissionPersonUpdate              Permission = "person.update"
+	PermissionPersonDelete              Permission = "person.delete"
+	PermissionPersonStatistics          Permission = "person.statistics"
+	PermissionPersonMerge               Permission = "person.merge"
+	PermissionPersonReassign            Permission = "person.reassign"
+	PermissionPinCodeCreate             Permission = "pinCode.create"
+	PermissionPinCodeUpdate             Permission = "pinCode.update"
+	PermissionPinCodeDelete             Permission = "pinCode.delete"
+	PermissionPluginCreate              Permission = "plugin.create"
+	PermissionPluginRead                Permission = "plugin.read"
+	PermissionPluginUpdate              Permission = "plugin.update"
+	PermissionPluginDelete              Permission = "plugin.delete"
+	PermissionServerAbout               Permission = "server.about"
+	PermissionServerApkLinks            Permission = "server.apkLinks"
+	PermissionServerStorage             Permission = "server.storage"
+	PermissionServerStatistics          Permission = "server.statistics"
+	PermissionServerVersionCheck        Permission = "server.versionCheck"
+	PermissionServerLicenseRead         Permission = "serverLicense.read"
+	PermissionServerLicenseUpdate       Permission = "serverLicense.update"
+	PermissionServerLicenseDelete       Permission = "serverLicense.delete"
+	PermissionSessionCreate             Permission = "session.create"
+	PermissionSessionRead               Permission = "session.read"
+	PermissionSessionUpdate             Permission = "session.update"
+	PermissionSessionDelete             Permission = "session.delete"
+	PermissionSessionLock               Permission = "session.lock"
+	PermissionSharedLinkCreate          Permission = "sharedLink.create"
+	PermissionSharedLinkRead            Permission = "sharedLink.read"
+	PermissionSharedLinkUpdate          Permission = "sharedLink.update"
+	PermissionSharedLinkDelete          Permission = "sharedLink.delete"
+	PermissionStackCreate               Permission = "stack.create"
+	PermissionStackRead                 Permission = "stack.read"
+	PermissionStackUpdate               Permission = "stack.update"
+	PermissionStackDelete               Permission = "stack.delete"
+	PermissionSyncStream                Permission = "sync.stream"
+	PermissionSyncCheckpointRead        Permission = "syncCheckpoint.read"
+	PermissionSyncCheckpointUpdate      Permission = "syncCheckpoint.update"
+	PermissionSyncCheckpointDelete      Permission = "syncCheckpoint.delete"
+	PermissionSystemConfigRead          Permission = "systemConfig.read"
+	PermissionSystemConfigUpdate        Permission = "systemConfig.update"
+	PermissionSystemMetadataRead        Permission = "systemMetadata.read"
+	PermissionSystemMetadataUpdate      Permission = "systemMetadata.update"
+	PermissionTagCreate                 Permission = "tag.create"
+	PermissionTagRead                   Permission = "tag.read"
+	PermissionTagUpdate                 Permission = "tag.update"
+	PermissionTagDelete                 Permission = "tag.delete"
+	PermissionTagAsset                  Permission = "tag.asset"
+	PermissionUserRead                  Permission = "user.read"
+	PermissionUserUpdate                Permission = "user.update"
+	PermissionUserLicenseCreate         Permission = "userLicense.create"
+	PermissionUserLicenseRead           Permission = "userLicense.read"
+	PermissionUserLicenseUpdate         Permission = "userLicense.update"
+	PermissionUserLicenseDelete         Permission = "userLicense.delete"
+	PermissionUserOnboardingRead        Permission = "userOnboarding.read"
+	PermissionUserOnboardingUpdate      Permission = "userOnboarding.update"
+	PermissionUserOnboardingDelete      Permission = "userOnboarding.delete"
+	PermissionUserPreferenceRead        Permission = "userPreference.read"
+	PermissionUserPreferenceUpdate      Permission = "userPreference.update"
+	PermissionUserProfileImageCreate    Permission = "userProfileImage.create"
+	PermissionUserProfileImageRead      Permission = "userProfileImage.read"
+	PermissionUserProfileImageUpdate    Permission = "userProfileImage.update"
+	PermissionUserProfileImageDelete    Permission = "userProfileImage.delete"
+	PermissionQueueRead                 Permission = "queue.read"
+	PermissionQueueUpdate               Permission = "queue.update"
+	PermissionQueueJobCreate            Permission = "queueJob.create"
+	PermissionQueueJobRead              Permission = "queueJob.read"
+	PermissionQueueJobUpdate            Permission = "queueJob.update"
+	PermissionQueueJobDelete            Permission = "queueJob.delete"
+	PermissionWorkflowCreate            Permission = "workflow.create"
+	PermissionWorkflowRead              Permission = "workflow.read"
+	PermissionWorkflowUpdate            Permission = "workflow.update"
+	PermissionWorkflowDelete            Permission = "workflow.delete"
+	PermissionWorkflowLogs              Permission = "workflow.logs"
+	PermissionAdminUserCreate           Permission = "adminUser.create"
+	PermissionAdminUserRead             Permission = "adminUser.read"
+	PermissionAdminUserUpdate           Permission = "adminUser.update"
+	PermissionAdminUserDelete           Permission = "adminUser.delete"
+	PermissionAdminSessionRead          Permission = "adminSession.read"
+	PermissionAdminAuthUnlinkAll        Permission = "adminAuth.unlinkAll"
 )
 
 // AllValues returns all Permission values.
@@ -12295,6 +17629,7 @@ func (Permission) AllValues() []Permission {
 		PermissionApiKeyRead,
 		PermissionApiKeyUpdate,
 		PermissionApiKeyDelete,
+		PermissionApiKeyRotate,
 		PermissionAssetRead,
 		PermissionAssetUpdate,
 		PermissionAssetDelete,
@@ -12305,6 +17640,9 @@ func (Permission) AllValues() []Permission {
 		PermissionAssetUpload,
 		PermissionAssetCopy,
 		PermissionAssetDerive,
+		PermissionAssetFileRead,
+		PermissionAssetFileDelete,
+		PermissionAssetFileDownload,
 		PermissionAssetEditGet,
 		PermissionAssetEditCreate,
 		PermissionAssetEditDelete,
@@ -12327,6 +17665,15 @@ func (Permission) AllValues() []Permission {
 		PermissionBackupDownload,
 		PermissionBackupUpload,
 		PermissionBackupDelete,
+		PermissionClusterGroupRead,
+		PermissionClusterGroupLeave,
+		PermissionClusterGroupAdmin,
+		PermissionClusterGroupRequestCreate,
+		PermissionClusterGroupRequestRead,
+		PermissionClusterGroupRequestDelete,
+		PermissionAdminConfigRead,
+		PermissionAdminConfigUpdate,
+		PermissionUserConfigRead,
 		PermissionDuplicateRead,
 		PermissionDuplicateDelete,
 		PermissionFaceCreate,
@@ -12361,6 +17708,9 @@ func (Permission) AllValues() []Permission {
 		PermissionPartnerRead,
 		PermissionPartnerUpdate,
 		PermissionPartnerDelete,
+		PermissionPasskeyRead,
+		PermissionPasskeyUpdate,
+		PermissionPasskeyDelete,
 		PermissionPersonCreate,
 		PermissionPersonRead,
 		PermissionPersonUpdate,
@@ -12467,6 +17817,8 @@ func (s Permission) MarshalText() ([]byte, error) {
 		return []byte(s), nil
 	case PermissionApiKeyDelete:
 		return []byte(s), nil
+	case PermissionApiKeyRotate:
+		return []byte(s), nil
 	case PermissionAssetRead:
 		return []byte(s), nil
 	case PermissionAssetUpdate:
@@ -12486,6 +17838,12 @@ func (s Permission) MarshalText() ([]byte, error) {
 	case PermissionAssetCopy:
 		return []byte(s), nil
 	case PermissionAssetDerive:
+		return []byte(s), nil
+	case PermissionAssetFileRead:
+		return []byte(s), nil
+	case PermissionAssetFileDelete:
+		return []byte(s), nil
+	case PermissionAssetFileDownload:
 		return []byte(s), nil
 	case PermissionAssetEditGet:
 		return []byte(s), nil
@@ -12530,6 +17888,24 @@ func (s Permission) MarshalText() ([]byte, error) {
 	case PermissionBackupUpload:
 		return []byte(s), nil
 	case PermissionBackupDelete:
+		return []byte(s), nil
+	case PermissionClusterGroupRead:
+		return []byte(s), nil
+	case PermissionClusterGroupLeave:
+		return []byte(s), nil
+	case PermissionClusterGroupAdmin:
+		return []byte(s), nil
+	case PermissionClusterGroupRequestCreate:
+		return []byte(s), nil
+	case PermissionClusterGroupRequestRead:
+		return []byte(s), nil
+	case PermissionClusterGroupRequestDelete:
+		return []byte(s), nil
+	case PermissionAdminConfigRead:
+		return []byte(s), nil
+	case PermissionAdminConfigUpdate:
+		return []byte(s), nil
+	case PermissionUserConfigRead:
 		return []byte(s), nil
 	case PermissionDuplicateRead:
 		return []byte(s), nil
@@ -12598,6 +17974,12 @@ func (s Permission) MarshalText() ([]byte, error) {
 	case PermissionPartnerUpdate:
 		return []byte(s), nil
 	case PermissionPartnerDelete:
+		return []byte(s), nil
+	case PermissionPasskeyRead:
+		return []byte(s), nil
+	case PermissionPasskeyUpdate:
+		return []byte(s), nil
+	case PermissionPasskeyDelete:
 		return []byte(s), nil
 	case PermissionPersonCreate:
 		return []byte(s), nil
@@ -12797,6 +18179,9 @@ func (s *Permission) UnmarshalText(data []byte) error {
 	case PermissionApiKeyDelete:
 		*s = PermissionApiKeyDelete
 		return nil
+	case PermissionApiKeyRotate:
+		*s = PermissionApiKeyRotate
+		return nil
 	case PermissionAssetRead:
 		*s = PermissionAssetRead
 		return nil
@@ -12826,6 +18211,15 @@ func (s *Permission) UnmarshalText(data []byte) error {
 		return nil
 	case PermissionAssetDerive:
 		*s = PermissionAssetDerive
+		return nil
+	case PermissionAssetFileRead:
+		*s = PermissionAssetFileRead
+		return nil
+	case PermissionAssetFileDelete:
+		*s = PermissionAssetFileDelete
+		return nil
+	case PermissionAssetFileDownload:
+		*s = PermissionAssetFileDownload
 		return nil
 	case PermissionAssetEditGet:
 		*s = PermissionAssetEditGet
@@ -12892,6 +18286,33 @@ func (s *Permission) UnmarshalText(data []byte) error {
 		return nil
 	case PermissionBackupDelete:
 		*s = PermissionBackupDelete
+		return nil
+	case PermissionClusterGroupRead:
+		*s = PermissionClusterGroupRead
+		return nil
+	case PermissionClusterGroupLeave:
+		*s = PermissionClusterGroupLeave
+		return nil
+	case PermissionClusterGroupAdmin:
+		*s = PermissionClusterGroupAdmin
+		return nil
+	case PermissionClusterGroupRequestCreate:
+		*s = PermissionClusterGroupRequestCreate
+		return nil
+	case PermissionClusterGroupRequestRead:
+		*s = PermissionClusterGroupRequestRead
+		return nil
+	case PermissionClusterGroupRequestDelete:
+		*s = PermissionClusterGroupRequestDelete
+		return nil
+	case PermissionAdminConfigRead:
+		*s = PermissionAdminConfigRead
+		return nil
+	case PermissionAdminConfigUpdate:
+		*s = PermissionAdminConfigUpdate
+		return nil
+	case PermissionUserConfigRead:
+		*s = PermissionUserConfigRead
 		return nil
 	case PermissionDuplicateRead:
 		*s = PermissionDuplicateRead
@@ -12994,6 +18415,15 @@ func (s *Permission) UnmarshalText(data []byte) error {
 		return nil
 	case PermissionPartnerDelete:
 		*s = PermissionPartnerDelete
+		return nil
+	case PermissionPasskeyRead:
+		*s = PermissionPasskeyRead
+		return nil
+	case PermissionPasskeyUpdate:
+		*s = PermissionPasskeyUpdate
+		return nil
+	case PermissionPasskeyDelete:
+		*s = PermissionPasskeyDelete
 		return nil
 	case PermissionPersonCreate:
 		*s = PermissionPersonCreate
@@ -13251,7 +18681,7 @@ type PersonCreateDto struct {
 	// Person visibility (hidden).
 	IsHidden OptBool `json:"isHidden"`
 	// Person name.
-	Name OptString `json:"name"`
+	Name OptNilString `json:"name"`
 }
 
 // GetBirthDate returns the value of BirthDate.
@@ -13275,7 +18705,7 @@ func (s *PersonCreateDto) GetIsHidden() OptBool {
 }
 
 // GetName returns the value of Name.
-func (s *PersonCreateDto) GetName() OptString {
+func (s *PersonCreateDto) GetName() OptNilString {
 	return s.Name
 }
 
@@ -13300,8 +18730,71 @@ func (s *PersonCreateDto) SetIsHidden(val OptBool) {
 }
 
 // SetName sets the value of Name.
-func (s *PersonCreateDto) SetName(val OptString) {
+func (s *PersonCreateDto) SetName(val OptNilString) {
 	s.Name = val
+}
+
+// Ref: #/components/schemas/PersonDeleteDto
+type PersonDeleteDto struct {
+	UserId OptString `json:"userId"`
+}
+
+// GetUserId returns the value of UserId.
+func (s *PersonDeleteDto) GetUserId() OptString {
+	return s.UserId
+}
+
+// SetUserId sets the value of UserId.
+func (s *PersonDeleteDto) SetUserId(val OptString) {
+	s.UserId = val
+}
+
+// Ref: #/components/schemas/PersonOtherResponseDto
+type PersonOtherResponseDto struct {
+	BirthDate  NilString      `json:"birthDate"`
+	Name       NilString      `json:"name"`
+	Role       PersonUserRole `json:"role"`
+	SharedById uuid.UUID      `json:"sharedById"`
+}
+
+// GetBirthDate returns the value of BirthDate.
+func (s *PersonOtherResponseDto) GetBirthDate() NilString {
+	return s.BirthDate
+}
+
+// GetName returns the value of Name.
+func (s *PersonOtherResponseDto) GetName() NilString {
+	return s.Name
+}
+
+// GetRole returns the value of Role.
+func (s *PersonOtherResponseDto) GetRole() PersonUserRole {
+	return s.Role
+}
+
+// GetSharedById returns the value of SharedById.
+func (s *PersonOtherResponseDto) GetSharedById() uuid.UUID {
+	return s.SharedById
+}
+
+// SetBirthDate sets the value of BirthDate.
+func (s *PersonOtherResponseDto) SetBirthDate(val NilString) {
+	s.BirthDate = val
+}
+
+// SetName sets the value of Name.
+func (s *PersonOtherResponseDto) SetName(val NilString) {
+	s.Name = val
+}
+
+// SetRole sets the value of Role.
+func (s *PersonOtherResponseDto) SetRole(val PersonUserRole) {
+	s.Role = val
+}
+
+// SetSharedById sets the value of SharedById.
+func (s *PersonOtherResponseDto) SetSharedById(val uuid.UUID) {
+	s.SharedById = val
 }
 
 // Ref: #/components/schemas/PersonResponseDto
@@ -13317,9 +18810,14 @@ type PersonResponseDto struct {
 	// Is hidden.
 	IsHidden bool `json:"isHidden"`
 	// Person name.
-	Name string `json:"name"`
+	Name        NilString                `json:"name"`
+	OtherPeople []PersonOtherResponseDto `json:"otherPeople"`
+	// Users that gave the current user access to this person.
+	SharedBy []PeopleUserResponseDto `json:"sharedBy"`
+	// Users the current user gave access to this person.
+	SharedWith []PeopleUserResponseDto `json:"sharedWith"`
 	// Thumbnail path.
-	ThumbnailPath string `json:"thumbnailPath"`
+	ThumbnailPath NilString `json:"thumbnailPath"`
 	// Last update date.
 	UpdatedAt OptDateTime `json:"updatedAt"`
 }
@@ -13350,12 +18848,27 @@ func (s *PersonResponseDto) GetIsHidden() bool {
 }
 
 // GetName returns the value of Name.
-func (s *PersonResponseDto) GetName() string {
+func (s *PersonResponseDto) GetName() NilString {
 	return s.Name
 }
 
+// GetOtherPeople returns the value of OtherPeople.
+func (s *PersonResponseDto) GetOtherPeople() []PersonOtherResponseDto {
+	return s.OtherPeople
+}
+
+// GetSharedBy returns the value of SharedBy.
+func (s *PersonResponseDto) GetSharedBy() []PeopleUserResponseDto {
+	return s.SharedBy
+}
+
+// GetSharedWith returns the value of SharedWith.
+func (s *PersonResponseDto) GetSharedWith() []PeopleUserResponseDto {
+	return s.SharedWith
+}
+
 // GetThumbnailPath returns the value of ThumbnailPath.
-func (s *PersonResponseDto) GetThumbnailPath() string {
+func (s *PersonResponseDto) GetThumbnailPath() NilString {
 	return s.ThumbnailPath
 }
 
@@ -13390,12 +18903,27 @@ func (s *PersonResponseDto) SetIsHidden(val bool) {
 }
 
 // SetName sets the value of Name.
-func (s *PersonResponseDto) SetName(val string) {
+func (s *PersonResponseDto) SetName(val NilString) {
 	s.Name = val
 }
 
+// SetOtherPeople sets the value of OtherPeople.
+func (s *PersonResponseDto) SetOtherPeople(val []PersonOtherResponseDto) {
+	s.OtherPeople = val
+}
+
+// SetSharedBy sets the value of SharedBy.
+func (s *PersonResponseDto) SetSharedBy(val []PeopleUserResponseDto) {
+	s.SharedBy = val
+}
+
+// SetSharedWith sets the value of SharedWith.
+func (s *PersonResponseDto) SetSharedWith(val []PeopleUserResponseDto) {
+	s.SharedWith = val
+}
+
 // SetThumbnailPath sets the value of ThumbnailPath.
-func (s *PersonResponseDto) SetThumbnailPath(val string) {
+func (s *PersonResponseDto) SetThumbnailPath(val NilString) {
 	s.ThumbnailPath = val
 }
 
@@ -13433,7 +18961,9 @@ type PersonUpdateDto struct {
 	// Person visibility (hidden).
 	IsHidden OptBool `json:"isHidden"`
 	// Person name.
-	Name OptString `json:"name"`
+	Name OptNilString `json:"name"`
+	// Restrict the update to the person record of this User ID.
+	UserId OptUUID `json:"userId"`
 }
 
 // GetBirthDate returns the value of BirthDate.
@@ -13462,8 +18992,13 @@ func (s *PersonUpdateDto) GetIsHidden() OptBool {
 }
 
 // GetName returns the value of Name.
-func (s *PersonUpdateDto) GetName() OptString {
+func (s *PersonUpdateDto) GetName() OptNilString {
 	return s.Name
+}
+
+// GetUserId returns the value of UserId.
+func (s *PersonUpdateDto) GetUserId() OptUUID {
+	return s.UserId
 }
 
 // SetBirthDate sets the value of BirthDate.
@@ -13492,17 +19027,233 @@ func (s *PersonUpdateDto) SetIsHidden(val OptBool) {
 }
 
 // SetName sets the value of Name.
-func (s *PersonUpdateDto) SetName(val OptString) {
+func (s *PersonUpdateDto) SetName(val OptNilString) {
 	s.Name = val
+}
+
+// SetUserId sets the value of UserId.
+func (s *PersonUpdateDto) SetUserId(val OptUUID) {
+	s.UserId = val
+}
+
+// Which person records to update when editing a person.
+// Ref: #/components/schemas/PersonUpdateStrategy
+type PersonUpdateStrategy string
+
+const (
+	PersonUpdateStrategySelf     PersonUpdateStrategy = "self"
+	PersonUpdateStrategyEveryone PersonUpdateStrategy = "everyone"
+)
+
+// AllValues returns all PersonUpdateStrategy values.
+func (PersonUpdateStrategy) AllValues() []PersonUpdateStrategy {
+	return []PersonUpdateStrategy{
+		PersonUpdateStrategySelf,
+		PersonUpdateStrategyEveryone,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PersonUpdateStrategy) MarshalText() ([]byte, error) {
+	switch s {
+	case PersonUpdateStrategySelf:
+		return []byte(s), nil
+	case PersonUpdateStrategyEveryone:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PersonUpdateStrategy) UnmarshalText(data []byte) error {
+	switch PersonUpdateStrategy(data) {
+	case PersonUpdateStrategySelf:
+		*s = PersonUpdateStrategySelf
+		return nil
+	case PersonUpdateStrategyEveryone:
+		*s = PersonUpdateStrategyEveryone
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Levels of access for managing people resources on behalf of another user.
+// Ref: #/components/schemas/PersonUserRole
+type PersonUserRole string
+
+const (
+	PersonUserRoleRead  PersonUserRole = "read"
+	PersonUserRoleWrite PersonUserRole = "write"
+	PersonUserRoleAdmin PersonUserRole = "admin"
+)
+
+// AllValues returns all PersonUserRole values.
+func (PersonUserRole) AllValues() []PersonUserRole {
+	return []PersonUserRole{
+		PersonUserRoleRead,
+		PersonUserRoleWrite,
+		PersonUserRoleAdmin,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PersonUserRole) MarshalText() ([]byte, error) {
+	switch s {
+	case PersonUserRoleRead:
+		return []byte(s), nil
+	case PersonUserRoleWrite:
+		return []byte(s), nil
+	case PersonUserRoleAdmin:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PersonUserRole) UnmarshalText(data []byte) error {
+	switch PersonUserRole(data) {
+	case PersonUserRoleRead:
+		*s = PersonUserRoleRead
+		return nil
+	case PersonUserRoleWrite:
+		*s = PersonUserRoleWrite
+		return nil
+	case PersonUserRoleAdmin:
+		*s = PersonUserRoleAdmin
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type PersonUsersDeleteDto []PersonUsersDeleteDtoItem
+
+type PersonUsersDeleteDtoItem struct {
+	// Person ID.
+	PersonId uuid.UUID `json:"personId"`
+	// User ID of the user that gave access to the person.
+	SharedById OptUUID `json:"sharedById"`
+	// User ID of the user that was given access to the person.
+	SharedWithId uuid.UUID `json:"sharedWithId"`
+}
+
+// GetPersonId returns the value of PersonId.
+func (s *PersonUsersDeleteDtoItem) GetPersonId() uuid.UUID {
+	return s.PersonId
+}
+
+// GetSharedById returns the value of SharedById.
+func (s *PersonUsersDeleteDtoItem) GetSharedById() OptUUID {
+	return s.SharedById
+}
+
+// GetSharedWithId returns the value of SharedWithId.
+func (s *PersonUsersDeleteDtoItem) GetSharedWithId() uuid.UUID {
+	return s.SharedWithId
+}
+
+// SetPersonId sets the value of PersonId.
+func (s *PersonUsersDeleteDtoItem) SetPersonId(val uuid.UUID) {
+	s.PersonId = val
+}
+
+// SetSharedById sets the value of SharedById.
+func (s *PersonUsersDeleteDtoItem) SetSharedById(val OptUUID) {
+	s.SharedById = val
+}
+
+// SetSharedWithId sets the value of SharedWithId.
+func (s *PersonUsersDeleteDtoItem) SetSharedWithId(val uuid.UUID) {
+	s.SharedWithId = val
+}
+
+type PersonUsersResponseDto []PersonUsersResponseDtoItem
+
+type PersonUsersResponseDtoItem struct {
+	// Person ID.
+	PersonId uuid.UUID `json:"personId"`
+	// Access role.
+	Role PersonUserRole `json:"role"`
+	// The user that gave access to this person.
+	SharedBy UserResponseDto `json:"sharedBy"`
+	// User ID of the user that gave access to this person.
+	SharedById uuid.UUID `json:"sharedById"`
+	// The user that was given access to this person.
+	SharedWith UserResponseDto `json:"sharedWith"`
+	// User ID of the user that was given access to this person.
+	SharedWithId uuid.UUID `json:"sharedWithId"`
+}
+
+// GetPersonId returns the value of PersonId.
+func (s *PersonUsersResponseDtoItem) GetPersonId() uuid.UUID {
+	return s.PersonId
+}
+
+// GetRole returns the value of Role.
+func (s *PersonUsersResponseDtoItem) GetRole() PersonUserRole {
+	return s.Role
+}
+
+// GetSharedBy returns the value of SharedBy.
+func (s *PersonUsersResponseDtoItem) GetSharedBy() UserResponseDto {
+	return s.SharedBy
+}
+
+// GetSharedById returns the value of SharedById.
+func (s *PersonUsersResponseDtoItem) GetSharedById() uuid.UUID {
+	return s.SharedById
+}
+
+// GetSharedWith returns the value of SharedWith.
+func (s *PersonUsersResponseDtoItem) GetSharedWith() UserResponseDto {
+	return s.SharedWith
+}
+
+// GetSharedWithId returns the value of SharedWithId.
+func (s *PersonUsersResponseDtoItem) GetSharedWithId() uuid.UUID {
+	return s.SharedWithId
+}
+
+// SetPersonId sets the value of PersonId.
+func (s *PersonUsersResponseDtoItem) SetPersonId(val uuid.UUID) {
+	s.PersonId = val
+}
+
+// SetRole sets the value of Role.
+func (s *PersonUsersResponseDtoItem) SetRole(val PersonUserRole) {
+	s.Role = val
+}
+
+// SetSharedBy sets the value of SharedBy.
+func (s *PersonUsersResponseDtoItem) SetSharedBy(val UserResponseDto) {
+	s.SharedBy = val
+}
+
+// SetSharedById sets the value of SharedById.
+func (s *PersonUsersResponseDtoItem) SetSharedById(val uuid.UUID) {
+	s.SharedById = val
+}
+
+// SetSharedWith sets the value of SharedWith.
+func (s *PersonUsersResponseDtoItem) SetSharedWith(val UserResponseDto) {
+	s.SharedWith = val
+}
+
+// SetSharedWithId sets the value of SharedWithId.
+func (s *PersonUsersResponseDtoItem) SetSharedWithId(val uuid.UUID) {
+	s.SharedWithId = val
 }
 
 // Ref: #/components/schemas/PinCodeChangeDto
 type PinCodeChangeDto struct {
-	// New PIN code (4-6 digits).
+	// New PIN code (6 digits).
 	NewPinCode string `json:"newPinCode"`
 	// User password (required if PIN code is not provided).
 	Password OptString `json:"password"`
-	// New PIN code (4-6 digits).
+	// New PIN code (6 digits).
 	PinCode OptString `json:"pinCode"`
 }
 
@@ -13540,7 +19291,7 @@ func (s *PinCodeChangeDto) SetPinCode(val OptString) {
 type PinCodeResetDto struct {
 	// User password (required if PIN code is not provided).
 	Password OptString `json:"password"`
-	// New PIN code (4-6 digits).
+	// New PIN code (6 digits).
 	PinCode OptString `json:"pinCode"`
 }
 
@@ -13566,7 +19317,7 @@ func (s *PinCodeResetDto) SetPinCode(val OptString) {
 
 // Ref: #/components/schemas/PinCodeSetupDto
 type PinCodeSetupDto struct {
-	// PIN code (4-6 digits).
+	// PIN code (6 digits).
 	PinCode string `json:"pinCode"`
 }
 
@@ -13986,7 +19737,6 @@ func (s *PluginTemplateStepResponseDto) SetMethod(val string) {
 	s.Method = val
 }
 
-// Step configuration.
 type PluginTemplateStepResponseDtoConfig map[string]jx.Raw
 
 func (s *PluginTemplateStepResponseDtoConfig) init() PluginTemplateStepResponseDtoConfig {
@@ -13996,6 +19746,250 @@ func (s *PluginTemplateStepResponseDtoConfig) init() PluginTemplateStepResponseD
 		*s = m
 	}
 	return m
+}
+
+type PreviewNotificationTemplateAdminOK struct {
+	Data io.Reader
+}
+
+// Read reads data from the Data reader.
+//
+// Kept to satisfy the io.Reader interface.
+func (s PreviewNotificationTemplateAdminOK) Read(p []byte) (n int, err error) {
+	if s.Data == nil {
+		return 0, io.EOF
+	}
+	return s.Data.Read(p)
+}
+
+// Configuration properties that are visible to everyone.
+// Ref: #/components/schemas/PublicConfigDto
+type PublicConfigDto struct {
+	Ffmpeg        PublicConfigFFmpegDto        `json:"ffmpeg"`
+	Map           PublicConfigMapDto           `json:"map"`
+	OAuth         PublicConfigOAuthDto         `json:"oauth"`
+	Passkey       PublicConfigPasskeyDto       `json:"passkey"`
+	PasswordLogin PublicConfigPasswordLoginDto `json:"passwordLogin"`
+	Server        PublicConfigServerDto        `json:"server"`
+}
+
+// GetFfmpeg returns the value of Ffmpeg.
+func (s *PublicConfigDto) GetFfmpeg() PublicConfigFFmpegDto {
+	return s.Ffmpeg
+}
+
+// GetMap returns the value of Map.
+func (s *PublicConfigDto) GetMap() PublicConfigMapDto {
+	return s.Map
+}
+
+// GetOAuth returns the value of OAuth.
+func (s *PublicConfigDto) GetOAuth() PublicConfigOAuthDto {
+	return s.OAuth
+}
+
+// GetPasskey returns the value of Passkey.
+func (s *PublicConfigDto) GetPasskey() PublicConfigPasskeyDto {
+	return s.Passkey
+}
+
+// GetPasswordLogin returns the value of PasswordLogin.
+func (s *PublicConfigDto) GetPasswordLogin() PublicConfigPasswordLoginDto {
+	return s.PasswordLogin
+}
+
+// GetServer returns the value of Server.
+func (s *PublicConfigDto) GetServer() PublicConfigServerDto {
+	return s.Server
+}
+
+// SetFfmpeg sets the value of Ffmpeg.
+func (s *PublicConfigDto) SetFfmpeg(val PublicConfigFFmpegDto) {
+	s.Ffmpeg = val
+}
+
+// SetMap sets the value of Map.
+func (s *PublicConfigDto) SetMap(val PublicConfigMapDto) {
+	s.Map = val
+}
+
+// SetOAuth sets the value of OAuth.
+func (s *PublicConfigDto) SetOAuth(val PublicConfigOAuthDto) {
+	s.OAuth = val
+}
+
+// SetPasskey sets the value of Passkey.
+func (s *PublicConfigDto) SetPasskey(val PublicConfigPasskeyDto) {
+	s.Passkey = val
+}
+
+// SetPasswordLogin sets the value of PasswordLogin.
+func (s *PublicConfigDto) SetPasswordLogin(val PublicConfigPasswordLoginDto) {
+	s.PasswordLogin = val
+}
+
+// SetServer sets the value of Server.
+func (s *PublicConfigDto) SetServer(val PublicConfigServerDto) {
+	s.Server = val
+}
+
+// Ref: #/components/schemas/PublicConfigFFmpegDto
+type PublicConfigFFmpegDto struct {
+	Realtime PublicConfigFFmpegRealtimeDto `json:"realtime"`
+}
+
+// GetRealtime returns the value of Realtime.
+func (s *PublicConfigFFmpegDto) GetRealtime() PublicConfigFFmpegRealtimeDto {
+	return s.Realtime
+}
+
+// SetRealtime sets the value of Realtime.
+func (s *PublicConfigFFmpegDto) SetRealtime(val PublicConfigFFmpegRealtimeDto) {
+	s.Realtime = val
+}
+
+// Ref: #/components/schemas/PublicConfigFFmpegRealtimeDto
+type PublicConfigFFmpegRealtimeDto struct {
+	// Enable real-time HLS transcoding (alpha).
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *PublicConfigFFmpegRealtimeDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *PublicConfigFFmpegRealtimeDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/PublicConfigMapDto
+type PublicConfigMapDto struct {
+	// Dark map style URL.
+	DarkStyle url.URL `json:"darkStyle"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+	// Light map style URL.
+	LightStyle url.URL `json:"lightStyle"`
+}
+
+// GetDarkStyle returns the value of DarkStyle.
+func (s *PublicConfigMapDto) GetDarkStyle() url.URL {
+	return s.DarkStyle
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *PublicConfigMapDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetLightStyle returns the value of LightStyle.
+func (s *PublicConfigMapDto) GetLightStyle() url.URL {
+	return s.LightStyle
+}
+
+// SetDarkStyle sets the value of DarkStyle.
+func (s *PublicConfigMapDto) SetDarkStyle(val url.URL) {
+	s.DarkStyle = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *PublicConfigMapDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetLightStyle sets the value of LightStyle.
+func (s *PublicConfigMapDto) SetLightStyle(val url.URL) {
+	s.LightStyle = val
+}
+
+// Ref: #/components/schemas/PublicConfigOAuthDto
+type PublicConfigOAuthDto struct {
+	// Auto launch.
+	AutoLaunch bool `json:"autoLaunch"`
+	// Button text.
+	ButtonText string `json:"buttonText"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetAutoLaunch returns the value of AutoLaunch.
+func (s *PublicConfigOAuthDto) GetAutoLaunch() bool {
+	return s.AutoLaunch
+}
+
+// GetButtonText returns the value of ButtonText.
+func (s *PublicConfigOAuthDto) GetButtonText() string {
+	return s.ButtonText
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *PublicConfigOAuthDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetAutoLaunch sets the value of AutoLaunch.
+func (s *PublicConfigOAuthDto) SetAutoLaunch(val bool) {
+	s.AutoLaunch = val
+}
+
+// SetButtonText sets the value of ButtonText.
+func (s *PublicConfigOAuthDto) SetButtonText(val string) {
+	s.ButtonText = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *PublicConfigOAuthDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/PublicConfigPasskeyDto
+type PublicConfigPasskeyDto struct {
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *PublicConfigPasskeyDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *PublicConfigPasskeyDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/PublicConfigPasswordLoginDto
+type PublicConfigPasswordLoginDto struct {
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *PublicConfigPasswordLoginDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *PublicConfigPasswordLoginDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/PublicConfigServerDto
+type PublicConfigServerDto struct {
+	// Login page message.
+	LoginPageMessage string `json:"loginPageMessage"`
+}
+
+// GetLoginPageMessage returns the value of LoginPageMessage.
+func (s *PublicConfigServerDto) GetLoginPageMessage() string {
+	return s.LoginPageMessage
+}
+
+// SetLoginPageMessage sets the value of LoginPageMessage.
+func (s *PublicConfigServerDto) SetLoginPageMessage(val string) {
+	s.LoginPageMessage = val
 }
 
 // Ref: #/components/schemas/PurchaseResponse
@@ -14234,7 +20228,6 @@ const (
 	QueueJobStatusCompleted QueueJobStatus = "completed"
 	QueueJobStatusDelayed   QueueJobStatus = "delayed"
 	QueueJobStatusWaiting   QueueJobStatus = "waiting"
-	QueueJobStatusPaused    QueueJobStatus = "paused"
 )
 
 // AllValues returns all QueueJobStatus values.
@@ -14245,7 +20238,6 @@ func (QueueJobStatus) AllValues() []QueueJobStatus {
 		QueueJobStatusCompleted,
 		QueueJobStatusDelayed,
 		QueueJobStatusWaiting,
-		QueueJobStatusPaused,
 	}
 }
 
@@ -14261,8 +20253,6 @@ func (s QueueJobStatus) MarshalText() ([]byte, error) {
 	case QueueJobStatusDelayed:
 		return []byte(s), nil
 	case QueueJobStatusWaiting:
-		return []byte(s), nil
-	case QueueJobStatusPaused:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -14286,9 +20276,6 @@ func (s *QueueJobStatus) UnmarshalText(data []byte) error {
 		return nil
 	case QueueJobStatusWaiting:
 		*s = QueueJobStatusWaiting
-		return nil
-	case QueueJobStatusPaused:
-		*s = QueueJobStatusPaused
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -14857,60 +20844,113 @@ func (s *QueuesResponseLegacyDto) SetWorkflow(val QueueResponseLegacyDto) {
 // Ref: #/components/schemas/RandomSearchDto
 type RandomSearchDto struct {
 	// Filter by album IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	AlbumIds []uuid.UUID `json:"albumIds"`
 	// Filter by city name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	City OptNilString `json:"city"`
 	// Filter by country name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Country OptNilString `json:"country"`
 	// Filter by creation date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	CreatedAfter OptDateTime `json:"createdAfter"`
 	// Filter by creation date (before).
-	CreatedBefore OptDateTime `json:"createdBefore"`
+	//
+	// Deprecated: schema marks this property as deprecated.
+	CreatedBefore OptDateTime     `json:"createdBefore"`
+	Filter        OptSearchFilter `json:"filter"`
 	// Filter by encoded status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsEncoded OptBool `json:"isEncoded"`
 	// Filter by favorite status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsFavorite OptBool `json:"isFavorite"`
 	// Filter by motion photo status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsMotion OptBool `json:"isMotion"`
 	// Filter assets not in any album.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsNotInAlbum OptBool `json:"isNotInAlbum"`
 	// Filter by offline status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsOffline OptBool `json:"isOffline"`
 	// Filter by lens model.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	LensModel OptNilString `json:"lensModel"`
 	// Library ID to filter by.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	LibraryId OptNilUUID `json:"libraryId"`
 	// Filter by camera make.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Make OptNilString `json:"make"`
 	// Filter by camera model.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Model OptNilString `json:"model"`
 	// Filter by OCR text content.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Ocr OptString `json:"ocr"`
 	// Filter by person IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	PersonIds []uuid.UUID `json:"personIds"`
 	// Filter by rating [1-5], or null for unrated.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Rating OptNilInt `json:"rating"`
 	// Number of results to return.
 	Size OptInt `json:"size"`
 	// Filter by state/province name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	State OptNilString `json:"state"`
 	// Filter by tag IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TagIds OptNilUUIDArray `json:"tagIds"`
 	// Filter by taken date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TakenAfter OptDateTime `json:"takenAfter"`
 	// Filter by taken date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TakenBefore OptDateTime `json:"takenBefore"`
 	// Filter by trash date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TrashedAfter OptDateTime `json:"trashedAfter"`
 	// Filter by trash date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TrashedBefore OptDateTime      `json:"trashedBefore"`
 	Type          OptAssetTypeEnum `json:"type"`
 	// Filter by update date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	UpdatedAfter OptDateTime `json:"updatedAfter"`
 	// Filter by update date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	UpdatedBefore OptDateTime        `json:"updatedBefore"`
 	Visibility    OptAssetVisibility `json:"visibility"`
 	// Include deleted assets.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	WithDeleted OptBool `json:"withDeleted"`
 	// Include EXIF data in response.
 	WithExif OptBool `json:"withExif"`
@@ -14943,6 +20983,11 @@ func (s *RandomSearchDto) GetCreatedAfter() OptDateTime {
 // GetCreatedBefore returns the value of CreatedBefore.
 func (s *RandomSearchDto) GetCreatedBefore() OptDateTime {
 	return s.CreatedBefore
+}
+
+// GetFilter returns the value of Filter.
+func (s *RandomSearchDto) GetFilter() OptSearchFilter {
+	return s.Filter
 }
 
 // GetIsEncoded returns the value of IsEncoded.
@@ -15103,6 +21148,11 @@ func (s *RandomSearchDto) SetCreatedAfter(val OptDateTime) {
 // SetCreatedBefore sets the value of CreatedBefore.
 func (s *RandomSearchDto) SetCreatedBefore(val OptDateTime) {
 	s.CreatedBefore = val
+}
+
+// SetFilter sets the value of Filter.
+func (s *RandomSearchDto) SetFilter(val OptSearchFilter) {
+	s.Filter = val
 }
 
 // SetIsEncoded sets the value of IsEncoded.
@@ -15451,6 +21501,9 @@ type RemoveSharedLinkNoContent struct{}
 // RemoveUserFromAlbumNoContent is response for RemoveUserFromAlbum operation.
 type RemoveUserFromAlbumNoContent struct{}
 
+// RemoveUsersFromPeopleOK is response for RemoveUsersFromPeople operation.
+type RemoveUsersFromPeopleOK struct{}
+
 // ResetPinCodeNoContent is response for ResetPinCode operation.
 type ResetPinCodeNoContent struct{}
 
@@ -15488,66 +21541,17 @@ type RunAssetJobsNoContent struct{}
 // ScanLibraryNoContent is response for ScanLibrary operation.
 type ScanLibraryNoContent struct{}
 
-// Ref: #/components/schemas/SearchAlbumResponseDto
-type SearchAlbumResponseDto struct {
-	// Number of albums in this page.
-	Count  int                      `json:"count"`
-	Facets []SearchFacetResponseDto `json:"facets"`
-	Items  []AlbumResponseDto       `json:"items"`
-	// Total number of matching albums.
-	Total int `json:"total"`
-}
-
-// GetCount returns the value of Count.
-func (s *SearchAlbumResponseDto) GetCount() int {
-	return s.Count
-}
-
-// GetFacets returns the value of Facets.
-func (s *SearchAlbumResponseDto) GetFacets() []SearchFacetResponseDto {
-	return s.Facets
-}
-
-// GetItems returns the value of Items.
-func (s *SearchAlbumResponseDto) GetItems() []AlbumResponseDto {
-	return s.Items
-}
-
-// GetTotal returns the value of Total.
-func (s *SearchAlbumResponseDto) GetTotal() int {
-	return s.Total
-}
-
-// SetCount sets the value of Count.
-func (s *SearchAlbumResponseDto) SetCount(val int) {
-	s.Count = val
-}
-
-// SetFacets sets the value of Facets.
-func (s *SearchAlbumResponseDto) SetFacets(val []SearchFacetResponseDto) {
-	s.Facets = val
-}
-
-// SetItems sets the value of Items.
-func (s *SearchAlbumResponseDto) SetItems(val []AlbumResponseDto) {
-	s.Items = val
-}
-
-// SetTotal sets the value of Total.
-func (s *SearchAlbumResponseDto) SetTotal(val int) {
-	s.Total = val
-}
-
 // Ref: #/components/schemas/SearchAssetResponseDto
 type SearchAssetResponseDto struct {
 	// Number of assets in this page.
-	Count  int                      `json:"count"`
-	Facets []SearchFacetResponseDto `json:"facets"`
-	Items  []AssetResponseDto       `json:"items"`
+	Count int                `json:"count"`
+	Items []AssetResponseDto `json:"items"`
+	// Cursor for the next page of results.
+	NextCursor NilString `json:"nextCursor"`
 	// Next page token.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	NextPage NilString `json:"nextPage"`
-	// Total number of matching assets.
-	Total int `json:"total"`
 }
 
 // GetCount returns the value of Count.
@@ -15555,14 +21559,14 @@ func (s *SearchAssetResponseDto) GetCount() int {
 	return s.Count
 }
 
-// GetFacets returns the value of Facets.
-func (s *SearchAssetResponseDto) GetFacets() []SearchFacetResponseDto {
-	return s.Facets
-}
-
 // GetItems returns the value of Items.
 func (s *SearchAssetResponseDto) GetItems() []AssetResponseDto {
 	return s.Items
+}
+
+// GetNextCursor returns the value of NextCursor.
+func (s *SearchAssetResponseDto) GetNextCursor() NilString {
+	return s.NextCursor
 }
 
 // GetNextPage returns the value of NextPage.
@@ -15570,19 +21574,9 @@ func (s *SearchAssetResponseDto) GetNextPage() NilString {
 	return s.NextPage
 }
 
-// GetTotal returns the value of Total.
-func (s *SearchAssetResponseDto) GetTotal() int {
-	return s.Total
-}
-
 // SetCount sets the value of Count.
 func (s *SearchAssetResponseDto) SetCount(val int) {
 	s.Count = val
-}
-
-// SetFacets sets the value of Facets.
-func (s *SearchAssetResponseDto) SetFacets(val []SearchFacetResponseDto) {
-	s.Facets = val
 }
 
 // SetItems sets the value of Items.
@@ -15590,14 +21584,14 @@ func (s *SearchAssetResponseDto) SetItems(val []AssetResponseDto) {
 	s.Items = val
 }
 
+// SetNextCursor sets the value of NextCursor.
+func (s *SearchAssetResponseDto) SetNextCursor(val NilString) {
+	s.NextCursor = val
+}
+
 // SetNextPage sets the value of NextPage.
 func (s *SearchAssetResponseDto) SetNextPage(val NilString) {
 	s.NextPage = val
-}
-
-// SetTotal sets the value of Total.
-func (s *SearchAssetResponseDto) SetTotal(val int) {
-	s.Total = val
 }
 
 // Ref: #/components/schemas/SearchExploreItem
@@ -15654,80 +21648,819 @@ func (s *SearchExploreResponseDto) SetItems(val []SearchExploreItem) {
 	s.Items = val
 }
 
-// Ref: #/components/schemas/SearchFacetCountResponseDto
-type SearchFacetCountResponseDto struct {
-	// Number of assets with this facet value.
-	Count int `json:"count"`
-	// Facet value.
-	Value string `json:"value"`
+// Ref: #/components/schemas/SearchFilter
+type SearchFilter struct {
+	AlbumIds         OptIdsFilter                 `json:"albumIds"`
+	Checksum         OptStringFilter              `json:"checksum"`
+	City             OptStringFilterNullable      `json:"city"`
+	Country          OptStringFilterNullable      `json:"country"`
+	CreatedAt        OptDateFilter                `json:"createdAt"`
+	Description      OptStringPatternFilter       `json:"description"`
+	EncodedVideoPath OptStringFilter              `json:"encodedVideoPath"`
+	FileSizeInBytes  OptNumberFilter              `json:"fileSizeInBytes"`
+	HasAlbums        OptBoolFilter                `json:"hasAlbums"`
+	HasPeople        OptBoolFilter                `json:"hasPeople"`
+	HasTags          OptBoolFilter                `json:"hasTags"`
+	ID               OptIdFilter                  `json:"id"`
+	IsEncoded        OptBoolFilter                `json:"isEncoded"`
+	IsFavorite       OptBoolFilter                `json:"isFavorite"`
+	IsMotion         OptBoolFilter                `json:"isMotion"`
+	IsOffline        OptBoolFilter                `json:"isOffline"`
+	LensModel        OptStringFilterNullable      `json:"lensModel"`
+	LibraryId        OptIdFilterNullable          `json:"libraryId"`
+	Make             OptStringFilterNullable      `json:"make"`
+	Model            OptStringFilterNullable      `json:"model"`
+	Ocr              OptStringSimilarityFilter    `json:"ocr"`
+	Or               []SearchFilterBranch         `json:"or"`
+	OriginalFileName OptStringPatternFilter       `json:"originalFileName"`
+	OriginalPath     OptStringPatternFilter       `json:"originalPath"`
+	PersonIds        OptIdsFilter                 `json:"personIds"`
+	Rating           OptNumberFilterNullable      `json:"rating"`
+	State            OptStringFilterNullable      `json:"state"`
+	TagIds           OptIdsFilter                 `json:"tagIds"`
+	TakenAt          OptDateFilter                `json:"takenAt"`
+	TrashedAt        OptDateFilterNullable        `json:"trashedAt"`
+	Type             OptEnumFilterAssetType       `json:"type"`
+	UpdatedAt        OptDateFilter                `json:"updatedAt"`
+	Visibility       OptEnumFilterAssetVisibility `json:"visibility"`
 }
 
-// GetCount returns the value of Count.
-func (s *SearchFacetCountResponseDto) GetCount() int {
-	return s.Count
+// GetAlbumIds returns the value of AlbumIds.
+func (s *SearchFilter) GetAlbumIds() OptIdsFilter {
+	return s.AlbumIds
 }
 
-// GetValue returns the value of Value.
-func (s *SearchFacetCountResponseDto) GetValue() string {
-	return s.Value
+// GetChecksum returns the value of Checksum.
+func (s *SearchFilter) GetChecksum() OptStringFilter {
+	return s.Checksum
 }
 
-// SetCount sets the value of Count.
-func (s *SearchFacetCountResponseDto) SetCount(val int) {
-	s.Count = val
+// GetCity returns the value of City.
+func (s *SearchFilter) GetCity() OptStringFilterNullable {
+	return s.City
 }
 
-// SetValue sets the value of Value.
-func (s *SearchFacetCountResponseDto) SetValue(val string) {
-	s.Value = val
+// GetCountry returns the value of Country.
+func (s *SearchFilter) GetCountry() OptStringFilterNullable {
+	return s.Country
 }
 
-// Ref: #/components/schemas/SearchFacetResponseDto
-type SearchFacetResponseDto struct {
-	Counts []SearchFacetCountResponseDto `json:"counts"`
-	// Facet field name.
-	FieldName string `json:"fieldName"`
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SearchFilter) GetCreatedAt() OptDateFilter {
+	return s.CreatedAt
 }
 
-// GetCounts returns the value of Counts.
-func (s *SearchFacetResponseDto) GetCounts() []SearchFacetCountResponseDto {
-	return s.Counts
+// GetDescription returns the value of Description.
+func (s *SearchFilter) GetDescription() OptStringPatternFilter {
+	return s.Description
 }
 
-// GetFieldName returns the value of FieldName.
-func (s *SearchFacetResponseDto) GetFieldName() string {
-	return s.FieldName
+// GetEncodedVideoPath returns the value of EncodedVideoPath.
+func (s *SearchFilter) GetEncodedVideoPath() OptStringFilter {
+	return s.EncodedVideoPath
 }
 
-// SetCounts sets the value of Counts.
-func (s *SearchFacetResponseDto) SetCounts(val []SearchFacetCountResponseDto) {
-	s.Counts = val
+// GetFileSizeInBytes returns the value of FileSizeInBytes.
+func (s *SearchFilter) GetFileSizeInBytes() OptNumberFilter {
+	return s.FileSizeInBytes
 }
 
-// SetFieldName sets the value of FieldName.
-func (s *SearchFacetResponseDto) SetFieldName(val string) {
-	s.FieldName = val
+// GetHasAlbums returns the value of HasAlbums.
+func (s *SearchFilter) GetHasAlbums() OptBoolFilter {
+	return s.HasAlbums
+}
+
+// GetHasPeople returns the value of HasPeople.
+func (s *SearchFilter) GetHasPeople() OptBoolFilter {
+	return s.HasPeople
+}
+
+// GetHasTags returns the value of HasTags.
+func (s *SearchFilter) GetHasTags() OptBoolFilter {
+	return s.HasTags
+}
+
+// GetID returns the value of ID.
+func (s *SearchFilter) GetID() OptIdFilter {
+	return s.ID
+}
+
+// GetIsEncoded returns the value of IsEncoded.
+func (s *SearchFilter) GetIsEncoded() OptBoolFilter {
+	return s.IsEncoded
+}
+
+// GetIsFavorite returns the value of IsFavorite.
+func (s *SearchFilter) GetIsFavorite() OptBoolFilter {
+	return s.IsFavorite
+}
+
+// GetIsMotion returns the value of IsMotion.
+func (s *SearchFilter) GetIsMotion() OptBoolFilter {
+	return s.IsMotion
+}
+
+// GetIsOffline returns the value of IsOffline.
+func (s *SearchFilter) GetIsOffline() OptBoolFilter {
+	return s.IsOffline
+}
+
+// GetLensModel returns the value of LensModel.
+func (s *SearchFilter) GetLensModel() OptStringFilterNullable {
+	return s.LensModel
+}
+
+// GetLibraryId returns the value of LibraryId.
+func (s *SearchFilter) GetLibraryId() OptIdFilterNullable {
+	return s.LibraryId
+}
+
+// GetMake returns the value of Make.
+func (s *SearchFilter) GetMake() OptStringFilterNullable {
+	return s.Make
+}
+
+// GetModel returns the value of Model.
+func (s *SearchFilter) GetModel() OptStringFilterNullable {
+	return s.Model
+}
+
+// GetOcr returns the value of Ocr.
+func (s *SearchFilter) GetOcr() OptStringSimilarityFilter {
+	return s.Ocr
+}
+
+// GetOr returns the value of Or.
+func (s *SearchFilter) GetOr() []SearchFilterBranch {
+	return s.Or
+}
+
+// GetOriginalFileName returns the value of OriginalFileName.
+func (s *SearchFilter) GetOriginalFileName() OptStringPatternFilter {
+	return s.OriginalFileName
+}
+
+// GetOriginalPath returns the value of OriginalPath.
+func (s *SearchFilter) GetOriginalPath() OptStringPatternFilter {
+	return s.OriginalPath
+}
+
+// GetPersonIds returns the value of PersonIds.
+func (s *SearchFilter) GetPersonIds() OptIdsFilter {
+	return s.PersonIds
+}
+
+// GetRating returns the value of Rating.
+func (s *SearchFilter) GetRating() OptNumberFilterNullable {
+	return s.Rating
+}
+
+// GetState returns the value of State.
+func (s *SearchFilter) GetState() OptStringFilterNullable {
+	return s.State
+}
+
+// GetTagIds returns the value of TagIds.
+func (s *SearchFilter) GetTagIds() OptIdsFilter {
+	return s.TagIds
+}
+
+// GetTakenAt returns the value of TakenAt.
+func (s *SearchFilter) GetTakenAt() OptDateFilter {
+	return s.TakenAt
+}
+
+// GetTrashedAt returns the value of TrashedAt.
+func (s *SearchFilter) GetTrashedAt() OptDateFilterNullable {
+	return s.TrashedAt
+}
+
+// GetType returns the value of Type.
+func (s *SearchFilter) GetType() OptEnumFilterAssetType {
+	return s.Type
+}
+
+// GetUpdatedAt returns the value of UpdatedAt.
+func (s *SearchFilter) GetUpdatedAt() OptDateFilter {
+	return s.UpdatedAt
+}
+
+// GetVisibility returns the value of Visibility.
+func (s *SearchFilter) GetVisibility() OptEnumFilterAssetVisibility {
+	return s.Visibility
+}
+
+// SetAlbumIds sets the value of AlbumIds.
+func (s *SearchFilter) SetAlbumIds(val OptIdsFilter) {
+	s.AlbumIds = val
+}
+
+// SetChecksum sets the value of Checksum.
+func (s *SearchFilter) SetChecksum(val OptStringFilter) {
+	s.Checksum = val
+}
+
+// SetCity sets the value of City.
+func (s *SearchFilter) SetCity(val OptStringFilterNullable) {
+	s.City = val
+}
+
+// SetCountry sets the value of Country.
+func (s *SearchFilter) SetCountry(val OptStringFilterNullable) {
+	s.Country = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SearchFilter) SetCreatedAt(val OptDateFilter) {
+	s.CreatedAt = val
+}
+
+// SetDescription sets the value of Description.
+func (s *SearchFilter) SetDescription(val OptStringPatternFilter) {
+	s.Description = val
+}
+
+// SetEncodedVideoPath sets the value of EncodedVideoPath.
+func (s *SearchFilter) SetEncodedVideoPath(val OptStringFilter) {
+	s.EncodedVideoPath = val
+}
+
+// SetFileSizeInBytes sets the value of FileSizeInBytes.
+func (s *SearchFilter) SetFileSizeInBytes(val OptNumberFilter) {
+	s.FileSizeInBytes = val
+}
+
+// SetHasAlbums sets the value of HasAlbums.
+func (s *SearchFilter) SetHasAlbums(val OptBoolFilter) {
+	s.HasAlbums = val
+}
+
+// SetHasPeople sets the value of HasPeople.
+func (s *SearchFilter) SetHasPeople(val OptBoolFilter) {
+	s.HasPeople = val
+}
+
+// SetHasTags sets the value of HasTags.
+func (s *SearchFilter) SetHasTags(val OptBoolFilter) {
+	s.HasTags = val
+}
+
+// SetID sets the value of ID.
+func (s *SearchFilter) SetID(val OptIdFilter) {
+	s.ID = val
+}
+
+// SetIsEncoded sets the value of IsEncoded.
+func (s *SearchFilter) SetIsEncoded(val OptBoolFilter) {
+	s.IsEncoded = val
+}
+
+// SetIsFavorite sets the value of IsFavorite.
+func (s *SearchFilter) SetIsFavorite(val OptBoolFilter) {
+	s.IsFavorite = val
+}
+
+// SetIsMotion sets the value of IsMotion.
+func (s *SearchFilter) SetIsMotion(val OptBoolFilter) {
+	s.IsMotion = val
+}
+
+// SetIsOffline sets the value of IsOffline.
+func (s *SearchFilter) SetIsOffline(val OptBoolFilter) {
+	s.IsOffline = val
+}
+
+// SetLensModel sets the value of LensModel.
+func (s *SearchFilter) SetLensModel(val OptStringFilterNullable) {
+	s.LensModel = val
+}
+
+// SetLibraryId sets the value of LibraryId.
+func (s *SearchFilter) SetLibraryId(val OptIdFilterNullable) {
+	s.LibraryId = val
+}
+
+// SetMake sets the value of Make.
+func (s *SearchFilter) SetMake(val OptStringFilterNullable) {
+	s.Make = val
+}
+
+// SetModel sets the value of Model.
+func (s *SearchFilter) SetModel(val OptStringFilterNullable) {
+	s.Model = val
+}
+
+// SetOcr sets the value of Ocr.
+func (s *SearchFilter) SetOcr(val OptStringSimilarityFilter) {
+	s.Ocr = val
+}
+
+// SetOr sets the value of Or.
+func (s *SearchFilter) SetOr(val []SearchFilterBranch) {
+	s.Or = val
+}
+
+// SetOriginalFileName sets the value of OriginalFileName.
+func (s *SearchFilter) SetOriginalFileName(val OptStringPatternFilter) {
+	s.OriginalFileName = val
+}
+
+// SetOriginalPath sets the value of OriginalPath.
+func (s *SearchFilter) SetOriginalPath(val OptStringPatternFilter) {
+	s.OriginalPath = val
+}
+
+// SetPersonIds sets the value of PersonIds.
+func (s *SearchFilter) SetPersonIds(val OptIdsFilter) {
+	s.PersonIds = val
+}
+
+// SetRating sets the value of Rating.
+func (s *SearchFilter) SetRating(val OptNumberFilterNullable) {
+	s.Rating = val
+}
+
+// SetState sets the value of State.
+func (s *SearchFilter) SetState(val OptStringFilterNullable) {
+	s.State = val
+}
+
+// SetTagIds sets the value of TagIds.
+func (s *SearchFilter) SetTagIds(val OptIdsFilter) {
+	s.TagIds = val
+}
+
+// SetTakenAt sets the value of TakenAt.
+func (s *SearchFilter) SetTakenAt(val OptDateFilter) {
+	s.TakenAt = val
+}
+
+// SetTrashedAt sets the value of TrashedAt.
+func (s *SearchFilter) SetTrashedAt(val OptDateFilterNullable) {
+	s.TrashedAt = val
+}
+
+// SetType sets the value of Type.
+func (s *SearchFilter) SetType(val OptEnumFilterAssetType) {
+	s.Type = val
+}
+
+// SetUpdatedAt sets the value of UpdatedAt.
+func (s *SearchFilter) SetUpdatedAt(val OptDateFilter) {
+	s.UpdatedAt = val
+}
+
+// SetVisibility sets the value of Visibility.
+func (s *SearchFilter) SetVisibility(val OptEnumFilterAssetVisibility) {
+	s.Visibility = val
+}
+
+// Ref: #/components/schemas/SearchFilterBranch
+type SearchFilterBranch struct {
+	AlbumIds         OptIdsFilter                 `json:"albumIds"`
+	Checksum         OptStringFilter              `json:"checksum"`
+	City             OptStringFilterNullable      `json:"city"`
+	Country          OptStringFilterNullable      `json:"country"`
+	CreatedAt        OptDateFilter                `json:"createdAt"`
+	Description      OptStringPatternFilter       `json:"description"`
+	EncodedVideoPath OptStringFilter              `json:"encodedVideoPath"`
+	FileSizeInBytes  OptNumberFilter              `json:"fileSizeInBytes"`
+	HasAlbums        OptBoolFilter                `json:"hasAlbums"`
+	HasPeople        OptBoolFilter                `json:"hasPeople"`
+	HasTags          OptBoolFilter                `json:"hasTags"`
+	ID               OptIdFilter                  `json:"id"`
+	IsEncoded        OptBoolFilter                `json:"isEncoded"`
+	IsFavorite       OptBoolFilter                `json:"isFavorite"`
+	IsMotion         OptBoolFilter                `json:"isMotion"`
+	IsOffline        OptBoolFilter                `json:"isOffline"`
+	LensModel        OptStringFilterNullable      `json:"lensModel"`
+	LibraryId        OptIdFilterNullable          `json:"libraryId"`
+	Make             OptStringFilterNullable      `json:"make"`
+	Model            OptStringFilterNullable      `json:"model"`
+	Ocr              OptStringSimilarityFilter    `json:"ocr"`
+	OriginalFileName OptStringPatternFilter       `json:"originalFileName"`
+	OriginalPath     OptStringPatternFilter       `json:"originalPath"`
+	PersonIds        OptIdsFilter                 `json:"personIds"`
+	Rating           OptNumberFilterNullable      `json:"rating"`
+	State            OptStringFilterNullable      `json:"state"`
+	TagIds           OptIdsFilter                 `json:"tagIds"`
+	TakenAt          OptDateFilter                `json:"takenAt"`
+	TrashedAt        OptDateFilterNullable        `json:"trashedAt"`
+	Type             OptEnumFilterAssetType       `json:"type"`
+	UpdatedAt        OptDateFilter                `json:"updatedAt"`
+	Visibility       OptEnumFilterAssetVisibility `json:"visibility"`
+}
+
+// GetAlbumIds returns the value of AlbumIds.
+func (s *SearchFilterBranch) GetAlbumIds() OptIdsFilter {
+	return s.AlbumIds
+}
+
+// GetChecksum returns the value of Checksum.
+func (s *SearchFilterBranch) GetChecksum() OptStringFilter {
+	return s.Checksum
+}
+
+// GetCity returns the value of City.
+func (s *SearchFilterBranch) GetCity() OptStringFilterNullable {
+	return s.City
+}
+
+// GetCountry returns the value of Country.
+func (s *SearchFilterBranch) GetCountry() OptStringFilterNullable {
+	return s.Country
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SearchFilterBranch) GetCreatedAt() OptDateFilter {
+	return s.CreatedAt
+}
+
+// GetDescription returns the value of Description.
+func (s *SearchFilterBranch) GetDescription() OptStringPatternFilter {
+	return s.Description
+}
+
+// GetEncodedVideoPath returns the value of EncodedVideoPath.
+func (s *SearchFilterBranch) GetEncodedVideoPath() OptStringFilter {
+	return s.EncodedVideoPath
+}
+
+// GetFileSizeInBytes returns the value of FileSizeInBytes.
+func (s *SearchFilterBranch) GetFileSizeInBytes() OptNumberFilter {
+	return s.FileSizeInBytes
+}
+
+// GetHasAlbums returns the value of HasAlbums.
+func (s *SearchFilterBranch) GetHasAlbums() OptBoolFilter {
+	return s.HasAlbums
+}
+
+// GetHasPeople returns the value of HasPeople.
+func (s *SearchFilterBranch) GetHasPeople() OptBoolFilter {
+	return s.HasPeople
+}
+
+// GetHasTags returns the value of HasTags.
+func (s *SearchFilterBranch) GetHasTags() OptBoolFilter {
+	return s.HasTags
+}
+
+// GetID returns the value of ID.
+func (s *SearchFilterBranch) GetID() OptIdFilter {
+	return s.ID
+}
+
+// GetIsEncoded returns the value of IsEncoded.
+func (s *SearchFilterBranch) GetIsEncoded() OptBoolFilter {
+	return s.IsEncoded
+}
+
+// GetIsFavorite returns the value of IsFavorite.
+func (s *SearchFilterBranch) GetIsFavorite() OptBoolFilter {
+	return s.IsFavorite
+}
+
+// GetIsMotion returns the value of IsMotion.
+func (s *SearchFilterBranch) GetIsMotion() OptBoolFilter {
+	return s.IsMotion
+}
+
+// GetIsOffline returns the value of IsOffline.
+func (s *SearchFilterBranch) GetIsOffline() OptBoolFilter {
+	return s.IsOffline
+}
+
+// GetLensModel returns the value of LensModel.
+func (s *SearchFilterBranch) GetLensModel() OptStringFilterNullable {
+	return s.LensModel
+}
+
+// GetLibraryId returns the value of LibraryId.
+func (s *SearchFilterBranch) GetLibraryId() OptIdFilterNullable {
+	return s.LibraryId
+}
+
+// GetMake returns the value of Make.
+func (s *SearchFilterBranch) GetMake() OptStringFilterNullable {
+	return s.Make
+}
+
+// GetModel returns the value of Model.
+func (s *SearchFilterBranch) GetModel() OptStringFilterNullable {
+	return s.Model
+}
+
+// GetOcr returns the value of Ocr.
+func (s *SearchFilterBranch) GetOcr() OptStringSimilarityFilter {
+	return s.Ocr
+}
+
+// GetOriginalFileName returns the value of OriginalFileName.
+func (s *SearchFilterBranch) GetOriginalFileName() OptStringPatternFilter {
+	return s.OriginalFileName
+}
+
+// GetOriginalPath returns the value of OriginalPath.
+func (s *SearchFilterBranch) GetOriginalPath() OptStringPatternFilter {
+	return s.OriginalPath
+}
+
+// GetPersonIds returns the value of PersonIds.
+func (s *SearchFilterBranch) GetPersonIds() OptIdsFilter {
+	return s.PersonIds
+}
+
+// GetRating returns the value of Rating.
+func (s *SearchFilterBranch) GetRating() OptNumberFilterNullable {
+	return s.Rating
+}
+
+// GetState returns the value of State.
+func (s *SearchFilterBranch) GetState() OptStringFilterNullable {
+	return s.State
+}
+
+// GetTagIds returns the value of TagIds.
+func (s *SearchFilterBranch) GetTagIds() OptIdsFilter {
+	return s.TagIds
+}
+
+// GetTakenAt returns the value of TakenAt.
+func (s *SearchFilterBranch) GetTakenAt() OptDateFilter {
+	return s.TakenAt
+}
+
+// GetTrashedAt returns the value of TrashedAt.
+func (s *SearchFilterBranch) GetTrashedAt() OptDateFilterNullable {
+	return s.TrashedAt
+}
+
+// GetType returns the value of Type.
+func (s *SearchFilterBranch) GetType() OptEnumFilterAssetType {
+	return s.Type
+}
+
+// GetUpdatedAt returns the value of UpdatedAt.
+func (s *SearchFilterBranch) GetUpdatedAt() OptDateFilter {
+	return s.UpdatedAt
+}
+
+// GetVisibility returns the value of Visibility.
+func (s *SearchFilterBranch) GetVisibility() OptEnumFilterAssetVisibility {
+	return s.Visibility
+}
+
+// SetAlbumIds sets the value of AlbumIds.
+func (s *SearchFilterBranch) SetAlbumIds(val OptIdsFilter) {
+	s.AlbumIds = val
+}
+
+// SetChecksum sets the value of Checksum.
+func (s *SearchFilterBranch) SetChecksum(val OptStringFilter) {
+	s.Checksum = val
+}
+
+// SetCity sets the value of City.
+func (s *SearchFilterBranch) SetCity(val OptStringFilterNullable) {
+	s.City = val
+}
+
+// SetCountry sets the value of Country.
+func (s *SearchFilterBranch) SetCountry(val OptStringFilterNullable) {
+	s.Country = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SearchFilterBranch) SetCreatedAt(val OptDateFilter) {
+	s.CreatedAt = val
+}
+
+// SetDescription sets the value of Description.
+func (s *SearchFilterBranch) SetDescription(val OptStringPatternFilter) {
+	s.Description = val
+}
+
+// SetEncodedVideoPath sets the value of EncodedVideoPath.
+func (s *SearchFilterBranch) SetEncodedVideoPath(val OptStringFilter) {
+	s.EncodedVideoPath = val
+}
+
+// SetFileSizeInBytes sets the value of FileSizeInBytes.
+func (s *SearchFilterBranch) SetFileSizeInBytes(val OptNumberFilter) {
+	s.FileSizeInBytes = val
+}
+
+// SetHasAlbums sets the value of HasAlbums.
+func (s *SearchFilterBranch) SetHasAlbums(val OptBoolFilter) {
+	s.HasAlbums = val
+}
+
+// SetHasPeople sets the value of HasPeople.
+func (s *SearchFilterBranch) SetHasPeople(val OptBoolFilter) {
+	s.HasPeople = val
+}
+
+// SetHasTags sets the value of HasTags.
+func (s *SearchFilterBranch) SetHasTags(val OptBoolFilter) {
+	s.HasTags = val
+}
+
+// SetID sets the value of ID.
+func (s *SearchFilterBranch) SetID(val OptIdFilter) {
+	s.ID = val
+}
+
+// SetIsEncoded sets the value of IsEncoded.
+func (s *SearchFilterBranch) SetIsEncoded(val OptBoolFilter) {
+	s.IsEncoded = val
+}
+
+// SetIsFavorite sets the value of IsFavorite.
+func (s *SearchFilterBranch) SetIsFavorite(val OptBoolFilter) {
+	s.IsFavorite = val
+}
+
+// SetIsMotion sets the value of IsMotion.
+func (s *SearchFilterBranch) SetIsMotion(val OptBoolFilter) {
+	s.IsMotion = val
+}
+
+// SetIsOffline sets the value of IsOffline.
+func (s *SearchFilterBranch) SetIsOffline(val OptBoolFilter) {
+	s.IsOffline = val
+}
+
+// SetLensModel sets the value of LensModel.
+func (s *SearchFilterBranch) SetLensModel(val OptStringFilterNullable) {
+	s.LensModel = val
+}
+
+// SetLibraryId sets the value of LibraryId.
+func (s *SearchFilterBranch) SetLibraryId(val OptIdFilterNullable) {
+	s.LibraryId = val
+}
+
+// SetMake sets the value of Make.
+func (s *SearchFilterBranch) SetMake(val OptStringFilterNullable) {
+	s.Make = val
+}
+
+// SetModel sets the value of Model.
+func (s *SearchFilterBranch) SetModel(val OptStringFilterNullable) {
+	s.Model = val
+}
+
+// SetOcr sets the value of Ocr.
+func (s *SearchFilterBranch) SetOcr(val OptStringSimilarityFilter) {
+	s.Ocr = val
+}
+
+// SetOriginalFileName sets the value of OriginalFileName.
+func (s *SearchFilterBranch) SetOriginalFileName(val OptStringPatternFilter) {
+	s.OriginalFileName = val
+}
+
+// SetOriginalPath sets the value of OriginalPath.
+func (s *SearchFilterBranch) SetOriginalPath(val OptStringPatternFilter) {
+	s.OriginalPath = val
+}
+
+// SetPersonIds sets the value of PersonIds.
+func (s *SearchFilterBranch) SetPersonIds(val OptIdsFilter) {
+	s.PersonIds = val
+}
+
+// SetRating sets the value of Rating.
+func (s *SearchFilterBranch) SetRating(val OptNumberFilterNullable) {
+	s.Rating = val
+}
+
+// SetState sets the value of State.
+func (s *SearchFilterBranch) SetState(val OptStringFilterNullable) {
+	s.State = val
+}
+
+// SetTagIds sets the value of TagIds.
+func (s *SearchFilterBranch) SetTagIds(val OptIdsFilter) {
+	s.TagIds = val
+}
+
+// SetTakenAt sets the value of TakenAt.
+func (s *SearchFilterBranch) SetTakenAt(val OptDateFilter) {
+	s.TakenAt = val
+}
+
+// SetTrashedAt sets the value of TrashedAt.
+func (s *SearchFilterBranch) SetTrashedAt(val OptDateFilterNullable) {
+	s.TrashedAt = val
+}
+
+// SetType sets the value of Type.
+func (s *SearchFilterBranch) SetType(val OptEnumFilterAssetType) {
+	s.Type = val
+}
+
+// SetUpdatedAt sets the value of UpdatedAt.
+func (s *SearchFilterBranch) SetUpdatedAt(val OptDateFilter) {
+	s.UpdatedAt = val
+}
+
+// SetVisibility sets the value of Visibility.
+func (s *SearchFilterBranch) SetVisibility(val OptEnumFilterAssetVisibility) {
+	s.Visibility = val
+}
+
+// Ref: #/components/schemas/SearchOrder
+type SearchOrder struct {
+	Direction OptAssetOrder       `json:"direction"`
+	Field     OptSearchOrderField `json:"field"`
+}
+
+// GetDirection returns the value of Direction.
+func (s *SearchOrder) GetDirection() OptAssetOrder {
+	return s.Direction
+}
+
+// GetField returns the value of Field.
+func (s *SearchOrder) GetField() OptSearchOrderField {
+	return s.Field
+}
+
+// SetDirection sets the value of Direction.
+func (s *SearchOrder) SetDirection(val OptAssetOrder) {
+	s.Direction = val
+}
+
+// SetField sets the value of Field.
+func (s *SearchOrder) SetField(val OptSearchOrderField) {
+	s.Field = val
+}
+
+// Ref: #/components/schemas/SearchOrderField
+type SearchOrderField string
+
+const (
+	SearchOrderFieldFileCreatedAt   SearchOrderField = "fileCreatedAt"
+	SearchOrderFieldLocalDateTime   SearchOrderField = "localDateTime"
+	SearchOrderFieldFileSizeInBytes SearchOrderField = "fileSizeInBytes"
+	SearchOrderFieldRating          SearchOrderField = "rating"
+)
+
+// AllValues returns all SearchOrderField values.
+func (SearchOrderField) AllValues() []SearchOrderField {
+	return []SearchOrderField{
+		SearchOrderFieldFileCreatedAt,
+		SearchOrderFieldLocalDateTime,
+		SearchOrderFieldFileSizeInBytes,
+		SearchOrderFieldRating,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SearchOrderField) MarshalText() ([]byte, error) {
+	switch s {
+	case SearchOrderFieldFileCreatedAt:
+		return []byte(s), nil
+	case SearchOrderFieldLocalDateTime:
+		return []byte(s), nil
+	case SearchOrderFieldFileSizeInBytes:
+		return []byte(s), nil
+	case SearchOrderFieldRating:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SearchOrderField) UnmarshalText(data []byte) error {
+	switch SearchOrderField(data) {
+	case SearchOrderFieldFileCreatedAt:
+		*s = SearchOrderFieldFileCreatedAt
+		return nil
+	case SearchOrderFieldLocalDateTime:
+		*s = SearchOrderFieldLocalDateTime
+		return nil
+	case SearchOrderFieldFileSizeInBytes:
+		*s = SearchOrderFieldFileSizeInBytes
+		return nil
+	case SearchOrderFieldRating:
+		*s = SearchOrderFieldRating
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Ref: #/components/schemas/SearchResponseDto
 type SearchResponseDto struct {
-	Albums SearchAlbumResponseDto `json:"albums"`
 	Assets SearchAssetResponseDto `json:"assets"`
-}
-
-// GetAlbums returns the value of Albums.
-func (s *SearchResponseDto) GetAlbums() SearchAlbumResponseDto {
-	return s.Albums
 }
 
 // GetAssets returns the value of Assets.
 func (s *SearchResponseDto) GetAssets() SearchAssetResponseDto {
 	return s.Assets
-}
-
-// SetAlbums sets the value of Albums.
-func (s *SearchResponseDto) SetAlbums(val SearchAlbumResponseDto) {
-	s.Albums = val
 }
 
 // SetAssets sets the value of Assets.
@@ -15824,6 +22557,9 @@ func (s *SearchSuggestionType) UnmarshalText(data []byte) error {
 
 // SendSyncAckNoContent is response for SendSyncAck operation.
 type SendSyncAckNoContent struct{}
+
+// SendTestAppriseAdminNoContent is response for SendTestAppriseAdmin operation.
+type SendTestAppriseAdminNoContent struct{}
 
 // Ref: #/components/schemas/ServerAboutResponseDto
 type ServerAboutResponseDto struct {
@@ -16151,6 +22887,8 @@ type ServerConfigDto struct {
 	MapLightStyleUrl string `json:"mapLightStyleUrl"`
 	// People min faces server default.
 	MinFaces int `json:"minFaces"`
+	// OAuth account management URL.
+	OauthAccountManagementUrl OptString `json:"oauthAccountManagementUrl"`
 	// OAuth button text.
 	OauthButtonText string `json:"oauthButtonText"`
 	// Whether public user registration is enabled.
@@ -16199,6 +22937,11 @@ func (s *ServerConfigDto) GetMapLightStyleUrl() string {
 // GetMinFaces returns the value of MinFaces.
 func (s *ServerConfigDto) GetMinFaces() int {
 	return s.MinFaces
+}
+
+// GetOauthAccountManagementUrl returns the value of OauthAccountManagementUrl.
+func (s *ServerConfigDto) GetOauthAccountManagementUrl() OptString {
+	return s.OauthAccountManagementUrl
 }
 
 // GetOauthButtonText returns the value of OauthButtonText.
@@ -16259,6 +23002,11 @@ func (s *ServerConfigDto) SetMapLightStyleUrl(val string) {
 // SetMinFaces sets the value of MinFaces.
 func (s *ServerConfigDto) SetMinFaces(val int) {
 	s.MinFaces = val
+}
+
+// SetOauthAccountManagementUrl sets the value of OauthAccountManagementUrl.
+func (s *ServerConfigDto) SetOauthAccountManagementUrl(val OptString) {
+	s.OauthAccountManagementUrl = val
 }
 
 // SetOauthButtonText sets the value of OauthButtonText.
@@ -16738,6 +23486,8 @@ func (s *ServerVersionHistoryResponseDto) SetVersion(val string) {
 
 // Ref: #/components/schemas/ServerVersionResponseDto
 type ServerVersionResponseDto struct {
+	// Highest feature level supported by the server, which increments independently of the release version.
+	FeatureLevel int `json:"featureLevel"`
 	// Major version number.
 	Major int `json:"major"`
 	// Minor version number.
@@ -16746,6 +23496,11 @@ type ServerVersionResponseDto struct {
 	Patch int `json:"patch"`
 	// Pre-release version number.
 	Prerelease NilInt `json:"prerelease"`
+}
+
+// GetFeatureLevel returns the value of FeatureLevel.
+func (s *ServerVersionResponseDto) GetFeatureLevel() int {
+	return s.FeatureLevel
 }
 
 // GetMajor returns the value of Major.
@@ -16766,6 +23521,11 @@ func (s *ServerVersionResponseDto) GetPatch() int {
 // GetPrerelease returns the value of Prerelease.
 func (s *ServerVersionResponseDto) GetPrerelease() NilInt {
 	return s.Prerelease
+}
+
+// SetFeatureLevel sets the value of FeatureLevel.
+func (s *ServerVersionResponseDto) SetFeatureLevel(val int) {
+	s.FeatureLevel = val
 }
 
 // SetMajor sets the value of Major.
@@ -16791,20 +23551,20 @@ func (s *ServerVersionResponseDto) SetPrerelease(val NilInt) {
 // Ref: #/components/schemas/SessionCreateDto
 type SessionCreateDto struct {
 	// Device OS.
-	DeviceOS OptString `json:"deviceOS"`
+	DeviceOS OptNilString `json:"deviceOS"`
 	// Device type.
-	DeviceType OptString `json:"deviceType"`
+	DeviceType OptNilString `json:"deviceType"`
 	// Session duration in seconds.
 	Duration OptInt `json:"duration"`
 }
 
 // GetDeviceOS returns the value of DeviceOS.
-func (s *SessionCreateDto) GetDeviceOS() OptString {
+func (s *SessionCreateDto) GetDeviceOS() OptNilString {
 	return s.DeviceOS
 }
 
 // GetDeviceType returns the value of DeviceType.
-func (s *SessionCreateDto) GetDeviceType() OptString {
+func (s *SessionCreateDto) GetDeviceType() OptNilString {
 	return s.DeviceType
 }
 
@@ -16814,12 +23574,12 @@ func (s *SessionCreateDto) GetDuration() OptInt {
 }
 
 // SetDeviceOS sets the value of DeviceOS.
-func (s *SessionCreateDto) SetDeviceOS(val OptString) {
+func (s *SessionCreateDto) SetDeviceOS(val OptNilString) {
 	s.DeviceOS = val
 }
 
 // SetDeviceType sets the value of DeviceType.
-func (s *SessionCreateDto) SetDeviceType(val OptString) {
+func (s *SessionCreateDto) SetDeviceType(val OptNilString) {
 	s.DeviceType = val
 }
 
@@ -16837,9 +23597,9 @@ type SessionCreateResponseDto struct {
 	// Is current session.
 	Current bool `json:"current"`
 	// Device OS.
-	DeviceOS string `json:"deviceOS"`
+	DeviceOS NilString `json:"deviceOS"`
 	// Device type.
-	DeviceType string `json:"deviceType"`
+	DeviceType NilString `json:"deviceType"`
 	// Expiration date.
 	ExpiresAt OptString `json:"expiresAt"`
 	// Session ID.
@@ -16868,12 +23628,12 @@ func (s *SessionCreateResponseDto) GetCurrent() bool {
 }
 
 // GetDeviceOS returns the value of DeviceOS.
-func (s *SessionCreateResponseDto) GetDeviceOS() string {
+func (s *SessionCreateResponseDto) GetDeviceOS() NilString {
 	return s.DeviceOS
 }
 
 // GetDeviceType returns the value of DeviceType.
-func (s *SessionCreateResponseDto) GetDeviceType() string {
+func (s *SessionCreateResponseDto) GetDeviceType() NilString {
 	return s.DeviceType
 }
 
@@ -16918,12 +23678,12 @@ func (s *SessionCreateResponseDto) SetCurrent(val bool) {
 }
 
 // SetDeviceOS sets the value of DeviceOS.
-func (s *SessionCreateResponseDto) SetDeviceOS(val string) {
+func (s *SessionCreateResponseDto) SetDeviceOS(val NilString) {
 	s.DeviceOS = val
 }
 
 // SetDeviceType sets the value of DeviceType.
-func (s *SessionCreateResponseDto) SetDeviceType(val string) {
+func (s *SessionCreateResponseDto) SetDeviceType(val NilString) {
 	s.DeviceType = val
 }
 
@@ -16961,9 +23721,9 @@ type SessionResponseDto struct {
 	// Is current session.
 	Current bool `json:"current"`
 	// Device OS.
-	DeviceOS string `json:"deviceOS"`
+	DeviceOS NilString `json:"deviceOS"`
 	// Device type.
-	DeviceType string `json:"deviceType"`
+	DeviceType NilString `json:"deviceType"`
 	// Expiration date.
 	ExpiresAt OptString `json:"expiresAt"`
 	// Session ID.
@@ -16990,12 +23750,12 @@ func (s *SessionResponseDto) GetCurrent() bool {
 }
 
 // GetDeviceOS returns the value of DeviceOS.
-func (s *SessionResponseDto) GetDeviceOS() string {
+func (s *SessionResponseDto) GetDeviceOS() NilString {
 	return s.DeviceOS
 }
 
 // GetDeviceType returns the value of DeviceType.
-func (s *SessionResponseDto) GetDeviceType() string {
+func (s *SessionResponseDto) GetDeviceType() NilString {
 	return s.DeviceType
 }
 
@@ -17035,12 +23795,12 @@ func (s *SessionResponseDto) SetCurrent(val bool) {
 }
 
 // SetDeviceOS sets the value of DeviceOS.
-func (s *SessionResponseDto) SetDeviceOS(val string) {
+func (s *SessionResponseDto) SetDeviceOS(val NilString) {
 	s.DeviceOS = val
 }
 
 // SetDeviceType sets the value of DeviceType.
-func (s *SessionResponseDto) SetDeviceType(val string) {
+func (s *SessionResponseDto) SetDeviceType(val NilString) {
 	s.DeviceType = val
 }
 
@@ -17068,7 +23828,7 @@ func (s *SessionResponseDto) SetUpdatedAt(val string) {
 type SessionUnlockDto struct {
 	// User password (required if PIN code is not provided).
 	Password OptString `json:"password"`
-	// New PIN code (4-6 digits).
+	// New PIN code (6 digits).
 	PinCode OptString `json:"pinCode"`
 }
 
@@ -17116,6 +23876,10 @@ type SetMaintenanceModeDto struct {
 	Action MaintenanceAction `json:"action"`
 	// Restore backup filename.
 	RestoreBackupFilename OptString `json:"restoreBackupFilename"`
+	// Rollback repository ID.
+	RollbackRepositoryId OptString `json:"rollbackRepositoryId"`
+	// Rollback snapshot ID.
+	RollbackSnapshotId OptString `json:"rollbackSnapshotId"`
 }
 
 // GetAction returns the value of Action.
@@ -17128,6 +23892,16 @@ func (s *SetMaintenanceModeDto) GetRestoreBackupFilename() OptString {
 	return s.RestoreBackupFilename
 }
 
+// GetRollbackRepositoryId returns the value of RollbackRepositoryId.
+func (s *SetMaintenanceModeDto) GetRollbackRepositoryId() OptString {
+	return s.RollbackRepositoryId
+}
+
+// GetRollbackSnapshotId returns the value of RollbackSnapshotId.
+func (s *SetMaintenanceModeDto) GetRollbackSnapshotId() OptString {
+	return s.RollbackSnapshotId
+}
+
 // SetAction sets the value of Action.
 func (s *SetMaintenanceModeDto) SetAction(val MaintenanceAction) {
 	s.Action = val
@@ -17136,6 +23910,16 @@ func (s *SetMaintenanceModeDto) SetAction(val MaintenanceAction) {
 // SetRestoreBackupFilename sets the value of RestoreBackupFilename.
 func (s *SetMaintenanceModeDto) SetRestoreBackupFilename(val OptString) {
 	s.RestoreBackupFilename = val
+}
+
+// SetRollbackRepositoryId sets the value of RollbackRepositoryId.
+func (s *SetMaintenanceModeDto) SetRollbackRepositoryId(val OptString) {
+	s.RollbackRepositoryId = val
+}
+
+// SetRollbackSnapshotId sets the value of RollbackSnapshotId.
+func (s *SetMaintenanceModeDto) SetRollbackSnapshotId(val OptString) {
+	s.RollbackSnapshotId = val
 }
 
 // SetupPinCodeNoContent is response for SetupPinCode operation.
@@ -17637,12 +24421,55 @@ func (s *SharedLinksUpdate) SetSidebarWeb(val OptBool) {
 	s.SidebarWeb = val
 }
 
+// Sharing direction.
+// Ref: #/components/schemas/SharingDirection
+type SharingDirection string
+
+const (
+	SharingDirectionSharedBy   SharingDirection = "shared-by"
+	SharingDirectionSharedWith SharingDirection = "shared-with"
+)
+
+// AllValues returns all SharingDirection values.
+func (SharingDirection) AllValues() []SharingDirection {
+	return []SharingDirection{
+		SharingDirectionSharedBy,
+		SharingDirectionSharedWith,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SharingDirection) MarshalText() ([]byte, error) {
+	switch s {
+	case SharingDirectionSharedBy:
+		return []byte(s), nil
+	case SharingDirectionSharedWith:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SharingDirection) UnmarshalText(data []byte) error {
+	switch SharingDirection(data) {
+	case SharingDirectionSharedBy:
+		*s = SharingDirectionSharedBy
+		return nil
+	case SharingDirectionSharedWith:
+		*s = SharingDirectionSharedWith
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/SignUpDto
 type SignUpDto struct {
 	// User email.
 	Email string `json:"email"`
 	// User name.
-	Name string `json:"name"`
+	Name NilString `json:"name"`
 	// User password.
 	Password string `json:"password"`
 }
@@ -17653,7 +24480,7 @@ func (s *SignUpDto) GetEmail() string {
 }
 
 // GetName returns the value of Name.
-func (s *SignUpDto) GetName() string {
+func (s *SignUpDto) GetName() NilString {
 	return s.Name
 }
 
@@ -17668,7 +24495,7 @@ func (s *SignUpDto) SetEmail(val string) {
 }
 
 // SetName sets the value of Name.
-func (s *SignUpDto) SetName(val string) {
+func (s *SignUpDto) SetName(val NilString) {
 	s.Name = val
 }
 
@@ -17680,68 +24507,125 @@ func (s *SignUpDto) SetPassword(val string) {
 // Ref: #/components/schemas/SmartSearchDto
 type SmartSearchDto struct {
 	// Filter by album IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	AlbumIds []uuid.UUID `json:"albumIds"`
 	// Filter by city name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	City OptNilString `json:"city"`
 	// Filter by country name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Country OptNilString `json:"country"`
 	// Filter by creation date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	CreatedAfter OptDateTime `json:"createdAfter"`
 	// Filter by creation date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	CreatedBefore OptDateTime `json:"createdBefore"`
+	// Cursor for the next page of results.
+	Cursor OptString       `json:"cursor"`
+	Filter OptSearchFilter `json:"filter"`
 	// Filter by encoded status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsEncoded OptBool `json:"isEncoded"`
 	// Filter by favorite status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsFavorite OptBool `json:"isFavorite"`
 	// Filter by motion photo status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsMotion OptBool `json:"isMotion"`
 	// Filter assets not in any album.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsNotInAlbum OptBool `json:"isNotInAlbum"`
 	// Filter by offline status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsOffline OptBool `json:"isOffline"`
 	// Search language code.
 	Language OptString `json:"language"`
 	// Filter by lens model.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	LensModel OptNilString `json:"lensModel"`
 	// Library ID to filter by.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	LibraryId OptNilUUID `json:"libraryId"`
 	// Filter by camera make.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Make OptNilString `json:"make"`
 	// Filter by camera model.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Model OptNilString `json:"model"`
 	// Filter by OCR text content.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Ocr OptString `json:"ocr"`
 	// Page number.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Page OptInt `json:"page"`
 	// Filter by person IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	PersonIds []uuid.UUID `json:"personIds"`
 	// Natural language search query.
 	Query OptString `json:"query"`
 	// Asset ID to use as search reference.
 	QueryAssetId OptUUID `json:"queryAssetId"`
 	// Filter by rating [1-5], or null for unrated.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Rating OptNilInt `json:"rating"`
 	// Number of results to return.
 	Size OptInt `json:"size"`
 	// Filter by state/province name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	State OptNilString `json:"state"`
 	// Filter by tag IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TagIds OptNilUUIDArray `json:"tagIds"`
 	// Filter by taken date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TakenAfter OptDateTime `json:"takenAfter"`
 	// Filter by taken date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TakenBefore OptDateTime `json:"takenBefore"`
 	// Filter by trash date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TrashedAfter OptDateTime `json:"trashedAfter"`
 	// Filter by trash date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TrashedBefore OptDateTime      `json:"trashedBefore"`
 	Type          OptAssetTypeEnum `json:"type"`
 	// Filter by update date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	UpdatedAfter OptDateTime `json:"updatedAfter"`
 	// Filter by update date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	UpdatedBefore OptDateTime        `json:"updatedBefore"`
 	Visibility    OptAssetVisibility `json:"visibility"`
 	// Include deleted assets.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	WithDeleted OptBool `json:"withDeleted"`
 	// Include EXIF data in response.
 	WithExif OptBool `json:"withExif"`
@@ -17770,6 +24654,16 @@ func (s *SmartSearchDto) GetCreatedAfter() OptDateTime {
 // GetCreatedBefore returns the value of CreatedBefore.
 func (s *SmartSearchDto) GetCreatedBefore() OptDateTime {
 	return s.CreatedBefore
+}
+
+// GetCursor returns the value of Cursor.
+func (s *SmartSearchDto) GetCursor() OptString {
+	return s.Cursor
+}
+
+// GetFilter returns the value of Filter.
+func (s *SmartSearchDto) GetFilter() OptSearchFilter {
+	return s.Filter
 }
 
 // GetIsEncoded returns the value of IsEncoded.
@@ -17940,6 +24834,16 @@ func (s *SmartSearchDto) SetCreatedAfter(val OptDateTime) {
 // SetCreatedBefore sets the value of CreatedBefore.
 func (s *SmartSearchDto) SetCreatedBefore(val OptDateTime) {
 	s.CreatedBefore = val
+}
+
+// SetCursor sets the value of Cursor.
+func (s *SmartSearchDto) SetCursor(val OptString) {
+	s.Cursor = val
+}
+
+// SetFilter sets the value of Filter.
+func (s *SmartSearchDto) SetFilter(val OptSearchFilter) {
+	s.Filter = val
 }
 
 // SetIsEncoded sets the value of IsEncoded.
@@ -18215,57 +25119,110 @@ type StartDatabaseRestoreFlowCreated struct{}
 // Ref: #/components/schemas/StatisticsSearchDto
 type StatisticsSearchDto struct {
 	// Filter by album IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	AlbumIds []uuid.UUID `json:"albumIds"`
 	// Filter by city name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	City OptNilString `json:"city"`
 	// Filter by country name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Country OptNilString `json:"country"`
 	// Filter by creation date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	CreatedAfter OptDateTime `json:"createdAfter"`
 	// Filter by creation date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	CreatedBefore OptDateTime `json:"createdBefore"`
 	// Filter by description text.
-	Description OptString `json:"description"`
+	//
+	// Deprecated: schema marks this property as deprecated.
+	Description OptString       `json:"description"`
+	Filter      OptSearchFilter `json:"filter"`
 	// Filter by encoded status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsEncoded OptBool `json:"isEncoded"`
 	// Filter by favorite status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsFavorite OptBool `json:"isFavorite"`
 	// Filter by motion photo status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsMotion OptBool `json:"isMotion"`
 	// Filter assets not in any album.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsNotInAlbum OptBool `json:"isNotInAlbum"`
 	// Filter by offline status.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	IsOffline OptBool `json:"isOffline"`
 	// Filter by lens model.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	LensModel OptNilString `json:"lensModel"`
 	// Library ID to filter by.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	LibraryId OptNilUUID `json:"libraryId"`
 	// Filter by camera make.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Make OptNilString `json:"make"`
 	// Filter by camera model.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Model OptNilString `json:"model"`
 	// Filter by OCR text content.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Ocr OptString `json:"ocr"`
 	// Filter by person IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	PersonIds []uuid.UUID `json:"personIds"`
 	// Filter by rating [1-5], or null for unrated.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	Rating OptNilInt `json:"rating"`
 	// Filter by state/province name.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	State OptNilString `json:"state"`
 	// Filter by tag IDs.
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TagIds OptNilUUIDArray `json:"tagIds"`
 	// Filter by taken date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TakenAfter OptDateTime `json:"takenAfter"`
 	// Filter by taken date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TakenBefore OptDateTime `json:"takenBefore"`
 	// Filter by trash date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TrashedAfter OptDateTime `json:"trashedAfter"`
 	// Filter by trash date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	TrashedBefore OptDateTime      `json:"trashedBefore"`
 	Type          OptAssetTypeEnum `json:"type"`
 	// Filter by update date (after).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	UpdatedAfter OptDateTime `json:"updatedAfter"`
 	// Filter by update date (before).
+	//
+	// Deprecated: schema marks this property as deprecated.
 	UpdatedBefore OptDateTime        `json:"updatedBefore"`
 	Visibility    OptAssetVisibility `json:"visibility"`
 }
@@ -18298,6 +25255,11 @@ func (s *StatisticsSearchDto) GetCreatedBefore() OptDateTime {
 // GetDescription returns the value of Description.
 func (s *StatisticsSearchDto) GetDescription() OptString {
 	return s.Description
+}
+
+// GetFilter returns the value of Filter.
+func (s *StatisticsSearchDto) GetFilter() OptSearchFilter {
+	return s.Filter
 }
 
 // GetIsEncoded returns the value of IsEncoded.
@@ -18438,6 +25400,11 @@ func (s *StatisticsSearchDto) SetCreatedBefore(val OptDateTime) {
 // SetDescription sets the value of Description.
 func (s *StatisticsSearchDto) SetDescription(val OptString) {
 	s.Description = val
+}
+
+// SetFilter sets the value of Filter.
+func (s *StatisticsSearchDto) SetFilter(val OptSearchFilter) {
+	s.Filter = val
 }
 
 // SetIsEncoded sets the value of IsEncoded.
@@ -18621,6 +25588,369 @@ func (s *StorageFolder) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/StorageTemplateOptionsResponseDto
+type StorageTemplateOptionsResponseDto struct {
+	// Available day format options for storage template.
+	DayOptions []string `json:"dayOptions"`
+	// Available hour format options for storage template.
+	HourOptions []string `json:"hourOptions"`
+	// Available minute format options for storage template.
+	MinuteOptions []string `json:"minuteOptions"`
+	// Available month format options for storage template.
+	MonthOptions []string `json:"monthOptions"`
+	// Preset storage templates with an example path.
+	Presets []StorageTemplatePresetDto `json:"presets"`
+	// Available second format options for storage template.
+	SecondOptions []string `json:"secondOptions"`
+	// Available week format options for storage template.
+	WeekOptions []string `json:"weekOptions"`
+	// Available year format options for storage template.
+	YearOptions []string `json:"yearOptions"`
+}
+
+// GetDayOptions returns the value of DayOptions.
+func (s *StorageTemplateOptionsResponseDto) GetDayOptions() []string {
+	return s.DayOptions
+}
+
+// GetHourOptions returns the value of HourOptions.
+func (s *StorageTemplateOptionsResponseDto) GetHourOptions() []string {
+	return s.HourOptions
+}
+
+// GetMinuteOptions returns the value of MinuteOptions.
+func (s *StorageTemplateOptionsResponseDto) GetMinuteOptions() []string {
+	return s.MinuteOptions
+}
+
+// GetMonthOptions returns the value of MonthOptions.
+func (s *StorageTemplateOptionsResponseDto) GetMonthOptions() []string {
+	return s.MonthOptions
+}
+
+// GetPresets returns the value of Presets.
+func (s *StorageTemplateOptionsResponseDto) GetPresets() []StorageTemplatePresetDto {
+	return s.Presets
+}
+
+// GetSecondOptions returns the value of SecondOptions.
+func (s *StorageTemplateOptionsResponseDto) GetSecondOptions() []string {
+	return s.SecondOptions
+}
+
+// GetWeekOptions returns the value of WeekOptions.
+func (s *StorageTemplateOptionsResponseDto) GetWeekOptions() []string {
+	return s.WeekOptions
+}
+
+// GetYearOptions returns the value of YearOptions.
+func (s *StorageTemplateOptionsResponseDto) GetYearOptions() []string {
+	return s.YearOptions
+}
+
+// SetDayOptions sets the value of DayOptions.
+func (s *StorageTemplateOptionsResponseDto) SetDayOptions(val []string) {
+	s.DayOptions = val
+}
+
+// SetHourOptions sets the value of HourOptions.
+func (s *StorageTemplateOptionsResponseDto) SetHourOptions(val []string) {
+	s.HourOptions = val
+}
+
+// SetMinuteOptions sets the value of MinuteOptions.
+func (s *StorageTemplateOptionsResponseDto) SetMinuteOptions(val []string) {
+	s.MinuteOptions = val
+}
+
+// SetMonthOptions sets the value of MonthOptions.
+func (s *StorageTemplateOptionsResponseDto) SetMonthOptions(val []string) {
+	s.MonthOptions = val
+}
+
+// SetPresets sets the value of Presets.
+func (s *StorageTemplateOptionsResponseDto) SetPresets(val []StorageTemplatePresetDto) {
+	s.Presets = val
+}
+
+// SetSecondOptions sets the value of SecondOptions.
+func (s *StorageTemplateOptionsResponseDto) SetSecondOptions(val []string) {
+	s.SecondOptions = val
+}
+
+// SetWeekOptions sets the value of WeekOptions.
+func (s *StorageTemplateOptionsResponseDto) SetWeekOptions(val []string) {
+	s.WeekOptions = val
+}
+
+// SetYearOptions sets the value of YearOptions.
+func (s *StorageTemplateOptionsResponseDto) SetYearOptions(val []string) {
+	s.YearOptions = val
+}
+
+// Ref: #/components/schemas/StorageTemplatePresetDto
+type StorageTemplatePresetDto struct {
+	// Example path rendered from the preset.
+	Preview string `json:"preview"`
+	// Preset storage template.
+	Template string `json:"template"`
+}
+
+// GetPreview returns the value of Preview.
+func (s *StorageTemplatePresetDto) GetPreview() string {
+	return s.Preview
+}
+
+// GetTemplate returns the value of Template.
+func (s *StorageTemplatePresetDto) GetTemplate() string {
+	return s.Template
+}
+
+// SetPreview sets the value of Preview.
+func (s *StorageTemplatePresetDto) SetPreview(val string) {
+	s.Preview = val
+}
+
+// SetTemplate sets the value of Template.
+func (s *StorageTemplatePresetDto) SetTemplate(val string) {
+	s.Template = val
+}
+
+// Ref: #/components/schemas/StorageTemplatePreviewDto
+type StorageTemplatePreviewDto struct {
+	// Storage template.
+	Template string `json:"template"`
+}
+
+// GetTemplate returns the value of Template.
+func (s *StorageTemplatePreviewDto) GetTemplate() string {
+	return s.Template
+}
+
+// SetTemplate sets the value of Template.
+func (s *StorageTemplatePreviewDto) SetTemplate(val string) {
+	s.Template = val
+}
+
+// Ref: #/components/schemas/StorageTemplatePreviewResponseDto
+type StorageTemplatePreviewResponseDto struct {
+	// Example path rendered from the template.
+	Preview string `json:"preview"`
+}
+
+// GetPreview returns the value of Preview.
+func (s *StorageTemplatePreviewResponseDto) GetPreview() string {
+	return s.Preview
+}
+
+// SetPreview sets the value of Preview.
+func (s *StorageTemplatePreviewResponseDto) SetPreview(val string) {
+	s.Preview = val
+}
+
+// Ref: #/components/schemas/StringFilter
+type StringFilter struct {
+	Eq    OptString `json:"eq"`
+	In    []string  `json:"in"`
+	Ne    OptString `json:"ne"`
+	NotIn []string  `json:"notIn"`
+}
+
+// GetEq returns the value of Eq.
+func (s *StringFilter) GetEq() OptString {
+	return s.Eq
+}
+
+// GetIn returns the value of In.
+func (s *StringFilter) GetIn() []string {
+	return s.In
+}
+
+// GetNe returns the value of Ne.
+func (s *StringFilter) GetNe() OptString {
+	return s.Ne
+}
+
+// GetNotIn returns the value of NotIn.
+func (s *StringFilter) GetNotIn() []string {
+	return s.NotIn
+}
+
+// SetEq sets the value of Eq.
+func (s *StringFilter) SetEq(val OptString) {
+	s.Eq = val
+}
+
+// SetIn sets the value of In.
+func (s *StringFilter) SetIn(val []string) {
+	s.In = val
+}
+
+// SetNe sets the value of Ne.
+func (s *StringFilter) SetNe(val OptString) {
+	s.Ne = val
+}
+
+// SetNotIn sets the value of NotIn.
+func (s *StringFilter) SetNotIn(val []string) {
+	s.NotIn = val
+}
+
+// Ref: #/components/schemas/StringFilterNullable
+type StringFilterNullable struct {
+	Eq    OptNilString `json:"eq"`
+	In    []string     `json:"in"`
+	Ne    OptNilString `json:"ne"`
+	NotIn []string     `json:"notIn"`
+}
+
+// GetEq returns the value of Eq.
+func (s *StringFilterNullable) GetEq() OptNilString {
+	return s.Eq
+}
+
+// GetIn returns the value of In.
+func (s *StringFilterNullable) GetIn() []string {
+	return s.In
+}
+
+// GetNe returns the value of Ne.
+func (s *StringFilterNullable) GetNe() OptNilString {
+	return s.Ne
+}
+
+// GetNotIn returns the value of NotIn.
+func (s *StringFilterNullable) GetNotIn() []string {
+	return s.NotIn
+}
+
+// SetEq sets the value of Eq.
+func (s *StringFilterNullable) SetEq(val OptNilString) {
+	s.Eq = val
+}
+
+// SetIn sets the value of In.
+func (s *StringFilterNullable) SetIn(val []string) {
+	s.In = val
+}
+
+// SetNe sets the value of Ne.
+func (s *StringFilterNullable) SetNe(val OptNilString) {
+	s.Ne = val
+}
+
+// SetNotIn sets the value of NotIn.
+func (s *StringFilterNullable) SetNotIn(val []string) {
+	s.NotIn = val
+}
+
+// Ref: #/components/schemas/StringPatternFilter
+type StringPatternFilter struct {
+	EndsWith   OptString    `json:"endsWith"`
+	Eq         OptNilString `json:"eq"`
+	In         []string     `json:"in"`
+	Like       OptString    `json:"like"`
+	Ne         OptNilString `json:"ne"`
+	NotIn      []string     `json:"notIn"`
+	NotLike    OptString    `json:"notLike"`
+	StartsWith OptString    `json:"startsWith"`
+}
+
+// GetEndsWith returns the value of EndsWith.
+func (s *StringPatternFilter) GetEndsWith() OptString {
+	return s.EndsWith
+}
+
+// GetEq returns the value of Eq.
+func (s *StringPatternFilter) GetEq() OptNilString {
+	return s.Eq
+}
+
+// GetIn returns the value of In.
+func (s *StringPatternFilter) GetIn() []string {
+	return s.In
+}
+
+// GetLike returns the value of Like.
+func (s *StringPatternFilter) GetLike() OptString {
+	return s.Like
+}
+
+// GetNe returns the value of Ne.
+func (s *StringPatternFilter) GetNe() OptNilString {
+	return s.Ne
+}
+
+// GetNotIn returns the value of NotIn.
+func (s *StringPatternFilter) GetNotIn() []string {
+	return s.NotIn
+}
+
+// GetNotLike returns the value of NotLike.
+func (s *StringPatternFilter) GetNotLike() OptString {
+	return s.NotLike
+}
+
+// GetStartsWith returns the value of StartsWith.
+func (s *StringPatternFilter) GetStartsWith() OptString {
+	return s.StartsWith
+}
+
+// SetEndsWith sets the value of EndsWith.
+func (s *StringPatternFilter) SetEndsWith(val OptString) {
+	s.EndsWith = val
+}
+
+// SetEq sets the value of Eq.
+func (s *StringPatternFilter) SetEq(val OptNilString) {
+	s.Eq = val
+}
+
+// SetIn sets the value of In.
+func (s *StringPatternFilter) SetIn(val []string) {
+	s.In = val
+}
+
+// SetLike sets the value of Like.
+func (s *StringPatternFilter) SetLike(val OptString) {
+	s.Like = val
+}
+
+// SetNe sets the value of Ne.
+func (s *StringPatternFilter) SetNe(val OptNilString) {
+	s.Ne = val
+}
+
+// SetNotIn sets the value of NotIn.
+func (s *StringPatternFilter) SetNotIn(val []string) {
+	s.NotIn = val
+}
+
+// SetNotLike sets the value of NotLike.
+func (s *StringPatternFilter) SetNotLike(val OptString) {
+	s.NotLike = val
+}
+
+// SetStartsWith sets the value of StartsWith.
+func (s *StringPatternFilter) SetStartsWith(val OptString) {
+	s.StartsWith = val
+}
+
+// Ref: #/components/schemas/StringSimilarityFilter
+type StringSimilarityFilter struct {
+	Matches string `json:"matches"`
+}
+
+// GetMatches returns the value of Matches.
+func (s *StringSimilarityFilter) GetMatches() string {
+	return s.Matches
+}
+
+// SetMatches sets the value of Matches.
+func (s *StringSimilarityFilter) SetMatches(val string) {
+	s.Matches = val
+}
+
 // Ref: #/components/schemas/SyncAckDeleteDto
 type SyncAckDeleteDto struct {
 	// Sync entity types to delete acks for.
@@ -18686,6 +26016,7 @@ type SyncEntityType string
 
 const (
 	SyncEntityTypeAuthUserV1                 SyncEntityType = "AuthUserV1"
+	SyncEntityTypeAuthUserV2                 SyncEntityType = "AuthUserV2"
 	SyncEntityTypeUserV1                     SyncEntityType = "UserV1"
 	SyncEntityTypeUserDeleteV1               SyncEntityType = "UserDeleteV1"
 	SyncEntityTypeAssetV1                    SyncEntityType = "AssetV1"
@@ -18712,6 +26043,7 @@ const (
 	SyncEntityTypePartnerStackV1             SyncEntityType = "PartnerStackV1"
 	SyncEntityTypeAlbumV1                    SyncEntityType = "AlbumV1"
 	SyncEntityTypeAlbumV2                    SyncEntityType = "AlbumV2"
+	SyncEntityTypeAlbumV3                    SyncEntityType = "AlbumV3"
 	SyncEntityTypeAlbumDeleteV1              SyncEntityType = "AlbumDeleteV1"
 	SyncEntityTypeAlbumUserV1                SyncEntityType = "AlbumUserV1"
 	SyncEntityTypeAlbumUserBackfillV1        SyncEntityType = "AlbumUserBackfillV1"
@@ -18729,8 +26061,10 @@ const (
 	SyncEntityTypeAlbumToAssetDeleteV1       SyncEntityType = "AlbumToAssetDeleteV1"
 	SyncEntityTypeAlbumToAssetBackfillV1     SyncEntityType = "AlbumToAssetBackfillV1"
 	SyncEntityTypeMemoryV1                   SyncEntityType = "MemoryV1"
+	SyncEntityTypeMemoryV2                   SyncEntityType = "MemoryV2"
 	SyncEntityTypeMemoryDeleteV1             SyncEntityType = "MemoryDeleteV1"
 	SyncEntityTypeMemoryToAssetV1            SyncEntityType = "MemoryToAssetV1"
+	SyncEntityTypeMemoryToAssetV2            SyncEntityType = "MemoryToAssetV2"
 	SyncEntityTypeMemoryToAssetDeleteV1      SyncEntityType = "MemoryToAssetDeleteV1"
 	SyncEntityTypeStackV1                    SyncEntityType = "StackV1"
 	SyncEntityTypeStackDeleteV1              SyncEntityType = "StackDeleteV1"
@@ -18738,18 +26072,21 @@ const (
 	SyncEntityTypePersonDeleteV1             SyncEntityType = "PersonDeleteV1"
 	SyncEntityTypeAssetFaceV1                SyncEntityType = "AssetFaceV1"
 	SyncEntityTypeAssetFaceV2                SyncEntityType = "AssetFaceV2"
+	SyncEntityTypeAssetFaceV3                SyncEntityType = "AssetFaceV3"
 	SyncEntityTypeAssetFaceDeleteV1          SyncEntityType = "AssetFaceDeleteV1"
 	SyncEntityTypeUserMetadataV1             SyncEntityType = "UserMetadataV1"
 	SyncEntityTypeUserMetadataDeleteV1       SyncEntityType = "UserMetadataDeleteV1"
 	SyncEntityTypeSyncAckV1                  SyncEntityType = "SyncAckV1"
 	SyncEntityTypeSyncResetV1                SyncEntityType = "SyncResetV1"
 	SyncEntityTypeSyncCompleteV1             SyncEntityType = "SyncCompleteV1"
+	SyncEntityTypeSyncPendingResetV1         SyncEntityType = "SyncPendingResetV1"
 )
 
 // AllValues returns all SyncEntityType values.
 func (SyncEntityType) AllValues() []SyncEntityType {
 	return []SyncEntityType{
 		SyncEntityTypeAuthUserV1,
+		SyncEntityTypeAuthUserV2,
 		SyncEntityTypeUserV1,
 		SyncEntityTypeUserDeleteV1,
 		SyncEntityTypeAssetV1,
@@ -18776,6 +26113,7 @@ func (SyncEntityType) AllValues() []SyncEntityType {
 		SyncEntityTypePartnerStackV1,
 		SyncEntityTypeAlbumV1,
 		SyncEntityTypeAlbumV2,
+		SyncEntityTypeAlbumV3,
 		SyncEntityTypeAlbumDeleteV1,
 		SyncEntityTypeAlbumUserV1,
 		SyncEntityTypeAlbumUserBackfillV1,
@@ -18793,8 +26131,10 @@ func (SyncEntityType) AllValues() []SyncEntityType {
 		SyncEntityTypeAlbumToAssetDeleteV1,
 		SyncEntityTypeAlbumToAssetBackfillV1,
 		SyncEntityTypeMemoryV1,
+		SyncEntityTypeMemoryV2,
 		SyncEntityTypeMemoryDeleteV1,
 		SyncEntityTypeMemoryToAssetV1,
+		SyncEntityTypeMemoryToAssetV2,
 		SyncEntityTypeMemoryToAssetDeleteV1,
 		SyncEntityTypeStackV1,
 		SyncEntityTypeStackDeleteV1,
@@ -18802,12 +26142,14 @@ func (SyncEntityType) AllValues() []SyncEntityType {
 		SyncEntityTypePersonDeleteV1,
 		SyncEntityTypeAssetFaceV1,
 		SyncEntityTypeAssetFaceV2,
+		SyncEntityTypeAssetFaceV3,
 		SyncEntityTypeAssetFaceDeleteV1,
 		SyncEntityTypeUserMetadataV1,
 		SyncEntityTypeUserMetadataDeleteV1,
 		SyncEntityTypeSyncAckV1,
 		SyncEntityTypeSyncResetV1,
 		SyncEntityTypeSyncCompleteV1,
+		SyncEntityTypeSyncPendingResetV1,
 	}
 }
 
@@ -18815,6 +26157,8 @@ func (SyncEntityType) AllValues() []SyncEntityType {
 func (s SyncEntityType) MarshalText() ([]byte, error) {
 	switch s {
 	case SyncEntityTypeAuthUserV1:
+		return []byte(s), nil
+	case SyncEntityTypeAuthUserV2:
 		return []byte(s), nil
 	case SyncEntityTypeUserV1:
 		return []byte(s), nil
@@ -18868,6 +26212,8 @@ func (s SyncEntityType) MarshalText() ([]byte, error) {
 		return []byte(s), nil
 	case SyncEntityTypeAlbumV2:
 		return []byte(s), nil
+	case SyncEntityTypeAlbumV3:
+		return []byte(s), nil
 	case SyncEntityTypeAlbumDeleteV1:
 		return []byte(s), nil
 	case SyncEntityTypeAlbumUserV1:
@@ -18902,9 +26248,13 @@ func (s SyncEntityType) MarshalText() ([]byte, error) {
 		return []byte(s), nil
 	case SyncEntityTypeMemoryV1:
 		return []byte(s), nil
+	case SyncEntityTypeMemoryV2:
+		return []byte(s), nil
 	case SyncEntityTypeMemoryDeleteV1:
 		return []byte(s), nil
 	case SyncEntityTypeMemoryToAssetV1:
+		return []byte(s), nil
+	case SyncEntityTypeMemoryToAssetV2:
 		return []byte(s), nil
 	case SyncEntityTypeMemoryToAssetDeleteV1:
 		return []byte(s), nil
@@ -18920,6 +26270,8 @@ func (s SyncEntityType) MarshalText() ([]byte, error) {
 		return []byte(s), nil
 	case SyncEntityTypeAssetFaceV2:
 		return []byte(s), nil
+	case SyncEntityTypeAssetFaceV3:
+		return []byte(s), nil
 	case SyncEntityTypeAssetFaceDeleteV1:
 		return []byte(s), nil
 	case SyncEntityTypeUserMetadataV1:
@@ -18932,6 +26284,8 @@ func (s SyncEntityType) MarshalText() ([]byte, error) {
 		return []byte(s), nil
 	case SyncEntityTypeSyncCompleteV1:
 		return []byte(s), nil
+	case SyncEntityTypeSyncPendingResetV1:
+		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
 	}
@@ -18942,6 +26296,9 @@ func (s *SyncEntityType) UnmarshalText(data []byte) error {
 	switch SyncEntityType(data) {
 	case SyncEntityTypeAuthUserV1:
 		*s = SyncEntityTypeAuthUserV1
+		return nil
+	case SyncEntityTypeAuthUserV2:
+		*s = SyncEntityTypeAuthUserV2
 		return nil
 	case SyncEntityTypeUserV1:
 		*s = SyncEntityTypeUserV1
@@ -19021,6 +26378,9 @@ func (s *SyncEntityType) UnmarshalText(data []byte) error {
 	case SyncEntityTypeAlbumV2:
 		*s = SyncEntityTypeAlbumV2
 		return nil
+	case SyncEntityTypeAlbumV3:
+		*s = SyncEntityTypeAlbumV3
+		return nil
 	case SyncEntityTypeAlbumDeleteV1:
 		*s = SyncEntityTypeAlbumDeleteV1
 		return nil
@@ -19072,11 +26432,17 @@ func (s *SyncEntityType) UnmarshalText(data []byte) error {
 	case SyncEntityTypeMemoryV1:
 		*s = SyncEntityTypeMemoryV1
 		return nil
+	case SyncEntityTypeMemoryV2:
+		*s = SyncEntityTypeMemoryV2
+		return nil
 	case SyncEntityTypeMemoryDeleteV1:
 		*s = SyncEntityTypeMemoryDeleteV1
 		return nil
 	case SyncEntityTypeMemoryToAssetV1:
 		*s = SyncEntityTypeMemoryToAssetV1
+		return nil
+	case SyncEntityTypeMemoryToAssetV2:
+		*s = SyncEntityTypeMemoryToAssetV2
 		return nil
 	case SyncEntityTypeMemoryToAssetDeleteV1:
 		*s = SyncEntityTypeMemoryToAssetDeleteV1
@@ -19099,6 +26465,9 @@ func (s *SyncEntityType) UnmarshalText(data []byte) error {
 	case SyncEntityTypeAssetFaceV2:
 		*s = SyncEntityTypeAssetFaceV2
 		return nil
+	case SyncEntityTypeAssetFaceV3:
+		*s = SyncEntityTypeAssetFaceV3
+		return nil
 	case SyncEntityTypeAssetFaceDeleteV1:
 		*s = SyncEntityTypeAssetFaceDeleteV1
 		return nil
@@ -19117,6 +26486,9 @@ func (s *SyncEntityType) UnmarshalText(data []byte) error {
 	case SyncEntityTypeSyncCompleteV1:
 		*s = SyncEntityTypeSyncCompleteV1
 		return nil
+	case SyncEntityTypeSyncPendingResetV1:
+		*s = SyncEntityTypeSyncPendingResetV1
+		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
@@ -19127,86 +26499,84 @@ func (s *SyncEntityType) UnmarshalText(data []byte) error {
 type SyncRequestType string
 
 const (
-	SyncRequestTypeAlbumsV1            SyncRequestType = "AlbumsV1"
 	SyncRequestTypeAlbumsV2            SyncRequestType = "AlbumsV2"
+	SyncRequestTypeAlbumsV3            SyncRequestType = "AlbumsV3"
 	SyncRequestTypeAlbumUsersV1        SyncRequestType = "AlbumUsersV1"
 	SyncRequestTypeAlbumToAssetsV1     SyncRequestType = "AlbumToAssetsV1"
-	SyncRequestTypeAlbumAssetsV1       SyncRequestType = "AlbumAssetsV1"
 	SyncRequestTypeAlbumAssetsV2       SyncRequestType = "AlbumAssetsV2"
 	SyncRequestTypeAlbumAssetExifsV1   SyncRequestType = "AlbumAssetExifsV1"
-	SyncRequestTypeAssetsV1            SyncRequestType = "AssetsV1"
 	SyncRequestTypeAssetsV2            SyncRequestType = "AssetsV2"
 	SyncRequestTypeAssetExifsV1        SyncRequestType = "AssetExifsV1"
 	SyncRequestTypeAssetEditsV1        SyncRequestType = "AssetEditsV1"
 	SyncRequestTypeAssetMetadataV1     SyncRequestType = "AssetMetadataV1"
 	SyncRequestTypeAssetOcrV1          SyncRequestType = "AssetOcrV1"
 	SyncRequestTypeAuthUsersV1         SyncRequestType = "AuthUsersV1"
+	SyncRequestTypeAuthUsersV2         SyncRequestType = "AuthUsersV2"
 	SyncRequestTypeMemoriesV1          SyncRequestType = "MemoriesV1"
+	SyncRequestTypeMemoriesV2          SyncRequestType = "MemoriesV2"
 	SyncRequestTypeMemoryToAssetsV1    SyncRequestType = "MemoryToAssetsV1"
+	SyncRequestTypeMemoryToAssetsV2    SyncRequestType = "MemoryToAssetsV2"
 	SyncRequestTypePartnersV1          SyncRequestType = "PartnersV1"
-	SyncRequestTypePartnerAssetsV1     SyncRequestType = "PartnerAssetsV1"
 	SyncRequestTypePartnerAssetsV2     SyncRequestType = "PartnerAssetsV2"
 	SyncRequestTypePartnerAssetExifsV1 SyncRequestType = "PartnerAssetExifsV1"
 	SyncRequestTypePartnerStacksV1     SyncRequestType = "PartnerStacksV1"
 	SyncRequestTypeStacksV1            SyncRequestType = "StacksV1"
 	SyncRequestTypeUsersV1             SyncRequestType = "UsersV1"
 	SyncRequestTypePeopleV1            SyncRequestType = "PeopleV1"
-	SyncRequestTypeAssetFacesV1        SyncRequestType = "AssetFacesV1"
 	SyncRequestTypeAssetFacesV2        SyncRequestType = "AssetFacesV2"
+	SyncRequestTypeAssetFacesV3        SyncRequestType = "AssetFacesV3"
 	SyncRequestTypeUserMetadataV1      SyncRequestType = "UserMetadataV1"
+	SyncRequestTypePendingResetV1      SyncRequestType = "PendingResetV1"
 )
 
 // AllValues returns all SyncRequestType values.
 func (SyncRequestType) AllValues() []SyncRequestType {
 	return []SyncRequestType{
-		SyncRequestTypeAlbumsV1,
 		SyncRequestTypeAlbumsV2,
+		SyncRequestTypeAlbumsV3,
 		SyncRequestTypeAlbumUsersV1,
 		SyncRequestTypeAlbumToAssetsV1,
-		SyncRequestTypeAlbumAssetsV1,
 		SyncRequestTypeAlbumAssetsV2,
 		SyncRequestTypeAlbumAssetExifsV1,
-		SyncRequestTypeAssetsV1,
 		SyncRequestTypeAssetsV2,
 		SyncRequestTypeAssetExifsV1,
 		SyncRequestTypeAssetEditsV1,
 		SyncRequestTypeAssetMetadataV1,
 		SyncRequestTypeAssetOcrV1,
 		SyncRequestTypeAuthUsersV1,
+		SyncRequestTypeAuthUsersV2,
 		SyncRequestTypeMemoriesV1,
+		SyncRequestTypeMemoriesV2,
 		SyncRequestTypeMemoryToAssetsV1,
+		SyncRequestTypeMemoryToAssetsV2,
 		SyncRequestTypePartnersV1,
-		SyncRequestTypePartnerAssetsV1,
 		SyncRequestTypePartnerAssetsV2,
 		SyncRequestTypePartnerAssetExifsV1,
 		SyncRequestTypePartnerStacksV1,
 		SyncRequestTypeStacksV1,
 		SyncRequestTypeUsersV1,
 		SyncRequestTypePeopleV1,
-		SyncRequestTypeAssetFacesV1,
 		SyncRequestTypeAssetFacesV2,
+		SyncRequestTypeAssetFacesV3,
 		SyncRequestTypeUserMetadataV1,
+		SyncRequestTypePendingResetV1,
 	}
 }
 
 // MarshalText implements encoding.TextMarshaler.
 func (s SyncRequestType) MarshalText() ([]byte, error) {
 	switch s {
-	case SyncRequestTypeAlbumsV1:
-		return []byte(s), nil
 	case SyncRequestTypeAlbumsV2:
+		return []byte(s), nil
+	case SyncRequestTypeAlbumsV3:
 		return []byte(s), nil
 	case SyncRequestTypeAlbumUsersV1:
 		return []byte(s), nil
 	case SyncRequestTypeAlbumToAssetsV1:
 		return []byte(s), nil
-	case SyncRequestTypeAlbumAssetsV1:
-		return []byte(s), nil
 	case SyncRequestTypeAlbumAssetsV2:
 		return []byte(s), nil
 	case SyncRequestTypeAlbumAssetExifsV1:
-		return []byte(s), nil
-	case SyncRequestTypeAssetsV1:
 		return []byte(s), nil
 	case SyncRequestTypeAssetsV2:
 		return []byte(s), nil
@@ -19220,13 +26590,17 @@ func (s SyncRequestType) MarshalText() ([]byte, error) {
 		return []byte(s), nil
 	case SyncRequestTypeAuthUsersV1:
 		return []byte(s), nil
+	case SyncRequestTypeAuthUsersV2:
+		return []byte(s), nil
 	case SyncRequestTypeMemoriesV1:
+		return []byte(s), nil
+	case SyncRequestTypeMemoriesV2:
 		return []byte(s), nil
 	case SyncRequestTypeMemoryToAssetsV1:
 		return []byte(s), nil
-	case SyncRequestTypePartnersV1:
+	case SyncRequestTypeMemoryToAssetsV2:
 		return []byte(s), nil
-	case SyncRequestTypePartnerAssetsV1:
+	case SyncRequestTypePartnersV1:
 		return []byte(s), nil
 	case SyncRequestTypePartnerAssetsV2:
 		return []byte(s), nil
@@ -19240,11 +26614,13 @@ func (s SyncRequestType) MarshalText() ([]byte, error) {
 		return []byte(s), nil
 	case SyncRequestTypePeopleV1:
 		return []byte(s), nil
-	case SyncRequestTypeAssetFacesV1:
-		return []byte(s), nil
 	case SyncRequestTypeAssetFacesV2:
 		return []byte(s), nil
+	case SyncRequestTypeAssetFacesV3:
+		return []byte(s), nil
 	case SyncRequestTypeUserMetadataV1:
+		return []byte(s), nil
+	case SyncRequestTypePendingResetV1:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -19254,11 +26630,11 @@ func (s SyncRequestType) MarshalText() ([]byte, error) {
 // UnmarshalText implements encoding.TextUnmarshaler.
 func (s *SyncRequestType) UnmarshalText(data []byte) error {
 	switch SyncRequestType(data) {
-	case SyncRequestTypeAlbumsV1:
-		*s = SyncRequestTypeAlbumsV1
-		return nil
 	case SyncRequestTypeAlbumsV2:
 		*s = SyncRequestTypeAlbumsV2
+		return nil
+	case SyncRequestTypeAlbumsV3:
+		*s = SyncRequestTypeAlbumsV3
 		return nil
 	case SyncRequestTypeAlbumUsersV1:
 		*s = SyncRequestTypeAlbumUsersV1
@@ -19266,17 +26642,11 @@ func (s *SyncRequestType) UnmarshalText(data []byte) error {
 	case SyncRequestTypeAlbumToAssetsV1:
 		*s = SyncRequestTypeAlbumToAssetsV1
 		return nil
-	case SyncRequestTypeAlbumAssetsV1:
-		*s = SyncRequestTypeAlbumAssetsV1
-		return nil
 	case SyncRequestTypeAlbumAssetsV2:
 		*s = SyncRequestTypeAlbumAssetsV2
 		return nil
 	case SyncRequestTypeAlbumAssetExifsV1:
 		*s = SyncRequestTypeAlbumAssetExifsV1
-		return nil
-	case SyncRequestTypeAssetsV1:
-		*s = SyncRequestTypeAssetsV1
 		return nil
 	case SyncRequestTypeAssetsV2:
 		*s = SyncRequestTypeAssetsV2
@@ -19296,17 +26666,23 @@ func (s *SyncRequestType) UnmarshalText(data []byte) error {
 	case SyncRequestTypeAuthUsersV1:
 		*s = SyncRequestTypeAuthUsersV1
 		return nil
+	case SyncRequestTypeAuthUsersV2:
+		*s = SyncRequestTypeAuthUsersV2
+		return nil
 	case SyncRequestTypeMemoriesV1:
 		*s = SyncRequestTypeMemoriesV1
+		return nil
+	case SyncRequestTypeMemoriesV2:
+		*s = SyncRequestTypeMemoriesV2
 		return nil
 	case SyncRequestTypeMemoryToAssetsV1:
 		*s = SyncRequestTypeMemoryToAssetsV1
 		return nil
+	case SyncRequestTypeMemoryToAssetsV2:
+		*s = SyncRequestTypeMemoryToAssetsV2
+		return nil
 	case SyncRequestTypePartnersV1:
 		*s = SyncRequestTypePartnersV1
-		return nil
-	case SyncRequestTypePartnerAssetsV1:
-		*s = SyncRequestTypePartnerAssetsV1
 		return nil
 	case SyncRequestTypePartnerAssetsV2:
 		*s = SyncRequestTypePartnerAssetsV2
@@ -19326,14 +26702,17 @@ func (s *SyncRequestType) UnmarshalText(data []byte) error {
 	case SyncRequestTypePeopleV1:
 		*s = SyncRequestTypePeopleV1
 		return nil
-	case SyncRequestTypeAssetFacesV1:
-		*s = SyncRequestTypeAssetFacesV1
-		return nil
 	case SyncRequestTypeAssetFacesV2:
 		*s = SyncRequestTypeAssetFacesV2
 		return nil
+	case SyncRequestTypeAssetFacesV3:
+		*s = SyncRequestTypeAssetFacesV3
+		return nil
 	case SyncRequestTypeUserMetadataV1:
 		*s = SyncRequestTypeUserMetadataV1
+		return nil
+	case SyncRequestTypePendingResetV1:
+		*s = SyncRequestTypePendingResetV1
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -19366,1923 +26745,6 @@ func (s *SyncStreamDto) SetReset(val OptBool) {
 // SetTypes sets the value of Types.
 func (s *SyncStreamDto) SetTypes(val []SyncRequestType) {
 	s.Types = val
-}
-
-// Ref: #/components/schemas/SystemConfigBackupsDto
-type SystemConfigBackupsDto struct {
-	Database DatabaseBackupConfig `json:"database"`
-}
-
-// GetDatabase returns the value of Database.
-func (s *SystemConfigBackupsDto) GetDatabase() DatabaseBackupConfig {
-	return s.Database
-}
-
-// SetDatabase sets the value of Database.
-func (s *SystemConfigBackupsDto) SetDatabase(val DatabaseBackupConfig) {
-	s.Database = val
-}
-
-// System configuration.
-// Ref: #/components/schemas/SystemConfigDto
-type SystemConfigDto struct {
-	Backup           SystemConfigBackupsDto          `json:"backup"`
-	Ffmpeg           SystemConfigFFmpegDto           `json:"ffmpeg"`
-	Image            SystemConfigImageDto            `json:"image"`
-	IntegrityChecks  SystemConfigIntegrityChecks     `json:"integrityChecks"`
-	Job              SystemConfigJobDto              `json:"job"`
-	Library          SystemConfigLibraryDto          `json:"library"`
-	Logging          SystemConfigLoggingDto          `json:"logging"`
-	MachineLearning  SystemConfigMachineLearningDto  `json:"machineLearning"`
-	Map              SystemConfigMapDto              `json:"map"`
-	Metadata         SystemConfigMetadataDto         `json:"metadata"`
-	NewVersionCheck  SystemConfigNewVersionCheckDto  `json:"newVersionCheck"`
-	NightlyTasks     SystemConfigNightlyTasksDto     `json:"nightlyTasks"`
-	Notifications    SystemConfigNotificationsDto    `json:"notifications"`
-	OAuth            SystemConfigOAuthDto            `json:"oauth"`
-	PasswordLogin    SystemConfigPasswordLoginDto    `json:"passwordLogin"`
-	ReverseGeocoding SystemConfigReverseGeocodingDto `json:"reverseGeocoding"`
-	Server           SystemConfigServerDto           `json:"server"`
-	StorageTemplate  SystemConfigStorageTemplateDto  `json:"storageTemplate"`
-	Templates        SystemConfigTemplatesDto        `json:"templates"`
-	Theme            SystemConfigThemeDto            `json:"theme"`
-	Trash            SystemConfigTrashDto            `json:"trash"`
-	User             SystemConfigUserDto             `json:"user"`
-}
-
-// GetBackup returns the value of Backup.
-func (s *SystemConfigDto) GetBackup() SystemConfigBackupsDto {
-	return s.Backup
-}
-
-// GetFfmpeg returns the value of Ffmpeg.
-func (s *SystemConfigDto) GetFfmpeg() SystemConfigFFmpegDto {
-	return s.Ffmpeg
-}
-
-// GetImage returns the value of Image.
-func (s *SystemConfigDto) GetImage() SystemConfigImageDto {
-	return s.Image
-}
-
-// GetIntegrityChecks returns the value of IntegrityChecks.
-func (s *SystemConfigDto) GetIntegrityChecks() SystemConfigIntegrityChecks {
-	return s.IntegrityChecks
-}
-
-// GetJob returns the value of Job.
-func (s *SystemConfigDto) GetJob() SystemConfigJobDto {
-	return s.Job
-}
-
-// GetLibrary returns the value of Library.
-func (s *SystemConfigDto) GetLibrary() SystemConfigLibraryDto {
-	return s.Library
-}
-
-// GetLogging returns the value of Logging.
-func (s *SystemConfigDto) GetLogging() SystemConfigLoggingDto {
-	return s.Logging
-}
-
-// GetMachineLearning returns the value of MachineLearning.
-func (s *SystemConfigDto) GetMachineLearning() SystemConfigMachineLearningDto {
-	return s.MachineLearning
-}
-
-// GetMap returns the value of Map.
-func (s *SystemConfigDto) GetMap() SystemConfigMapDto {
-	return s.Map
-}
-
-// GetMetadata returns the value of Metadata.
-func (s *SystemConfigDto) GetMetadata() SystemConfigMetadataDto {
-	return s.Metadata
-}
-
-// GetNewVersionCheck returns the value of NewVersionCheck.
-func (s *SystemConfigDto) GetNewVersionCheck() SystemConfigNewVersionCheckDto {
-	return s.NewVersionCheck
-}
-
-// GetNightlyTasks returns the value of NightlyTasks.
-func (s *SystemConfigDto) GetNightlyTasks() SystemConfigNightlyTasksDto {
-	return s.NightlyTasks
-}
-
-// GetNotifications returns the value of Notifications.
-func (s *SystemConfigDto) GetNotifications() SystemConfigNotificationsDto {
-	return s.Notifications
-}
-
-// GetOAuth returns the value of OAuth.
-func (s *SystemConfigDto) GetOAuth() SystemConfigOAuthDto {
-	return s.OAuth
-}
-
-// GetPasswordLogin returns the value of PasswordLogin.
-func (s *SystemConfigDto) GetPasswordLogin() SystemConfigPasswordLoginDto {
-	return s.PasswordLogin
-}
-
-// GetReverseGeocoding returns the value of ReverseGeocoding.
-func (s *SystemConfigDto) GetReverseGeocoding() SystemConfigReverseGeocodingDto {
-	return s.ReverseGeocoding
-}
-
-// GetServer returns the value of Server.
-func (s *SystemConfigDto) GetServer() SystemConfigServerDto {
-	return s.Server
-}
-
-// GetStorageTemplate returns the value of StorageTemplate.
-func (s *SystemConfigDto) GetStorageTemplate() SystemConfigStorageTemplateDto {
-	return s.StorageTemplate
-}
-
-// GetTemplates returns the value of Templates.
-func (s *SystemConfigDto) GetTemplates() SystemConfigTemplatesDto {
-	return s.Templates
-}
-
-// GetTheme returns the value of Theme.
-func (s *SystemConfigDto) GetTheme() SystemConfigThemeDto {
-	return s.Theme
-}
-
-// GetTrash returns the value of Trash.
-func (s *SystemConfigDto) GetTrash() SystemConfigTrashDto {
-	return s.Trash
-}
-
-// GetUser returns the value of User.
-func (s *SystemConfigDto) GetUser() SystemConfigUserDto {
-	return s.User
-}
-
-// SetBackup sets the value of Backup.
-func (s *SystemConfigDto) SetBackup(val SystemConfigBackupsDto) {
-	s.Backup = val
-}
-
-// SetFfmpeg sets the value of Ffmpeg.
-func (s *SystemConfigDto) SetFfmpeg(val SystemConfigFFmpegDto) {
-	s.Ffmpeg = val
-}
-
-// SetImage sets the value of Image.
-func (s *SystemConfigDto) SetImage(val SystemConfigImageDto) {
-	s.Image = val
-}
-
-// SetIntegrityChecks sets the value of IntegrityChecks.
-func (s *SystemConfigDto) SetIntegrityChecks(val SystemConfigIntegrityChecks) {
-	s.IntegrityChecks = val
-}
-
-// SetJob sets the value of Job.
-func (s *SystemConfigDto) SetJob(val SystemConfigJobDto) {
-	s.Job = val
-}
-
-// SetLibrary sets the value of Library.
-func (s *SystemConfigDto) SetLibrary(val SystemConfigLibraryDto) {
-	s.Library = val
-}
-
-// SetLogging sets the value of Logging.
-func (s *SystemConfigDto) SetLogging(val SystemConfigLoggingDto) {
-	s.Logging = val
-}
-
-// SetMachineLearning sets the value of MachineLearning.
-func (s *SystemConfigDto) SetMachineLearning(val SystemConfigMachineLearningDto) {
-	s.MachineLearning = val
-}
-
-// SetMap sets the value of Map.
-func (s *SystemConfigDto) SetMap(val SystemConfigMapDto) {
-	s.Map = val
-}
-
-// SetMetadata sets the value of Metadata.
-func (s *SystemConfigDto) SetMetadata(val SystemConfigMetadataDto) {
-	s.Metadata = val
-}
-
-// SetNewVersionCheck sets the value of NewVersionCheck.
-func (s *SystemConfigDto) SetNewVersionCheck(val SystemConfigNewVersionCheckDto) {
-	s.NewVersionCheck = val
-}
-
-// SetNightlyTasks sets the value of NightlyTasks.
-func (s *SystemConfigDto) SetNightlyTasks(val SystemConfigNightlyTasksDto) {
-	s.NightlyTasks = val
-}
-
-// SetNotifications sets the value of Notifications.
-func (s *SystemConfigDto) SetNotifications(val SystemConfigNotificationsDto) {
-	s.Notifications = val
-}
-
-// SetOAuth sets the value of OAuth.
-func (s *SystemConfigDto) SetOAuth(val SystemConfigOAuthDto) {
-	s.OAuth = val
-}
-
-// SetPasswordLogin sets the value of PasswordLogin.
-func (s *SystemConfigDto) SetPasswordLogin(val SystemConfigPasswordLoginDto) {
-	s.PasswordLogin = val
-}
-
-// SetReverseGeocoding sets the value of ReverseGeocoding.
-func (s *SystemConfigDto) SetReverseGeocoding(val SystemConfigReverseGeocodingDto) {
-	s.ReverseGeocoding = val
-}
-
-// SetServer sets the value of Server.
-func (s *SystemConfigDto) SetServer(val SystemConfigServerDto) {
-	s.Server = val
-}
-
-// SetStorageTemplate sets the value of StorageTemplate.
-func (s *SystemConfigDto) SetStorageTemplate(val SystemConfigStorageTemplateDto) {
-	s.StorageTemplate = val
-}
-
-// SetTemplates sets the value of Templates.
-func (s *SystemConfigDto) SetTemplates(val SystemConfigTemplatesDto) {
-	s.Templates = val
-}
-
-// SetTheme sets the value of Theme.
-func (s *SystemConfigDto) SetTheme(val SystemConfigThemeDto) {
-	s.Theme = val
-}
-
-// SetTrash sets the value of Trash.
-func (s *SystemConfigDto) SetTrash(val SystemConfigTrashDto) {
-	s.Trash = val
-}
-
-// SetUser sets the value of User.
-func (s *SystemConfigDto) SetUser(val SystemConfigUserDto) {
-	s.User = val
-}
-
-// Ref: #/components/schemas/SystemConfigFFmpegDto
-type SystemConfigFFmpegDto struct {
-	Accel TranscodeHWAccel `json:"accel"`
-	// Accelerated decode.
-	AccelDecode bool `json:"accelDecode"`
-	// Accepted audio codecs.
-	AcceptedAudioCodecs []AudioCodec `json:"acceptedAudioCodecs"`
-	// Accepted containers.
-	AcceptedContainers []VideoContainer `json:"acceptedContainers"`
-	// Accepted video codecs.
-	AcceptedVideoCodecs []VideoCodec `json:"acceptedVideoCodecs"`
-	// B-frames.
-	Bframes int    `json:"bframes"`
-	CqMode  CQMode `json:"cqMode"`
-	// CRF.
-	Crf int `json:"crf"`
-	// GOP size.
-	GopSize int `json:"gopSize"`
-	// Max bitrate.
-	MaxBitrate string `json:"maxBitrate"`
-	// Preferred hardware device.
-	PreferredHwDevice string `json:"preferredHwDevice"`
-	// Preset.
-	Preset   string                        `json:"preset"`
-	Realtime SystemConfigFFmpegRealtimeDto `json:"realtime"`
-	// References.
-	Refs             int        `json:"refs"`
-	TargetAudioCodec AudioCodec `json:"targetAudioCodec"`
-	// Target resolution.
-	TargetResolution string     `json:"targetResolution"`
-	TargetVideoCodec VideoCodec `json:"targetVideoCodec"`
-	// Temporal AQ.
-	TemporalAQ bool `json:"temporalAQ"`
-	// Threads.
-	Threads   int             `json:"threads"`
-	Tonemap   ToneMapping     `json:"tonemap"`
-	Transcode TranscodePolicy `json:"transcode"`
-	// Two pass.
-	TwoPass bool `json:"twoPass"`
-}
-
-// GetAccel returns the value of Accel.
-func (s *SystemConfigFFmpegDto) GetAccel() TranscodeHWAccel {
-	return s.Accel
-}
-
-// GetAccelDecode returns the value of AccelDecode.
-func (s *SystemConfigFFmpegDto) GetAccelDecode() bool {
-	return s.AccelDecode
-}
-
-// GetAcceptedAudioCodecs returns the value of AcceptedAudioCodecs.
-func (s *SystemConfigFFmpegDto) GetAcceptedAudioCodecs() []AudioCodec {
-	return s.AcceptedAudioCodecs
-}
-
-// GetAcceptedContainers returns the value of AcceptedContainers.
-func (s *SystemConfigFFmpegDto) GetAcceptedContainers() []VideoContainer {
-	return s.AcceptedContainers
-}
-
-// GetAcceptedVideoCodecs returns the value of AcceptedVideoCodecs.
-func (s *SystemConfigFFmpegDto) GetAcceptedVideoCodecs() []VideoCodec {
-	return s.AcceptedVideoCodecs
-}
-
-// GetBframes returns the value of Bframes.
-func (s *SystemConfigFFmpegDto) GetBframes() int {
-	return s.Bframes
-}
-
-// GetCqMode returns the value of CqMode.
-func (s *SystemConfigFFmpegDto) GetCqMode() CQMode {
-	return s.CqMode
-}
-
-// GetCrf returns the value of Crf.
-func (s *SystemConfigFFmpegDto) GetCrf() int {
-	return s.Crf
-}
-
-// GetGopSize returns the value of GopSize.
-func (s *SystemConfigFFmpegDto) GetGopSize() int {
-	return s.GopSize
-}
-
-// GetMaxBitrate returns the value of MaxBitrate.
-func (s *SystemConfigFFmpegDto) GetMaxBitrate() string {
-	return s.MaxBitrate
-}
-
-// GetPreferredHwDevice returns the value of PreferredHwDevice.
-func (s *SystemConfigFFmpegDto) GetPreferredHwDevice() string {
-	return s.PreferredHwDevice
-}
-
-// GetPreset returns the value of Preset.
-func (s *SystemConfigFFmpegDto) GetPreset() string {
-	return s.Preset
-}
-
-// GetRealtime returns the value of Realtime.
-func (s *SystemConfigFFmpegDto) GetRealtime() SystemConfigFFmpegRealtimeDto {
-	return s.Realtime
-}
-
-// GetRefs returns the value of Refs.
-func (s *SystemConfigFFmpegDto) GetRefs() int {
-	return s.Refs
-}
-
-// GetTargetAudioCodec returns the value of TargetAudioCodec.
-func (s *SystemConfigFFmpegDto) GetTargetAudioCodec() AudioCodec {
-	return s.TargetAudioCodec
-}
-
-// GetTargetResolution returns the value of TargetResolution.
-func (s *SystemConfigFFmpegDto) GetTargetResolution() string {
-	return s.TargetResolution
-}
-
-// GetTargetVideoCodec returns the value of TargetVideoCodec.
-func (s *SystemConfigFFmpegDto) GetTargetVideoCodec() VideoCodec {
-	return s.TargetVideoCodec
-}
-
-// GetTemporalAQ returns the value of TemporalAQ.
-func (s *SystemConfigFFmpegDto) GetTemporalAQ() bool {
-	return s.TemporalAQ
-}
-
-// GetThreads returns the value of Threads.
-func (s *SystemConfigFFmpegDto) GetThreads() int {
-	return s.Threads
-}
-
-// GetTonemap returns the value of Tonemap.
-func (s *SystemConfigFFmpegDto) GetTonemap() ToneMapping {
-	return s.Tonemap
-}
-
-// GetTranscode returns the value of Transcode.
-func (s *SystemConfigFFmpegDto) GetTranscode() TranscodePolicy {
-	return s.Transcode
-}
-
-// GetTwoPass returns the value of TwoPass.
-func (s *SystemConfigFFmpegDto) GetTwoPass() bool {
-	return s.TwoPass
-}
-
-// SetAccel sets the value of Accel.
-func (s *SystemConfigFFmpegDto) SetAccel(val TranscodeHWAccel) {
-	s.Accel = val
-}
-
-// SetAccelDecode sets the value of AccelDecode.
-func (s *SystemConfigFFmpegDto) SetAccelDecode(val bool) {
-	s.AccelDecode = val
-}
-
-// SetAcceptedAudioCodecs sets the value of AcceptedAudioCodecs.
-func (s *SystemConfigFFmpegDto) SetAcceptedAudioCodecs(val []AudioCodec) {
-	s.AcceptedAudioCodecs = val
-}
-
-// SetAcceptedContainers sets the value of AcceptedContainers.
-func (s *SystemConfigFFmpegDto) SetAcceptedContainers(val []VideoContainer) {
-	s.AcceptedContainers = val
-}
-
-// SetAcceptedVideoCodecs sets the value of AcceptedVideoCodecs.
-func (s *SystemConfigFFmpegDto) SetAcceptedVideoCodecs(val []VideoCodec) {
-	s.AcceptedVideoCodecs = val
-}
-
-// SetBframes sets the value of Bframes.
-func (s *SystemConfigFFmpegDto) SetBframes(val int) {
-	s.Bframes = val
-}
-
-// SetCqMode sets the value of CqMode.
-func (s *SystemConfigFFmpegDto) SetCqMode(val CQMode) {
-	s.CqMode = val
-}
-
-// SetCrf sets the value of Crf.
-func (s *SystemConfigFFmpegDto) SetCrf(val int) {
-	s.Crf = val
-}
-
-// SetGopSize sets the value of GopSize.
-func (s *SystemConfigFFmpegDto) SetGopSize(val int) {
-	s.GopSize = val
-}
-
-// SetMaxBitrate sets the value of MaxBitrate.
-func (s *SystemConfigFFmpegDto) SetMaxBitrate(val string) {
-	s.MaxBitrate = val
-}
-
-// SetPreferredHwDevice sets the value of PreferredHwDevice.
-func (s *SystemConfigFFmpegDto) SetPreferredHwDevice(val string) {
-	s.PreferredHwDevice = val
-}
-
-// SetPreset sets the value of Preset.
-func (s *SystemConfigFFmpegDto) SetPreset(val string) {
-	s.Preset = val
-}
-
-// SetRealtime sets the value of Realtime.
-func (s *SystemConfigFFmpegDto) SetRealtime(val SystemConfigFFmpegRealtimeDto) {
-	s.Realtime = val
-}
-
-// SetRefs sets the value of Refs.
-func (s *SystemConfigFFmpegDto) SetRefs(val int) {
-	s.Refs = val
-}
-
-// SetTargetAudioCodec sets the value of TargetAudioCodec.
-func (s *SystemConfigFFmpegDto) SetTargetAudioCodec(val AudioCodec) {
-	s.TargetAudioCodec = val
-}
-
-// SetTargetResolution sets the value of TargetResolution.
-func (s *SystemConfigFFmpegDto) SetTargetResolution(val string) {
-	s.TargetResolution = val
-}
-
-// SetTargetVideoCodec sets the value of TargetVideoCodec.
-func (s *SystemConfigFFmpegDto) SetTargetVideoCodec(val VideoCodec) {
-	s.TargetVideoCodec = val
-}
-
-// SetTemporalAQ sets the value of TemporalAQ.
-func (s *SystemConfigFFmpegDto) SetTemporalAQ(val bool) {
-	s.TemporalAQ = val
-}
-
-// SetThreads sets the value of Threads.
-func (s *SystemConfigFFmpegDto) SetThreads(val int) {
-	s.Threads = val
-}
-
-// SetTonemap sets the value of Tonemap.
-func (s *SystemConfigFFmpegDto) SetTonemap(val ToneMapping) {
-	s.Tonemap = val
-}
-
-// SetTranscode sets the value of Transcode.
-func (s *SystemConfigFFmpegDto) SetTranscode(val TranscodePolicy) {
-	s.Transcode = val
-}
-
-// SetTwoPass sets the value of TwoPass.
-func (s *SystemConfigFFmpegDto) SetTwoPass(val bool) {
-	s.TwoPass = val
-}
-
-// Ref: #/components/schemas/SystemConfigFFmpegRealtimeDto
-type SystemConfigFFmpegRealtimeDto struct {
-	// Enable real-time HLS transcoding (alpha).
-	Enabled bool `json:"enabled"`
-	// Resolutions to use for real-time HLS transcoding.
-	Resolutions []HlsVideoResolution `json:"resolutions"`
-	// Video codecs to use for real-time HLS transcoding.
-	VideoCodecs []VideoCodec `json:"videoCodecs"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigFFmpegRealtimeDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetResolutions returns the value of Resolutions.
-func (s *SystemConfigFFmpegRealtimeDto) GetResolutions() []HlsVideoResolution {
-	return s.Resolutions
-}
-
-// GetVideoCodecs returns the value of VideoCodecs.
-func (s *SystemConfigFFmpegRealtimeDto) GetVideoCodecs() []VideoCodec {
-	return s.VideoCodecs
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigFFmpegRealtimeDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetResolutions sets the value of Resolutions.
-func (s *SystemConfigFFmpegRealtimeDto) SetResolutions(val []HlsVideoResolution) {
-	s.Resolutions = val
-}
-
-// SetVideoCodecs sets the value of VideoCodecs.
-func (s *SystemConfigFFmpegRealtimeDto) SetVideoCodecs(val []VideoCodec) {
-	s.VideoCodecs = val
-}
-
-// Ref: #/components/schemas/SystemConfigFacesDto
-type SystemConfigFacesDto struct {
-	// Import.
-	Import bool `json:"import"`
-}
-
-// GetImport returns the value of Import.
-func (s *SystemConfigFacesDto) GetImport() bool {
-	return s.Import
-}
-
-// SetImport sets the value of Import.
-func (s *SystemConfigFacesDto) SetImport(val bool) {
-	s.Import = val
-}
-
-// Ref: #/components/schemas/SystemConfigGeneratedFullsizeImageDto
-type SystemConfigGeneratedFullsizeImageDto struct {
-	// Enabled.
-	Enabled bool        `json:"enabled"`
-	Format  ImageFormat `json:"format"`
-	// Progressive.
-	Progressive OptBool `json:"progressive"`
-	// Quality.
-	Quality int `json:"quality"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigGeneratedFullsizeImageDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetFormat returns the value of Format.
-func (s *SystemConfigGeneratedFullsizeImageDto) GetFormat() ImageFormat {
-	return s.Format
-}
-
-// GetProgressive returns the value of Progressive.
-func (s *SystemConfigGeneratedFullsizeImageDto) GetProgressive() OptBool {
-	return s.Progressive
-}
-
-// GetQuality returns the value of Quality.
-func (s *SystemConfigGeneratedFullsizeImageDto) GetQuality() int {
-	return s.Quality
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigGeneratedFullsizeImageDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetFormat sets the value of Format.
-func (s *SystemConfigGeneratedFullsizeImageDto) SetFormat(val ImageFormat) {
-	s.Format = val
-}
-
-// SetProgressive sets the value of Progressive.
-func (s *SystemConfigGeneratedFullsizeImageDto) SetProgressive(val OptBool) {
-	s.Progressive = val
-}
-
-// SetQuality sets the value of Quality.
-func (s *SystemConfigGeneratedFullsizeImageDto) SetQuality(val int) {
-	s.Quality = val
-}
-
-// Ref: #/components/schemas/SystemConfigGeneratedImageDto
-type SystemConfigGeneratedImageDto struct {
-	Format ImageFormat `json:"format"`
-	// Progressive.
-	Progressive OptBool `json:"progressive"`
-	// Quality.
-	Quality int `json:"quality"`
-	// Size.
-	Size int `json:"size"`
-}
-
-// GetFormat returns the value of Format.
-func (s *SystemConfigGeneratedImageDto) GetFormat() ImageFormat {
-	return s.Format
-}
-
-// GetProgressive returns the value of Progressive.
-func (s *SystemConfigGeneratedImageDto) GetProgressive() OptBool {
-	return s.Progressive
-}
-
-// GetQuality returns the value of Quality.
-func (s *SystemConfigGeneratedImageDto) GetQuality() int {
-	return s.Quality
-}
-
-// GetSize returns the value of Size.
-func (s *SystemConfigGeneratedImageDto) GetSize() int {
-	return s.Size
-}
-
-// SetFormat sets the value of Format.
-func (s *SystemConfigGeneratedImageDto) SetFormat(val ImageFormat) {
-	s.Format = val
-}
-
-// SetProgressive sets the value of Progressive.
-func (s *SystemConfigGeneratedImageDto) SetProgressive(val OptBool) {
-	s.Progressive = val
-}
-
-// SetQuality sets the value of Quality.
-func (s *SystemConfigGeneratedImageDto) SetQuality(val int) {
-	s.Quality = val
-}
-
-// SetSize sets the value of Size.
-func (s *SystemConfigGeneratedImageDto) SetSize(val int) {
-	s.Size = val
-}
-
-// Ref: #/components/schemas/SystemConfigImageDto
-type SystemConfigImageDto struct {
-	Colorspace Colorspace `json:"colorspace"`
-	// Extract embedded.
-	ExtractEmbedded bool                                  `json:"extractEmbedded"`
-	Fullsize        SystemConfigGeneratedFullsizeImageDto `json:"fullsize"`
-	Preview         SystemConfigGeneratedImageDto         `json:"preview"`
-	Thumbnail       SystemConfigGeneratedImageDto         `json:"thumbnail"`
-}
-
-// GetColorspace returns the value of Colorspace.
-func (s *SystemConfigImageDto) GetColorspace() Colorspace {
-	return s.Colorspace
-}
-
-// GetExtractEmbedded returns the value of ExtractEmbedded.
-func (s *SystemConfigImageDto) GetExtractEmbedded() bool {
-	return s.ExtractEmbedded
-}
-
-// GetFullsize returns the value of Fullsize.
-func (s *SystemConfigImageDto) GetFullsize() SystemConfigGeneratedFullsizeImageDto {
-	return s.Fullsize
-}
-
-// GetPreview returns the value of Preview.
-func (s *SystemConfigImageDto) GetPreview() SystemConfigGeneratedImageDto {
-	return s.Preview
-}
-
-// GetThumbnail returns the value of Thumbnail.
-func (s *SystemConfigImageDto) GetThumbnail() SystemConfigGeneratedImageDto {
-	return s.Thumbnail
-}
-
-// SetColorspace sets the value of Colorspace.
-func (s *SystemConfigImageDto) SetColorspace(val Colorspace) {
-	s.Colorspace = val
-}
-
-// SetExtractEmbedded sets the value of ExtractEmbedded.
-func (s *SystemConfigImageDto) SetExtractEmbedded(val bool) {
-	s.ExtractEmbedded = val
-}
-
-// SetFullsize sets the value of Fullsize.
-func (s *SystemConfigImageDto) SetFullsize(val SystemConfigGeneratedFullsizeImageDto) {
-	s.Fullsize = val
-}
-
-// SetPreview sets the value of Preview.
-func (s *SystemConfigImageDto) SetPreview(val SystemConfigGeneratedImageDto) {
-	s.Preview = val
-}
-
-// SetThumbnail sets the value of Thumbnail.
-func (s *SystemConfigImageDto) SetThumbnail(val SystemConfigGeneratedImageDto) {
-	s.Thumbnail = val
-}
-
-// Integrity checks config.
-// Ref: #/components/schemas/SystemConfigIntegrityChecks
-type SystemConfigIntegrityChecks struct {
-	ChecksumFiles  SystemConfigIntegrityChecksumJob `json:"checksumFiles"`
-	MissingFiles   SystemConfigIntegrityJob         `json:"missingFiles"`
-	UntrackedFiles SystemConfigIntegrityJob         `json:"untrackedFiles"`
-}
-
-// GetChecksumFiles returns the value of ChecksumFiles.
-func (s *SystemConfigIntegrityChecks) GetChecksumFiles() SystemConfigIntegrityChecksumJob {
-	return s.ChecksumFiles
-}
-
-// GetMissingFiles returns the value of MissingFiles.
-func (s *SystemConfigIntegrityChecks) GetMissingFiles() SystemConfigIntegrityJob {
-	return s.MissingFiles
-}
-
-// GetUntrackedFiles returns the value of UntrackedFiles.
-func (s *SystemConfigIntegrityChecks) GetUntrackedFiles() SystemConfigIntegrityJob {
-	return s.UntrackedFiles
-}
-
-// SetChecksumFiles sets the value of ChecksumFiles.
-func (s *SystemConfigIntegrityChecks) SetChecksumFiles(val SystemConfigIntegrityChecksumJob) {
-	s.ChecksumFiles = val
-}
-
-// SetMissingFiles sets the value of MissingFiles.
-func (s *SystemConfigIntegrityChecks) SetMissingFiles(val SystemConfigIntegrityJob) {
-	s.MissingFiles = val
-}
-
-// SetUntrackedFiles sets the value of UntrackedFiles.
-func (s *SystemConfigIntegrityChecks) SetUntrackedFiles(val SystemConfigIntegrityJob) {
-	s.UntrackedFiles = val
-}
-
-// Integrity checksum job config.
-// Ref: #/components/schemas/SystemConfigIntegrityChecksumJob
-type SystemConfigIntegrityChecksumJob struct {
-	// Cron expression for when the integrity check should run.
-	CronExpression string `json:"cronExpression"`
-	// Enabled.
-	Enabled bool `json:"enabled"`
-	// Percentage limit of the integrity checksum job.
-	PercentageLimit float64 `json:"percentageLimit"`
-	// How long the integrity checksum job may run for.
-	TimeLimit int `json:"timeLimit"`
-}
-
-// GetCronExpression returns the value of CronExpression.
-func (s *SystemConfigIntegrityChecksumJob) GetCronExpression() string {
-	return s.CronExpression
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigIntegrityChecksumJob) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetPercentageLimit returns the value of PercentageLimit.
-func (s *SystemConfigIntegrityChecksumJob) GetPercentageLimit() float64 {
-	return s.PercentageLimit
-}
-
-// GetTimeLimit returns the value of TimeLimit.
-func (s *SystemConfigIntegrityChecksumJob) GetTimeLimit() int {
-	return s.TimeLimit
-}
-
-// SetCronExpression sets the value of CronExpression.
-func (s *SystemConfigIntegrityChecksumJob) SetCronExpression(val string) {
-	s.CronExpression = val
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigIntegrityChecksumJob) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetPercentageLimit sets the value of PercentageLimit.
-func (s *SystemConfigIntegrityChecksumJob) SetPercentageLimit(val float64) {
-	s.PercentageLimit = val
-}
-
-// SetTimeLimit sets the value of TimeLimit.
-func (s *SystemConfigIntegrityChecksumJob) SetTimeLimit(val int) {
-	s.TimeLimit = val
-}
-
-// Integrity job config.
-// Ref: #/components/schemas/SystemConfigIntegrityJob
-type SystemConfigIntegrityJob struct {
-	// Cron expression for when the integrity check should run.
-	CronExpression string `json:"cronExpression"`
-	// Enabled.
-	Enabled bool `json:"enabled"`
-}
-
-// GetCronExpression returns the value of CronExpression.
-func (s *SystemConfigIntegrityJob) GetCronExpression() string {
-	return s.CronExpression
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigIntegrityJob) GetEnabled() bool {
-	return s.Enabled
-}
-
-// SetCronExpression sets the value of CronExpression.
-func (s *SystemConfigIntegrityJob) SetCronExpression(val string) {
-	s.CronExpression = val
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigIntegrityJob) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// Ref: #/components/schemas/SystemConfigJobDto
-type SystemConfigJobDto struct {
-	BackgroundTask      JobSettingsDto `json:"backgroundTask"`
-	Editor              JobSettingsDto `json:"editor"`
-	FaceDetection       JobSettingsDto `json:"faceDetection"`
-	IntegrityCheck      JobSettingsDto `json:"integrityCheck"`
-	Library             JobSettingsDto `json:"library"`
-	MetadataExtraction  JobSettingsDto `json:"metadataExtraction"`
-	Migration           JobSettingsDto `json:"migration"`
-	Notifications       JobSettingsDto `json:"notifications"`
-	Ocr                 JobSettingsDto `json:"ocr"`
-	Search              JobSettingsDto `json:"search"`
-	Sidecar             JobSettingsDto `json:"sidecar"`
-	SmartSearch         JobSettingsDto `json:"smartSearch"`
-	ThumbnailGeneration JobSettingsDto `json:"thumbnailGeneration"`
-	VideoConversion     JobSettingsDto `json:"videoConversion"`
-	Workflow            JobSettingsDto `json:"workflow"`
-}
-
-// GetBackgroundTask returns the value of BackgroundTask.
-func (s *SystemConfigJobDto) GetBackgroundTask() JobSettingsDto {
-	return s.BackgroundTask
-}
-
-// GetEditor returns the value of Editor.
-func (s *SystemConfigJobDto) GetEditor() JobSettingsDto {
-	return s.Editor
-}
-
-// GetFaceDetection returns the value of FaceDetection.
-func (s *SystemConfigJobDto) GetFaceDetection() JobSettingsDto {
-	return s.FaceDetection
-}
-
-// GetIntegrityCheck returns the value of IntegrityCheck.
-func (s *SystemConfigJobDto) GetIntegrityCheck() JobSettingsDto {
-	return s.IntegrityCheck
-}
-
-// GetLibrary returns the value of Library.
-func (s *SystemConfigJobDto) GetLibrary() JobSettingsDto {
-	return s.Library
-}
-
-// GetMetadataExtraction returns the value of MetadataExtraction.
-func (s *SystemConfigJobDto) GetMetadataExtraction() JobSettingsDto {
-	return s.MetadataExtraction
-}
-
-// GetMigration returns the value of Migration.
-func (s *SystemConfigJobDto) GetMigration() JobSettingsDto {
-	return s.Migration
-}
-
-// GetNotifications returns the value of Notifications.
-func (s *SystemConfigJobDto) GetNotifications() JobSettingsDto {
-	return s.Notifications
-}
-
-// GetOcr returns the value of Ocr.
-func (s *SystemConfigJobDto) GetOcr() JobSettingsDto {
-	return s.Ocr
-}
-
-// GetSearch returns the value of Search.
-func (s *SystemConfigJobDto) GetSearch() JobSettingsDto {
-	return s.Search
-}
-
-// GetSidecar returns the value of Sidecar.
-func (s *SystemConfigJobDto) GetSidecar() JobSettingsDto {
-	return s.Sidecar
-}
-
-// GetSmartSearch returns the value of SmartSearch.
-func (s *SystemConfigJobDto) GetSmartSearch() JobSettingsDto {
-	return s.SmartSearch
-}
-
-// GetThumbnailGeneration returns the value of ThumbnailGeneration.
-func (s *SystemConfigJobDto) GetThumbnailGeneration() JobSettingsDto {
-	return s.ThumbnailGeneration
-}
-
-// GetVideoConversion returns the value of VideoConversion.
-func (s *SystemConfigJobDto) GetVideoConversion() JobSettingsDto {
-	return s.VideoConversion
-}
-
-// GetWorkflow returns the value of Workflow.
-func (s *SystemConfigJobDto) GetWorkflow() JobSettingsDto {
-	return s.Workflow
-}
-
-// SetBackgroundTask sets the value of BackgroundTask.
-func (s *SystemConfigJobDto) SetBackgroundTask(val JobSettingsDto) {
-	s.BackgroundTask = val
-}
-
-// SetEditor sets the value of Editor.
-func (s *SystemConfigJobDto) SetEditor(val JobSettingsDto) {
-	s.Editor = val
-}
-
-// SetFaceDetection sets the value of FaceDetection.
-func (s *SystemConfigJobDto) SetFaceDetection(val JobSettingsDto) {
-	s.FaceDetection = val
-}
-
-// SetIntegrityCheck sets the value of IntegrityCheck.
-func (s *SystemConfigJobDto) SetIntegrityCheck(val JobSettingsDto) {
-	s.IntegrityCheck = val
-}
-
-// SetLibrary sets the value of Library.
-func (s *SystemConfigJobDto) SetLibrary(val JobSettingsDto) {
-	s.Library = val
-}
-
-// SetMetadataExtraction sets the value of MetadataExtraction.
-func (s *SystemConfigJobDto) SetMetadataExtraction(val JobSettingsDto) {
-	s.MetadataExtraction = val
-}
-
-// SetMigration sets the value of Migration.
-func (s *SystemConfigJobDto) SetMigration(val JobSettingsDto) {
-	s.Migration = val
-}
-
-// SetNotifications sets the value of Notifications.
-func (s *SystemConfigJobDto) SetNotifications(val JobSettingsDto) {
-	s.Notifications = val
-}
-
-// SetOcr sets the value of Ocr.
-func (s *SystemConfigJobDto) SetOcr(val JobSettingsDto) {
-	s.Ocr = val
-}
-
-// SetSearch sets the value of Search.
-func (s *SystemConfigJobDto) SetSearch(val JobSettingsDto) {
-	s.Search = val
-}
-
-// SetSidecar sets the value of Sidecar.
-func (s *SystemConfigJobDto) SetSidecar(val JobSettingsDto) {
-	s.Sidecar = val
-}
-
-// SetSmartSearch sets the value of SmartSearch.
-func (s *SystemConfigJobDto) SetSmartSearch(val JobSettingsDto) {
-	s.SmartSearch = val
-}
-
-// SetThumbnailGeneration sets the value of ThumbnailGeneration.
-func (s *SystemConfigJobDto) SetThumbnailGeneration(val JobSettingsDto) {
-	s.ThumbnailGeneration = val
-}
-
-// SetVideoConversion sets the value of VideoConversion.
-func (s *SystemConfigJobDto) SetVideoConversion(val JobSettingsDto) {
-	s.VideoConversion = val
-}
-
-// SetWorkflow sets the value of Workflow.
-func (s *SystemConfigJobDto) SetWorkflow(val JobSettingsDto) {
-	s.Workflow = val
-}
-
-// Ref: #/components/schemas/SystemConfigLibraryDto
-type SystemConfigLibraryDto struct {
-	Scan  SystemConfigLibraryScanDto  `json:"scan"`
-	Watch SystemConfigLibraryWatchDto `json:"watch"`
-}
-
-// GetScan returns the value of Scan.
-func (s *SystemConfigLibraryDto) GetScan() SystemConfigLibraryScanDto {
-	return s.Scan
-}
-
-// GetWatch returns the value of Watch.
-func (s *SystemConfigLibraryDto) GetWatch() SystemConfigLibraryWatchDto {
-	return s.Watch
-}
-
-// SetScan sets the value of Scan.
-func (s *SystemConfigLibraryDto) SetScan(val SystemConfigLibraryScanDto) {
-	s.Scan = val
-}
-
-// SetWatch sets the value of Watch.
-func (s *SystemConfigLibraryDto) SetWatch(val SystemConfigLibraryWatchDto) {
-	s.Watch = val
-}
-
-// Ref: #/components/schemas/SystemConfigLibraryScanDto
-type SystemConfigLibraryScanDto struct {
-	// Cron expression.
-	CronExpression string `json:"cronExpression"`
-	// Enabled.
-	Enabled bool `json:"enabled"`
-}
-
-// GetCronExpression returns the value of CronExpression.
-func (s *SystemConfigLibraryScanDto) GetCronExpression() string {
-	return s.CronExpression
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigLibraryScanDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// SetCronExpression sets the value of CronExpression.
-func (s *SystemConfigLibraryScanDto) SetCronExpression(val string) {
-	s.CronExpression = val
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigLibraryScanDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// Ref: #/components/schemas/SystemConfigLibraryWatchDto
-type SystemConfigLibraryWatchDto struct {
-	// Enabled.
-	Enabled bool `json:"enabled"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigLibraryWatchDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigLibraryWatchDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// Ref: #/components/schemas/SystemConfigLoggingDto
-type SystemConfigLoggingDto struct {
-	// Enabled.
-	Enabled bool     `json:"enabled"`
-	Level   LogLevel `json:"level"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigLoggingDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetLevel returns the value of Level.
-func (s *SystemConfigLoggingDto) GetLevel() LogLevel {
-	return s.Level
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigLoggingDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetLevel sets the value of Level.
-func (s *SystemConfigLoggingDto) SetLevel(val LogLevel) {
-	s.Level = val
-}
-
-// Ref: #/components/schemas/SystemConfigMachineLearningDto
-type SystemConfigMachineLearningDto struct {
-	AvailabilityChecks MachineLearningAvailabilityChecksDto `json:"availabilityChecks"`
-	Clip               CLIPConfig                           `json:"clip"`
-	DuplicateDetection DuplicateDetectionConfig             `json:"duplicateDetection"`
-	// Enabled.
-	Enabled           bool                    `json:"enabled"`
-	FacialRecognition FacialRecognitionConfig `json:"facialRecognition"`
-	Ocr               OcrConfig               `json:"ocr"`
-	// ML service URLs.
-	Urls []string `json:"urls"`
-}
-
-// GetAvailabilityChecks returns the value of AvailabilityChecks.
-func (s *SystemConfigMachineLearningDto) GetAvailabilityChecks() MachineLearningAvailabilityChecksDto {
-	return s.AvailabilityChecks
-}
-
-// GetClip returns the value of Clip.
-func (s *SystemConfigMachineLearningDto) GetClip() CLIPConfig {
-	return s.Clip
-}
-
-// GetDuplicateDetection returns the value of DuplicateDetection.
-func (s *SystemConfigMachineLearningDto) GetDuplicateDetection() DuplicateDetectionConfig {
-	return s.DuplicateDetection
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigMachineLearningDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetFacialRecognition returns the value of FacialRecognition.
-func (s *SystemConfigMachineLearningDto) GetFacialRecognition() FacialRecognitionConfig {
-	return s.FacialRecognition
-}
-
-// GetOcr returns the value of Ocr.
-func (s *SystemConfigMachineLearningDto) GetOcr() OcrConfig {
-	return s.Ocr
-}
-
-// GetUrls returns the value of Urls.
-func (s *SystemConfigMachineLearningDto) GetUrls() []string {
-	return s.Urls
-}
-
-// SetAvailabilityChecks sets the value of AvailabilityChecks.
-func (s *SystemConfigMachineLearningDto) SetAvailabilityChecks(val MachineLearningAvailabilityChecksDto) {
-	s.AvailabilityChecks = val
-}
-
-// SetClip sets the value of Clip.
-func (s *SystemConfigMachineLearningDto) SetClip(val CLIPConfig) {
-	s.Clip = val
-}
-
-// SetDuplicateDetection sets the value of DuplicateDetection.
-func (s *SystemConfigMachineLearningDto) SetDuplicateDetection(val DuplicateDetectionConfig) {
-	s.DuplicateDetection = val
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigMachineLearningDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetFacialRecognition sets the value of FacialRecognition.
-func (s *SystemConfigMachineLearningDto) SetFacialRecognition(val FacialRecognitionConfig) {
-	s.FacialRecognition = val
-}
-
-// SetOcr sets the value of Ocr.
-func (s *SystemConfigMachineLearningDto) SetOcr(val OcrConfig) {
-	s.Ocr = val
-}
-
-// SetUrls sets the value of Urls.
-func (s *SystemConfigMachineLearningDto) SetUrls(val []string) {
-	s.Urls = val
-}
-
-// Ref: #/components/schemas/SystemConfigMapDto
-type SystemConfigMapDto struct {
-	// Dark map style URL.
-	DarkStyle url.URL `json:"darkStyle"`
-	// Enabled.
-	Enabled bool `json:"enabled"`
-	// Light map style URL.
-	LightStyle url.URL `json:"lightStyle"`
-}
-
-// GetDarkStyle returns the value of DarkStyle.
-func (s *SystemConfigMapDto) GetDarkStyle() url.URL {
-	return s.DarkStyle
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigMapDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetLightStyle returns the value of LightStyle.
-func (s *SystemConfigMapDto) GetLightStyle() url.URL {
-	return s.LightStyle
-}
-
-// SetDarkStyle sets the value of DarkStyle.
-func (s *SystemConfigMapDto) SetDarkStyle(val url.URL) {
-	s.DarkStyle = val
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigMapDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetLightStyle sets the value of LightStyle.
-func (s *SystemConfigMapDto) SetLightStyle(val url.URL) {
-	s.LightStyle = val
-}
-
-// Ref: #/components/schemas/SystemConfigMetadataDto
-type SystemConfigMetadataDto struct {
-	Faces SystemConfigFacesDto `json:"faces"`
-}
-
-// GetFaces returns the value of Faces.
-func (s *SystemConfigMetadataDto) GetFaces() SystemConfigFacesDto {
-	return s.Faces
-}
-
-// SetFaces sets the value of Faces.
-func (s *SystemConfigMetadataDto) SetFaces(val SystemConfigFacesDto) {
-	s.Faces = val
-}
-
-// Ref: #/components/schemas/SystemConfigNewVersionCheckDto
-type SystemConfigNewVersionCheckDto struct {
-	Channel ReleaseChannel `json:"channel"`
-	// Enabled.
-	Enabled bool `json:"enabled"`
-}
-
-// GetChannel returns the value of Channel.
-func (s *SystemConfigNewVersionCheckDto) GetChannel() ReleaseChannel {
-	return s.Channel
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigNewVersionCheckDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// SetChannel sets the value of Channel.
-func (s *SystemConfigNewVersionCheckDto) SetChannel(val ReleaseChannel) {
-	s.Channel = val
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigNewVersionCheckDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// Ref: #/components/schemas/SystemConfigNightlyTasksDto
-type SystemConfigNightlyTasksDto struct {
-	// Cluster new faces.
-	ClusterNewFaces bool `json:"clusterNewFaces"`
-	// Database cleanup.
-	DatabaseCleanup bool `json:"databaseCleanup"`
-	// Generate memories.
-	GenerateMemories bool `json:"generateMemories"`
-	// Missing thumbnails.
-	MissingThumbnails bool `json:"missingThumbnails"`
-	// Start time (HH:MM).
-	StartTime string `json:"startTime"`
-	// Sync quota usage.
-	SyncQuotaUsage bool `json:"syncQuotaUsage"`
-}
-
-// GetClusterNewFaces returns the value of ClusterNewFaces.
-func (s *SystemConfigNightlyTasksDto) GetClusterNewFaces() bool {
-	return s.ClusterNewFaces
-}
-
-// GetDatabaseCleanup returns the value of DatabaseCleanup.
-func (s *SystemConfigNightlyTasksDto) GetDatabaseCleanup() bool {
-	return s.DatabaseCleanup
-}
-
-// GetGenerateMemories returns the value of GenerateMemories.
-func (s *SystemConfigNightlyTasksDto) GetGenerateMemories() bool {
-	return s.GenerateMemories
-}
-
-// GetMissingThumbnails returns the value of MissingThumbnails.
-func (s *SystemConfigNightlyTasksDto) GetMissingThumbnails() bool {
-	return s.MissingThumbnails
-}
-
-// GetStartTime returns the value of StartTime.
-func (s *SystemConfigNightlyTasksDto) GetStartTime() string {
-	return s.StartTime
-}
-
-// GetSyncQuotaUsage returns the value of SyncQuotaUsage.
-func (s *SystemConfigNightlyTasksDto) GetSyncQuotaUsage() bool {
-	return s.SyncQuotaUsage
-}
-
-// SetClusterNewFaces sets the value of ClusterNewFaces.
-func (s *SystemConfigNightlyTasksDto) SetClusterNewFaces(val bool) {
-	s.ClusterNewFaces = val
-}
-
-// SetDatabaseCleanup sets the value of DatabaseCleanup.
-func (s *SystemConfigNightlyTasksDto) SetDatabaseCleanup(val bool) {
-	s.DatabaseCleanup = val
-}
-
-// SetGenerateMemories sets the value of GenerateMemories.
-func (s *SystemConfigNightlyTasksDto) SetGenerateMemories(val bool) {
-	s.GenerateMemories = val
-}
-
-// SetMissingThumbnails sets the value of MissingThumbnails.
-func (s *SystemConfigNightlyTasksDto) SetMissingThumbnails(val bool) {
-	s.MissingThumbnails = val
-}
-
-// SetStartTime sets the value of StartTime.
-func (s *SystemConfigNightlyTasksDto) SetStartTime(val string) {
-	s.StartTime = val
-}
-
-// SetSyncQuotaUsage sets the value of SyncQuotaUsage.
-func (s *SystemConfigNightlyTasksDto) SetSyncQuotaUsage(val bool) {
-	s.SyncQuotaUsage = val
-}
-
-// Ref: #/components/schemas/SystemConfigNotificationsDto
-type SystemConfigNotificationsDto struct {
-	SMTP SystemConfigSmtpDto `json:"smtp"`
-}
-
-// GetSMTP returns the value of SMTP.
-func (s *SystemConfigNotificationsDto) GetSMTP() SystemConfigSmtpDto {
-	return s.SMTP
-}
-
-// SetSMTP sets the value of SMTP.
-func (s *SystemConfigNotificationsDto) SetSMTP(val SystemConfigSmtpDto) {
-	s.SMTP = val
-}
-
-// Ref: #/components/schemas/SystemConfigOAuthDto
-type SystemConfigOAuthDto struct {
-	// Allow insecure requests.
-	AllowInsecureRequests bool `json:"allowInsecureRequests"`
-	// Auto launch.
-	AutoLaunch bool `json:"autoLaunch"`
-	// Auto register.
-	AutoRegister bool `json:"autoRegister"`
-	// Button text.
-	ButtonText string `json:"buttonText"`
-	// Client ID.
-	ClientId string `json:"clientId"`
-	// Client secret.
-	ClientSecret string `json:"clientSecret"`
-	// Default storage quota.
-	DefaultStorageQuota NilInt `json:"defaultStorageQuota"`
-	// Enabled.
-	Enabled bool `json:"enabled"`
-	// End session endpoint.
-	EndSessionEndpoint string `json:"endSessionEndpoint"`
-	// Issuer URL.
-	IssuerUrl string `json:"issuerUrl"`
-	// Mobile override enabled.
-	MobileOverrideEnabled bool `json:"mobileOverrideEnabled"`
-	// Mobile redirect URI (set to empty string to disable).
-	MobileRedirectUri string `json:"mobileRedirectUri"`
-	// Profile signing algorithm.
-	ProfileSigningAlgorithm string `json:"profileSigningAlgorithm"`
-	// OAuth prompt parameter (e.g. select_account, login, consent).
-	Prompt string `json:"prompt"`
-	// Role claim.
-	RoleClaim string `json:"roleClaim"`
-	// Scope.
-	Scope string `json:"scope"`
-	// Signing algorithm.
-	SigningAlgorithm string `json:"signingAlgorithm"`
-	// Storage label claim.
-	StorageLabelClaim string `json:"storageLabelClaim"`
-	// Storage quota claim.
-	StorageQuotaClaim string `json:"storageQuotaClaim"`
-	// Timeout.
-	Timeout                 int                          `json:"timeout"`
-	TokenEndpointAuthMethod OAuthTokenEndpointAuthMethod `json:"tokenEndpointAuthMethod"`
-}
-
-// GetAllowInsecureRequests returns the value of AllowInsecureRequests.
-func (s *SystemConfigOAuthDto) GetAllowInsecureRequests() bool {
-	return s.AllowInsecureRequests
-}
-
-// GetAutoLaunch returns the value of AutoLaunch.
-func (s *SystemConfigOAuthDto) GetAutoLaunch() bool {
-	return s.AutoLaunch
-}
-
-// GetAutoRegister returns the value of AutoRegister.
-func (s *SystemConfigOAuthDto) GetAutoRegister() bool {
-	return s.AutoRegister
-}
-
-// GetButtonText returns the value of ButtonText.
-func (s *SystemConfigOAuthDto) GetButtonText() string {
-	return s.ButtonText
-}
-
-// GetClientId returns the value of ClientId.
-func (s *SystemConfigOAuthDto) GetClientId() string {
-	return s.ClientId
-}
-
-// GetClientSecret returns the value of ClientSecret.
-func (s *SystemConfigOAuthDto) GetClientSecret() string {
-	return s.ClientSecret
-}
-
-// GetDefaultStorageQuota returns the value of DefaultStorageQuota.
-func (s *SystemConfigOAuthDto) GetDefaultStorageQuota() NilInt {
-	return s.DefaultStorageQuota
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigOAuthDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetEndSessionEndpoint returns the value of EndSessionEndpoint.
-func (s *SystemConfigOAuthDto) GetEndSessionEndpoint() string {
-	return s.EndSessionEndpoint
-}
-
-// GetIssuerUrl returns the value of IssuerUrl.
-func (s *SystemConfigOAuthDto) GetIssuerUrl() string {
-	return s.IssuerUrl
-}
-
-// GetMobileOverrideEnabled returns the value of MobileOverrideEnabled.
-func (s *SystemConfigOAuthDto) GetMobileOverrideEnabled() bool {
-	return s.MobileOverrideEnabled
-}
-
-// GetMobileRedirectUri returns the value of MobileRedirectUri.
-func (s *SystemConfigOAuthDto) GetMobileRedirectUri() string {
-	return s.MobileRedirectUri
-}
-
-// GetProfileSigningAlgorithm returns the value of ProfileSigningAlgorithm.
-func (s *SystemConfigOAuthDto) GetProfileSigningAlgorithm() string {
-	return s.ProfileSigningAlgorithm
-}
-
-// GetPrompt returns the value of Prompt.
-func (s *SystemConfigOAuthDto) GetPrompt() string {
-	return s.Prompt
-}
-
-// GetRoleClaim returns the value of RoleClaim.
-func (s *SystemConfigOAuthDto) GetRoleClaim() string {
-	return s.RoleClaim
-}
-
-// GetScope returns the value of Scope.
-func (s *SystemConfigOAuthDto) GetScope() string {
-	return s.Scope
-}
-
-// GetSigningAlgorithm returns the value of SigningAlgorithm.
-func (s *SystemConfigOAuthDto) GetSigningAlgorithm() string {
-	return s.SigningAlgorithm
-}
-
-// GetStorageLabelClaim returns the value of StorageLabelClaim.
-func (s *SystemConfigOAuthDto) GetStorageLabelClaim() string {
-	return s.StorageLabelClaim
-}
-
-// GetStorageQuotaClaim returns the value of StorageQuotaClaim.
-func (s *SystemConfigOAuthDto) GetStorageQuotaClaim() string {
-	return s.StorageQuotaClaim
-}
-
-// GetTimeout returns the value of Timeout.
-func (s *SystemConfigOAuthDto) GetTimeout() int {
-	return s.Timeout
-}
-
-// GetTokenEndpointAuthMethod returns the value of TokenEndpointAuthMethod.
-func (s *SystemConfigOAuthDto) GetTokenEndpointAuthMethod() OAuthTokenEndpointAuthMethod {
-	return s.TokenEndpointAuthMethod
-}
-
-// SetAllowInsecureRequests sets the value of AllowInsecureRequests.
-func (s *SystemConfigOAuthDto) SetAllowInsecureRequests(val bool) {
-	s.AllowInsecureRequests = val
-}
-
-// SetAutoLaunch sets the value of AutoLaunch.
-func (s *SystemConfigOAuthDto) SetAutoLaunch(val bool) {
-	s.AutoLaunch = val
-}
-
-// SetAutoRegister sets the value of AutoRegister.
-func (s *SystemConfigOAuthDto) SetAutoRegister(val bool) {
-	s.AutoRegister = val
-}
-
-// SetButtonText sets the value of ButtonText.
-func (s *SystemConfigOAuthDto) SetButtonText(val string) {
-	s.ButtonText = val
-}
-
-// SetClientId sets the value of ClientId.
-func (s *SystemConfigOAuthDto) SetClientId(val string) {
-	s.ClientId = val
-}
-
-// SetClientSecret sets the value of ClientSecret.
-func (s *SystemConfigOAuthDto) SetClientSecret(val string) {
-	s.ClientSecret = val
-}
-
-// SetDefaultStorageQuota sets the value of DefaultStorageQuota.
-func (s *SystemConfigOAuthDto) SetDefaultStorageQuota(val NilInt) {
-	s.DefaultStorageQuota = val
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigOAuthDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetEndSessionEndpoint sets the value of EndSessionEndpoint.
-func (s *SystemConfigOAuthDto) SetEndSessionEndpoint(val string) {
-	s.EndSessionEndpoint = val
-}
-
-// SetIssuerUrl sets the value of IssuerUrl.
-func (s *SystemConfigOAuthDto) SetIssuerUrl(val string) {
-	s.IssuerUrl = val
-}
-
-// SetMobileOverrideEnabled sets the value of MobileOverrideEnabled.
-func (s *SystemConfigOAuthDto) SetMobileOverrideEnabled(val bool) {
-	s.MobileOverrideEnabled = val
-}
-
-// SetMobileRedirectUri sets the value of MobileRedirectUri.
-func (s *SystemConfigOAuthDto) SetMobileRedirectUri(val string) {
-	s.MobileRedirectUri = val
-}
-
-// SetProfileSigningAlgorithm sets the value of ProfileSigningAlgorithm.
-func (s *SystemConfigOAuthDto) SetProfileSigningAlgorithm(val string) {
-	s.ProfileSigningAlgorithm = val
-}
-
-// SetPrompt sets the value of Prompt.
-func (s *SystemConfigOAuthDto) SetPrompt(val string) {
-	s.Prompt = val
-}
-
-// SetRoleClaim sets the value of RoleClaim.
-func (s *SystemConfigOAuthDto) SetRoleClaim(val string) {
-	s.RoleClaim = val
-}
-
-// SetScope sets the value of Scope.
-func (s *SystemConfigOAuthDto) SetScope(val string) {
-	s.Scope = val
-}
-
-// SetSigningAlgorithm sets the value of SigningAlgorithm.
-func (s *SystemConfigOAuthDto) SetSigningAlgorithm(val string) {
-	s.SigningAlgorithm = val
-}
-
-// SetStorageLabelClaim sets the value of StorageLabelClaim.
-func (s *SystemConfigOAuthDto) SetStorageLabelClaim(val string) {
-	s.StorageLabelClaim = val
-}
-
-// SetStorageQuotaClaim sets the value of StorageQuotaClaim.
-func (s *SystemConfigOAuthDto) SetStorageQuotaClaim(val string) {
-	s.StorageQuotaClaim = val
-}
-
-// SetTimeout sets the value of Timeout.
-func (s *SystemConfigOAuthDto) SetTimeout(val int) {
-	s.Timeout = val
-}
-
-// SetTokenEndpointAuthMethod sets the value of TokenEndpointAuthMethod.
-func (s *SystemConfigOAuthDto) SetTokenEndpointAuthMethod(val OAuthTokenEndpointAuthMethod) {
-	s.TokenEndpointAuthMethod = val
-}
-
-// Ref: #/components/schemas/SystemConfigPasswordLoginDto
-type SystemConfigPasswordLoginDto struct {
-	// Enabled.
-	Enabled bool `json:"enabled"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigPasswordLoginDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigPasswordLoginDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// Ref: #/components/schemas/SystemConfigReverseGeocodingDto
-type SystemConfigReverseGeocodingDto struct {
-	// Enabled.
-	Enabled bool `json:"enabled"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigReverseGeocodingDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigReverseGeocodingDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// Ref: #/components/schemas/SystemConfigServerDto
-type SystemConfigServerDto struct {
-	// External domain.
-	ExternalDomain string `json:"externalDomain"`
-	// Login page message.
-	LoginPageMessage string `json:"loginPageMessage"`
-	// Public users.
-	PublicUsers bool `json:"publicUsers"`
-}
-
-// GetExternalDomain returns the value of ExternalDomain.
-func (s *SystemConfigServerDto) GetExternalDomain() string {
-	return s.ExternalDomain
-}
-
-// GetLoginPageMessage returns the value of LoginPageMessage.
-func (s *SystemConfigServerDto) GetLoginPageMessage() string {
-	return s.LoginPageMessage
-}
-
-// GetPublicUsers returns the value of PublicUsers.
-func (s *SystemConfigServerDto) GetPublicUsers() bool {
-	return s.PublicUsers
-}
-
-// SetExternalDomain sets the value of ExternalDomain.
-func (s *SystemConfigServerDto) SetExternalDomain(val string) {
-	s.ExternalDomain = val
-}
-
-// SetLoginPageMessage sets the value of LoginPageMessage.
-func (s *SystemConfigServerDto) SetLoginPageMessage(val string) {
-	s.LoginPageMessage = val
-}
-
-// SetPublicUsers sets the value of PublicUsers.
-func (s *SystemConfigServerDto) SetPublicUsers(val bool) {
-	s.PublicUsers = val
-}
-
-// Ref: #/components/schemas/SystemConfigSmtpDto
-type SystemConfigSmtpDto struct {
-	// Whether SMTP email notifications are enabled.
-	Enabled bool `json:"enabled"`
-	// Email address to send from.
-	From string `json:"from"`
-	// Email address for replies.
-	ReplyTo   string                       `json:"replyTo"`
-	Transport SystemConfigSmtpTransportDto `json:"transport"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigSmtpDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetFrom returns the value of From.
-func (s *SystemConfigSmtpDto) GetFrom() string {
-	return s.From
-}
-
-// GetReplyTo returns the value of ReplyTo.
-func (s *SystemConfigSmtpDto) GetReplyTo() string {
-	return s.ReplyTo
-}
-
-// GetTransport returns the value of Transport.
-func (s *SystemConfigSmtpDto) GetTransport() SystemConfigSmtpTransportDto {
-	return s.Transport
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigSmtpDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetFrom sets the value of From.
-func (s *SystemConfigSmtpDto) SetFrom(val string) {
-	s.From = val
-}
-
-// SetReplyTo sets the value of ReplyTo.
-func (s *SystemConfigSmtpDto) SetReplyTo(val string) {
-	s.ReplyTo = val
-}
-
-// SetTransport sets the value of Transport.
-func (s *SystemConfigSmtpDto) SetTransport(val SystemConfigSmtpTransportDto) {
-	s.Transport = val
-}
-
-// Ref: #/components/schemas/SystemConfigSmtpTransportDto
-type SystemConfigSmtpTransportDto struct {
-	// SMTP server hostname.
-	Host string `json:"host"`
-	// Whether to ignore SSL certificate errors.
-	IgnoreCert bool `json:"ignoreCert"`
-	// SMTP password.
-	Password string `json:"password"`
-	// SMTP server port.
-	Port int `json:"port"`
-	// Whether to use secure connection (TLS/SSL).
-	Secure bool `json:"secure"`
-	// SMTP username.
-	Username string `json:"username"`
-}
-
-// GetHost returns the value of Host.
-func (s *SystemConfigSmtpTransportDto) GetHost() string {
-	return s.Host
-}
-
-// GetIgnoreCert returns the value of IgnoreCert.
-func (s *SystemConfigSmtpTransportDto) GetIgnoreCert() bool {
-	return s.IgnoreCert
-}
-
-// GetPassword returns the value of Password.
-func (s *SystemConfigSmtpTransportDto) GetPassword() string {
-	return s.Password
-}
-
-// GetPort returns the value of Port.
-func (s *SystemConfigSmtpTransportDto) GetPort() int {
-	return s.Port
-}
-
-// GetSecure returns the value of Secure.
-func (s *SystemConfigSmtpTransportDto) GetSecure() bool {
-	return s.Secure
-}
-
-// GetUsername returns the value of Username.
-func (s *SystemConfigSmtpTransportDto) GetUsername() string {
-	return s.Username
-}
-
-// SetHost sets the value of Host.
-func (s *SystemConfigSmtpTransportDto) SetHost(val string) {
-	s.Host = val
-}
-
-// SetIgnoreCert sets the value of IgnoreCert.
-func (s *SystemConfigSmtpTransportDto) SetIgnoreCert(val bool) {
-	s.IgnoreCert = val
-}
-
-// SetPassword sets the value of Password.
-func (s *SystemConfigSmtpTransportDto) SetPassword(val string) {
-	s.Password = val
-}
-
-// SetPort sets the value of Port.
-func (s *SystemConfigSmtpTransportDto) SetPort(val int) {
-	s.Port = val
-}
-
-// SetSecure sets the value of Secure.
-func (s *SystemConfigSmtpTransportDto) SetSecure(val bool) {
-	s.Secure = val
-}
-
-// SetUsername sets the value of Username.
-func (s *SystemConfigSmtpTransportDto) SetUsername(val string) {
-	s.Username = val
-}
-
-// Ref: #/components/schemas/SystemConfigStorageTemplateDto
-type SystemConfigStorageTemplateDto struct {
-	// Enabled.
-	Enabled bool `json:"enabled"`
-	// Hash verification enabled.
-	HashVerificationEnabled bool `json:"hashVerificationEnabled"`
-	// Template.
-	Template string `json:"template"`
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigStorageTemplateDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// GetHashVerificationEnabled returns the value of HashVerificationEnabled.
-func (s *SystemConfigStorageTemplateDto) GetHashVerificationEnabled() bool {
-	return s.HashVerificationEnabled
-}
-
-// GetTemplate returns the value of Template.
-func (s *SystemConfigStorageTemplateDto) GetTemplate() string {
-	return s.Template
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigStorageTemplateDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// SetHashVerificationEnabled sets the value of HashVerificationEnabled.
-func (s *SystemConfigStorageTemplateDto) SetHashVerificationEnabled(val bool) {
-	s.HashVerificationEnabled = val
-}
-
-// SetTemplate sets the value of Template.
-func (s *SystemConfigStorageTemplateDto) SetTemplate(val string) {
-	s.Template = val
-}
-
-// Ref: #/components/schemas/SystemConfigTemplateEmailsDto
-type SystemConfigTemplateEmailsDto struct {
-	// Album invite template.
-	AlbumInviteTemplate string `json:"albumInviteTemplate"`
-	// Album update template.
-	AlbumUpdateTemplate string `json:"albumUpdateTemplate"`
-	// Welcome template.
-	WelcomeTemplate string `json:"welcomeTemplate"`
-}
-
-// GetAlbumInviteTemplate returns the value of AlbumInviteTemplate.
-func (s *SystemConfigTemplateEmailsDto) GetAlbumInviteTemplate() string {
-	return s.AlbumInviteTemplate
-}
-
-// GetAlbumUpdateTemplate returns the value of AlbumUpdateTemplate.
-func (s *SystemConfigTemplateEmailsDto) GetAlbumUpdateTemplate() string {
-	return s.AlbumUpdateTemplate
-}
-
-// GetWelcomeTemplate returns the value of WelcomeTemplate.
-func (s *SystemConfigTemplateEmailsDto) GetWelcomeTemplate() string {
-	return s.WelcomeTemplate
-}
-
-// SetAlbumInviteTemplate sets the value of AlbumInviteTemplate.
-func (s *SystemConfigTemplateEmailsDto) SetAlbumInviteTemplate(val string) {
-	s.AlbumInviteTemplate = val
-}
-
-// SetAlbumUpdateTemplate sets the value of AlbumUpdateTemplate.
-func (s *SystemConfigTemplateEmailsDto) SetAlbumUpdateTemplate(val string) {
-	s.AlbumUpdateTemplate = val
-}
-
-// SetWelcomeTemplate sets the value of WelcomeTemplate.
-func (s *SystemConfigTemplateEmailsDto) SetWelcomeTemplate(val string) {
-	s.WelcomeTemplate = val
 }
 
 // Ref: #/components/schemas/SystemConfigTemplateStorageOptionDto
@@ -21385,81 +26847,6 @@ func (s *SystemConfigTemplateStorageOptionDto) SetYearOptions(val []string) {
 	s.YearOptions = val
 }
 
-// Ref: #/components/schemas/SystemConfigTemplatesDto
-type SystemConfigTemplatesDto struct {
-	Email SystemConfigTemplateEmailsDto `json:"email"`
-}
-
-// GetEmail returns the value of Email.
-func (s *SystemConfigTemplatesDto) GetEmail() SystemConfigTemplateEmailsDto {
-	return s.Email
-}
-
-// SetEmail sets the value of Email.
-func (s *SystemConfigTemplatesDto) SetEmail(val SystemConfigTemplateEmailsDto) {
-	s.Email = val
-}
-
-// Ref: #/components/schemas/SystemConfigThemeDto
-type SystemConfigThemeDto struct {
-	// Custom CSS for theming.
-	CustomCss string `json:"customCss"`
-}
-
-// GetCustomCss returns the value of CustomCss.
-func (s *SystemConfigThemeDto) GetCustomCss() string {
-	return s.CustomCss
-}
-
-// SetCustomCss sets the value of CustomCss.
-func (s *SystemConfigThemeDto) SetCustomCss(val string) {
-	s.CustomCss = val
-}
-
-// Ref: #/components/schemas/SystemConfigTrashDto
-type SystemConfigTrashDto struct {
-	// Days.
-	Days int `json:"days"`
-	// Enabled.
-	Enabled bool `json:"enabled"`
-}
-
-// GetDays returns the value of Days.
-func (s *SystemConfigTrashDto) GetDays() int {
-	return s.Days
-}
-
-// GetEnabled returns the value of Enabled.
-func (s *SystemConfigTrashDto) GetEnabled() bool {
-	return s.Enabled
-}
-
-// SetDays sets the value of Days.
-func (s *SystemConfigTrashDto) SetDays(val int) {
-	s.Days = val
-}
-
-// SetEnabled sets the value of Enabled.
-func (s *SystemConfigTrashDto) SetEnabled(val bool) {
-	s.Enabled = val
-}
-
-// Ref: #/components/schemas/SystemConfigUserDto
-type SystemConfigUserDto struct {
-	// Delete delay.
-	DeleteDelay int `json:"deleteDelay"`
-}
-
-// GetDeleteDelay returns the value of DeleteDelay.
-func (s *SystemConfigUserDto) GetDeleteDelay() int {
-	return s.DeleteDelay
-}
-
-// SetDeleteDelay sets the value of DeleteDelay.
-func (s *SystemConfigUserDto) SetDeleteDelay(val int) {
-	s.DeleteDelay = val
-}
-
 // Ref: #/components/schemas/TagBulkAssetsDto
 type TagBulkAssetsDto struct {
 	// Asset IDs.
@@ -21490,7 +26877,7 @@ func (s *TagBulkAssetsDto) SetTagIds(val []uuid.UUID) {
 
 // Ref: #/components/schemas/TagBulkAssetsResponseDto
 type TagBulkAssetsResponseDto struct {
-	// Number of assets tagged.
+	// Number of assets tagged/untagged.
 	Count int `json:"count"`
 }
 
@@ -21636,6 +27023,8 @@ func (s *TagResponseDto) SetValue(val string) {
 type TagUpdateDto struct {
 	// Tag color (hex).
 	Color OptNilString `json:"color"`
+	// Tag name.
+	Name OptString `json:"name"`
 }
 
 // GetColor returns the value of Color.
@@ -21643,9 +27032,19 @@ func (s *TagUpdateDto) GetColor() OptNilString {
 	return s.Color
 }
 
+// GetName returns the value of Name.
+func (s *TagUpdateDto) GetName() OptString {
+	return s.Name
+}
+
 // SetColor sets the value of Color.
 func (s *TagUpdateDto) SetColor(val OptNilString) {
 	s.Color = val
+}
+
+// SetName sets the value of Name.
+func (s *TagUpdateDto) SetName(val OptString) {
+	s.Name = val
 }
 
 // Ref: #/components/schemas/TagUpsertDto
@@ -21662,6 +27061,50 @@ func (s *TagUpsertDto) GetTags() []string {
 // SetTags sets the value of Tags.
 func (s *TagUpsertDto) SetTags(val []string) {
 	s.Tags = val
+}
+
+// Ref: #/components/schemas/TagsForAssetsDto
+type TagsForAssetsDto struct {
+	// Asset IDs to retrieve tags for.
+	AssetIds []uuid.UUID `json:"assetIds"`
+}
+
+// GetAssetIds returns the value of AssetIds.
+func (s *TagsForAssetsDto) GetAssetIds() []uuid.UUID {
+	return s.AssetIds
+}
+
+// SetAssetIds sets the value of AssetIds.
+func (s *TagsForAssetsDto) SetAssetIds(val []uuid.UUID) {
+	s.AssetIds = val
+}
+
+// Ref: #/components/schemas/TagsForAssetsResponseDto
+type TagsForAssetsResponseDto struct {
+	// Asset IDs associated with the tag.
+	AssetIds []uuid.UUID `json:"assetIds"`
+	// Tag ID.
+	TagId uuid.UUID `json:"tagId"`
+}
+
+// GetAssetIds returns the value of AssetIds.
+func (s *TagsForAssetsResponseDto) GetAssetIds() []uuid.UUID {
+	return s.AssetIds
+}
+
+// GetTagId returns the value of TagId.
+func (s *TagsForAssetsResponseDto) GetTagId() uuid.UUID {
+	return s.TagId
+}
+
+// SetAssetIds sets the value of AssetIds.
+func (s *TagsForAssetsResponseDto) SetAssetIds(val []uuid.UUID) {
+	s.AssetIds = val
+}
+
+// SetTagId sets the value of TagId.
+func (s *TagsForAssetsResponseDto) SetTagId(val uuid.UUID) {
+	s.TagId = val
 }
 
 // Ref: #/components/schemas/TagsResponse
@@ -22262,8 +27705,10 @@ type UpdateAlbumDto struct {
 	// Album description.
 	Description OptNilString `json:"description"`
 	// Enable activity feed.
-	IsActivityEnabled OptBool       `json:"isActivityEnabled"`
-	Order             OptAssetOrder `json:"order"`
+	IsActivityEnabled OptBool `json:"isActivityEnabled"`
+	// Is album pinned.
+	IsPinned OptBool       `json:"isPinned"`
+	Order    OptAssetOrder `json:"order"`
 }
 
 // GetAlbumName returns the value of AlbumName.
@@ -22284,6 +27729,11 @@ func (s *UpdateAlbumDto) GetDescription() OptNilString {
 // GetIsActivityEnabled returns the value of IsActivityEnabled.
 func (s *UpdateAlbumDto) GetIsActivityEnabled() OptBool {
 	return s.IsActivityEnabled
+}
+
+// GetIsPinned returns the value of IsPinned.
+func (s *UpdateAlbumDto) GetIsPinned() OptBool {
+	return s.IsPinned
 }
 
 // GetOrder returns the value of Order.
@@ -22309,6 +27759,11 @@ func (s *UpdateAlbumDto) SetDescription(val OptNilString) {
 // SetIsActivityEnabled sets the value of IsActivityEnabled.
 func (s *UpdateAlbumDto) SetIsActivityEnabled(val OptBool) {
 	s.IsActivityEnabled = val
+}
+
+// SetIsPinned sets the value of IsPinned.
+func (s *UpdateAlbumDto) SetIsPinned(val OptBool) {
+	s.IsPinned = val
 }
 
 // SetOrder sets the value of Order.
@@ -22339,7 +27794,7 @@ type UpdateAssetDto struct {
 	// Original date and time.
 	DateTimeOriginal OptString `json:"dateTimeOriginal"`
 	// Asset description.
-	Description OptString `json:"description"`
+	Description OptNilString `json:"description"`
 	// Mark as favorite.
 	IsFavorite OptBool `json:"isFavorite"`
 	// Latitude coordinate.
@@ -22359,7 +27814,7 @@ func (s *UpdateAssetDto) GetDateTimeOriginal() OptString {
 }
 
 // GetDescription returns the value of Description.
-func (s *UpdateAssetDto) GetDescription() OptString {
+func (s *UpdateAssetDto) GetDescription() OptNilString {
 	return s.Description
 }
 
@@ -22399,7 +27854,7 @@ func (s *UpdateAssetDto) SetDateTimeOriginal(val OptString) {
 }
 
 // SetDescription sets the value of Description.
-func (s *UpdateAssetDto) SetDescription(val OptString) {
+func (s *UpdateAssetDto) SetDescription(val OptNilString) {
 	s.Description = val
 }
 
@@ -22489,6 +27944,9 @@ func (*UploadAssetOK) uploadAssetRes() {}
 
 // UploadDatabaseBackupCreated is response for UploadDatabaseBackup operation.
 type UploadDatabaseBackupCreated struct{}
+
+// UpsertPeopleUsersOK is response for UpsertPeopleUsers operation.
+type UpsertPeopleUsersOK struct{}
 
 // Ref: #/components/schemas/UsageByUserDto
 type UsageByUserDto struct {
@@ -22598,11 +28056,11 @@ type UserAdminCreateDto struct {
 	// Grant admin privileges.
 	IsAdmin OptBool `json:"isAdmin"`
 	// User name.
-	Name string `json:"name"`
+	Name NilString `json:"name"`
 	// Send notification email.
 	Notify OptBool `json:"notify"`
-	// User password.
-	Password string `json:"password"`
+	// User password (required unless OAuth is enabled).
+	Password OptString `json:"password"`
 	// PIN code.
 	PinCode OptNilString `json:"pinCode"`
 	// Storage quota in bytes.
@@ -22629,7 +28087,7 @@ func (s *UserAdminCreateDto) GetIsAdmin() OptBool {
 }
 
 // GetName returns the value of Name.
-func (s *UserAdminCreateDto) GetName() string {
+func (s *UserAdminCreateDto) GetName() NilString {
 	return s.Name
 }
 
@@ -22639,7 +28097,7 @@ func (s *UserAdminCreateDto) GetNotify() OptBool {
 }
 
 // GetPassword returns the value of Password.
-func (s *UserAdminCreateDto) GetPassword() string {
+func (s *UserAdminCreateDto) GetPassword() OptString {
 	return s.Password
 }
 
@@ -22679,7 +28137,7 @@ func (s *UserAdminCreateDto) SetIsAdmin(val OptBool) {
 }
 
 // SetName sets the value of Name.
-func (s *UserAdminCreateDto) SetName(val string) {
+func (s *UserAdminCreateDto) SetName(val NilString) {
 	s.Name = val
 }
 
@@ -22689,7 +28147,7 @@ func (s *UserAdminCreateDto) SetNotify(val OptBool) {
 }
 
 // SetPassword sets the value of Password.
-func (s *UserAdminCreateDto) SetPassword(val string) {
+func (s *UserAdminCreateDto) SetPassword(val OptString) {
 	s.Password = val
 }
 
@@ -22732,6 +28190,8 @@ func (s *UserAdminDeleteDto) SetForce(val OptBool) {
 // Ref: #/components/schemas/UserAdminResponseDto
 type UserAdminResponseDto struct {
 	AvatarColor UserAvatarColor `json:"avatarColor"`
+	// Cluster group the user is a member of.
+	ClusterGroupId uuid.UUID `json:"clusterGroupId"`
 	// Creation date.
 	CreatedAt time.Time `json:"createdAt"`
 	// Deletion date.
@@ -22744,13 +28204,13 @@ type UserAdminResponseDto struct {
 	IsAdmin bool           `json:"isAdmin"`
 	License NilUserLicense `json:"license"`
 	// User name.
-	Name string `json:"name"`
+	Name NilString `json:"name"`
 	// OAuth ID.
-	OauthId string `json:"oauthId"`
+	OauthId NilString `json:"oauthId"`
 	// Profile change date.
 	ProfileChangedAt time.Time `json:"profileChangedAt"`
 	// Profile image path.
-	ProfileImagePath string `json:"profileImagePath"`
+	ProfileImagePath NilString `json:"profileImagePath"`
 	// Storage quota in bytes.
 	QuotaSizeInBytes NilInt `json:"quotaSizeInBytes"`
 	// Storage usage in bytes.
@@ -22767,6 +28227,11 @@ type UserAdminResponseDto struct {
 // GetAvatarColor returns the value of AvatarColor.
 func (s *UserAdminResponseDto) GetAvatarColor() UserAvatarColor {
 	return s.AvatarColor
+}
+
+// GetClusterGroupId returns the value of ClusterGroupId.
+func (s *UserAdminResponseDto) GetClusterGroupId() uuid.UUID {
+	return s.ClusterGroupId
 }
 
 // GetCreatedAt returns the value of CreatedAt.
@@ -22800,12 +28265,12 @@ func (s *UserAdminResponseDto) GetLicense() NilUserLicense {
 }
 
 // GetName returns the value of Name.
-func (s *UserAdminResponseDto) GetName() string {
+func (s *UserAdminResponseDto) GetName() NilString {
 	return s.Name
 }
 
 // GetOauthId returns the value of OauthId.
-func (s *UserAdminResponseDto) GetOauthId() string {
+func (s *UserAdminResponseDto) GetOauthId() NilString {
 	return s.OauthId
 }
 
@@ -22815,7 +28280,7 @@ func (s *UserAdminResponseDto) GetProfileChangedAt() time.Time {
 }
 
 // GetProfileImagePath returns the value of ProfileImagePath.
-func (s *UserAdminResponseDto) GetProfileImagePath() string {
+func (s *UserAdminResponseDto) GetProfileImagePath() NilString {
 	return s.ProfileImagePath
 }
 
@@ -22854,6 +28319,11 @@ func (s *UserAdminResponseDto) SetAvatarColor(val UserAvatarColor) {
 	s.AvatarColor = val
 }
 
+// SetClusterGroupId sets the value of ClusterGroupId.
+func (s *UserAdminResponseDto) SetClusterGroupId(val uuid.UUID) {
+	s.ClusterGroupId = val
+}
+
 // SetCreatedAt sets the value of CreatedAt.
 func (s *UserAdminResponseDto) SetCreatedAt(val time.Time) {
 	s.CreatedAt = val
@@ -22885,12 +28355,12 @@ func (s *UserAdminResponseDto) SetLicense(val NilUserLicense) {
 }
 
 // SetName sets the value of Name.
-func (s *UserAdminResponseDto) SetName(val string) {
+func (s *UserAdminResponseDto) SetName(val NilString) {
 	s.Name = val
 }
 
 // SetOauthId sets the value of OauthId.
-func (s *UserAdminResponseDto) SetOauthId(val string) {
+func (s *UserAdminResponseDto) SetOauthId(val NilString) {
 	s.OauthId = val
 }
 
@@ -22900,7 +28370,7 @@ func (s *UserAdminResponseDto) SetProfileChangedAt(val time.Time) {
 }
 
 // SetProfileImagePath sets the value of ProfileImagePath.
-func (s *UserAdminResponseDto) SetProfileImagePath(val string) {
+func (s *UserAdminResponseDto) SetProfileImagePath(val NilString) {
 	s.ProfileImagePath = val
 }
 
@@ -22942,7 +28412,7 @@ type UserAdminUpdateDto struct {
 	// Grant admin privileges.
 	IsAdmin OptBool `json:"isAdmin"`
 	// User name.
-	Name OptString `json:"name"`
+	Name OptNilString `json:"name"`
 	// User password.
 	Password OptString `json:"password"`
 	// PIN code.
@@ -22971,7 +28441,7 @@ func (s *UserAdminUpdateDto) GetIsAdmin() OptBool {
 }
 
 // GetName returns the value of Name.
-func (s *UserAdminUpdateDto) GetName() OptString {
+func (s *UserAdminUpdateDto) GetName() OptNilString {
 	return s.Name
 }
 
@@ -23016,7 +28486,7 @@ func (s *UserAdminUpdateDto) SetIsAdmin(val OptBool) {
 }
 
 // SetName sets the value of Name.
-func (s *UserAdminUpdateDto) SetName(val OptString) {
+func (s *UserAdminUpdateDto) SetName(val OptNilString) {
 	s.Name = val
 }
 
@@ -23144,6 +28614,685 @@ func (s *UserAvatarColor) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/UserConfigAppriseDto
+type UserConfigAppriseDto struct {
+	// Whether Apprise notifications are enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigAppriseDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigAppriseDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/UserConfigClipDto
+type UserConfigClipDto struct {
+	// Whether the task is enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigClipDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigClipDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Configuration properties that are visible to a logged user.
+// Ref: #/components/schemas/UserConfigDto
+type UserConfigDto struct {
+	Ffmpeg           UserConfigFFmpegDto           `json:"ffmpeg"`
+	Image            UserConfigImageDto            `json:"image"`
+	MachineLearning  UserConfigMachineLearningDto  `json:"machineLearning"`
+	Map              UserConfigMapDto              `json:"map"`
+	Notifications    UserConfigNotificationsDto    `json:"notifications"`
+	OAuth            UserConfigOAuthDto            `json:"oauth"`
+	Passkey          UserConfigPasskeyDto          `json:"passkey"`
+	PasswordLogin    UserConfigPasswordLoginDto    `json:"passwordLogin"`
+	ReverseGeocoding UserConfigReverseGeocodingDto `json:"reverseGeocoding"`
+	Server           UserConfigServerDto           `json:"server"`
+	Trash            UserConfigTrashDto            `json:"trash"`
+	User             UserConfigUserDto             `json:"user"`
+}
+
+// GetFfmpeg returns the value of Ffmpeg.
+func (s *UserConfigDto) GetFfmpeg() UserConfigFFmpegDto {
+	return s.Ffmpeg
+}
+
+// GetImage returns the value of Image.
+func (s *UserConfigDto) GetImage() UserConfigImageDto {
+	return s.Image
+}
+
+// GetMachineLearning returns the value of MachineLearning.
+func (s *UserConfigDto) GetMachineLearning() UserConfigMachineLearningDto {
+	return s.MachineLearning
+}
+
+// GetMap returns the value of Map.
+func (s *UserConfigDto) GetMap() UserConfigMapDto {
+	return s.Map
+}
+
+// GetNotifications returns the value of Notifications.
+func (s *UserConfigDto) GetNotifications() UserConfigNotificationsDto {
+	return s.Notifications
+}
+
+// GetOAuth returns the value of OAuth.
+func (s *UserConfigDto) GetOAuth() UserConfigOAuthDto {
+	return s.OAuth
+}
+
+// GetPasskey returns the value of Passkey.
+func (s *UserConfigDto) GetPasskey() UserConfigPasskeyDto {
+	return s.Passkey
+}
+
+// GetPasswordLogin returns the value of PasswordLogin.
+func (s *UserConfigDto) GetPasswordLogin() UserConfigPasswordLoginDto {
+	return s.PasswordLogin
+}
+
+// GetReverseGeocoding returns the value of ReverseGeocoding.
+func (s *UserConfigDto) GetReverseGeocoding() UserConfigReverseGeocodingDto {
+	return s.ReverseGeocoding
+}
+
+// GetServer returns the value of Server.
+func (s *UserConfigDto) GetServer() UserConfigServerDto {
+	return s.Server
+}
+
+// GetTrash returns the value of Trash.
+func (s *UserConfigDto) GetTrash() UserConfigTrashDto {
+	return s.Trash
+}
+
+// GetUser returns the value of User.
+func (s *UserConfigDto) GetUser() UserConfigUserDto {
+	return s.User
+}
+
+// SetFfmpeg sets the value of Ffmpeg.
+func (s *UserConfigDto) SetFfmpeg(val UserConfigFFmpegDto) {
+	s.Ffmpeg = val
+}
+
+// SetImage sets the value of Image.
+func (s *UserConfigDto) SetImage(val UserConfigImageDto) {
+	s.Image = val
+}
+
+// SetMachineLearning sets the value of MachineLearning.
+func (s *UserConfigDto) SetMachineLearning(val UserConfigMachineLearningDto) {
+	s.MachineLearning = val
+}
+
+// SetMap sets the value of Map.
+func (s *UserConfigDto) SetMap(val UserConfigMapDto) {
+	s.Map = val
+}
+
+// SetNotifications sets the value of Notifications.
+func (s *UserConfigDto) SetNotifications(val UserConfigNotificationsDto) {
+	s.Notifications = val
+}
+
+// SetOAuth sets the value of OAuth.
+func (s *UserConfigDto) SetOAuth(val UserConfigOAuthDto) {
+	s.OAuth = val
+}
+
+// SetPasskey sets the value of Passkey.
+func (s *UserConfigDto) SetPasskey(val UserConfigPasskeyDto) {
+	s.Passkey = val
+}
+
+// SetPasswordLogin sets the value of PasswordLogin.
+func (s *UserConfigDto) SetPasswordLogin(val UserConfigPasswordLoginDto) {
+	s.PasswordLogin = val
+}
+
+// SetReverseGeocoding sets the value of ReverseGeocoding.
+func (s *UserConfigDto) SetReverseGeocoding(val UserConfigReverseGeocodingDto) {
+	s.ReverseGeocoding = val
+}
+
+// SetServer sets the value of Server.
+func (s *UserConfigDto) SetServer(val UserConfigServerDto) {
+	s.Server = val
+}
+
+// SetTrash sets the value of Trash.
+func (s *UserConfigDto) SetTrash(val UserConfigTrashDto) {
+	s.Trash = val
+}
+
+// SetUser sets the value of User.
+func (s *UserConfigDto) SetUser(val UserConfigUserDto) {
+	s.User = val
+}
+
+// Ref: #/components/schemas/UserConfigDuplicateDetectionDto
+type UserConfigDuplicateDetectionDto struct {
+	// Whether the task is enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigDuplicateDetectionDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigDuplicateDetectionDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/UserConfigFFmpegDto
+type UserConfigFFmpegDto struct {
+	Realtime UserConfigFFmpegRealtimeDto `json:"realtime"`
+}
+
+// GetRealtime returns the value of Realtime.
+func (s *UserConfigFFmpegDto) GetRealtime() UserConfigFFmpegRealtimeDto {
+	return s.Realtime
+}
+
+// SetRealtime sets the value of Realtime.
+func (s *UserConfigFFmpegDto) SetRealtime(val UserConfigFFmpegRealtimeDto) {
+	s.Realtime = val
+}
+
+// Ref: #/components/schemas/UserConfigFFmpegRealtimeDto
+type UserConfigFFmpegRealtimeDto struct {
+	// Enable real-time HLS transcoding (alpha).
+	Enabled bool `json:"enabled"`
+	// Resolutions to use for real-time HLS transcoding.
+	Resolutions []HlsVideoResolution `json:"resolutions"`
+	// Video codecs to use for real-time HLS transcoding.
+	VideoCodecs []VideoCodec `json:"videoCodecs"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigFFmpegRealtimeDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetResolutions returns the value of Resolutions.
+func (s *UserConfigFFmpegRealtimeDto) GetResolutions() []HlsVideoResolution {
+	return s.Resolutions
+}
+
+// GetVideoCodecs returns the value of VideoCodecs.
+func (s *UserConfigFFmpegRealtimeDto) GetVideoCodecs() []VideoCodec {
+	return s.VideoCodecs
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigFFmpegRealtimeDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetResolutions sets the value of Resolutions.
+func (s *UserConfigFFmpegRealtimeDto) SetResolutions(val []HlsVideoResolution) {
+	s.Resolutions = val
+}
+
+// SetVideoCodecs sets the value of VideoCodecs.
+func (s *UserConfigFFmpegRealtimeDto) SetVideoCodecs(val []VideoCodec) {
+	s.VideoCodecs = val
+}
+
+// Ref: #/components/schemas/UserConfigFacialRecognitionDto
+type UserConfigFacialRecognitionDto struct {
+	// Whether the task is enabled.
+	Enabled bool `json:"enabled"`
+	// Minimum number of faces required for recognition.
+	MinFaces int `json:"minFaces"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigFacialRecognitionDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetMinFaces returns the value of MinFaces.
+func (s *UserConfigFacialRecognitionDto) GetMinFaces() int {
+	return s.MinFaces
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigFacialRecognitionDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetMinFaces sets the value of MinFaces.
+func (s *UserConfigFacialRecognitionDto) SetMinFaces(val int) {
+	s.MinFaces = val
+}
+
+// Ref: #/components/schemas/UserConfigGeneratedFullsizeImageDto
+type UserConfigGeneratedFullsizeImageDto struct {
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigGeneratedFullsizeImageDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigGeneratedFullsizeImageDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/UserConfigGeneratedImageDto
+type UserConfigGeneratedImageDto struct {
+	// Size.
+	Size int `json:"size"`
+}
+
+// GetSize returns the value of Size.
+func (s *UserConfigGeneratedImageDto) GetSize() int {
+	return s.Size
+}
+
+// SetSize sets the value of Size.
+func (s *UserConfigGeneratedImageDto) SetSize(val int) {
+	s.Size = val
+}
+
+// Ref: #/components/schemas/UserConfigImageDto
+type UserConfigImageDto struct {
+	Fullsize  UserConfigGeneratedFullsizeImageDto `json:"fullsize"`
+	Preview   UserConfigGeneratedImageDto         `json:"preview"`
+	Thumbnail UserConfigGeneratedImageDto         `json:"thumbnail"`
+}
+
+// GetFullsize returns the value of Fullsize.
+func (s *UserConfigImageDto) GetFullsize() UserConfigGeneratedFullsizeImageDto {
+	return s.Fullsize
+}
+
+// GetPreview returns the value of Preview.
+func (s *UserConfigImageDto) GetPreview() UserConfigGeneratedImageDto {
+	return s.Preview
+}
+
+// GetThumbnail returns the value of Thumbnail.
+func (s *UserConfigImageDto) GetThumbnail() UserConfigGeneratedImageDto {
+	return s.Thumbnail
+}
+
+// SetFullsize sets the value of Fullsize.
+func (s *UserConfigImageDto) SetFullsize(val UserConfigGeneratedFullsizeImageDto) {
+	s.Fullsize = val
+}
+
+// SetPreview sets the value of Preview.
+func (s *UserConfigImageDto) SetPreview(val UserConfigGeneratedImageDto) {
+	s.Preview = val
+}
+
+// SetThumbnail sets the value of Thumbnail.
+func (s *UserConfigImageDto) SetThumbnail(val UserConfigGeneratedImageDto) {
+	s.Thumbnail = val
+}
+
+// Ref: #/components/schemas/UserConfigMachineLearningDto
+type UserConfigMachineLearningDto struct {
+	Clip               UserConfigClipDto               `json:"clip"`
+	DuplicateDetection UserConfigDuplicateDetectionDto `json:"duplicateDetection"`
+	// Enabled.
+	Enabled           bool                           `json:"enabled"`
+	FacialRecognition UserConfigFacialRecognitionDto `json:"facialRecognition"`
+	Ocr               UserConfigOcrDto               `json:"ocr"`
+}
+
+// GetClip returns the value of Clip.
+func (s *UserConfigMachineLearningDto) GetClip() UserConfigClipDto {
+	return s.Clip
+}
+
+// GetDuplicateDetection returns the value of DuplicateDetection.
+func (s *UserConfigMachineLearningDto) GetDuplicateDetection() UserConfigDuplicateDetectionDto {
+	return s.DuplicateDetection
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigMachineLearningDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetFacialRecognition returns the value of FacialRecognition.
+func (s *UserConfigMachineLearningDto) GetFacialRecognition() UserConfigFacialRecognitionDto {
+	return s.FacialRecognition
+}
+
+// GetOcr returns the value of Ocr.
+func (s *UserConfigMachineLearningDto) GetOcr() UserConfigOcrDto {
+	return s.Ocr
+}
+
+// SetClip sets the value of Clip.
+func (s *UserConfigMachineLearningDto) SetClip(val UserConfigClipDto) {
+	s.Clip = val
+}
+
+// SetDuplicateDetection sets the value of DuplicateDetection.
+func (s *UserConfigMachineLearningDto) SetDuplicateDetection(val UserConfigDuplicateDetectionDto) {
+	s.DuplicateDetection = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigMachineLearningDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetFacialRecognition sets the value of FacialRecognition.
+func (s *UserConfigMachineLearningDto) SetFacialRecognition(val UserConfigFacialRecognitionDto) {
+	s.FacialRecognition = val
+}
+
+// SetOcr sets the value of Ocr.
+func (s *UserConfigMachineLearningDto) SetOcr(val UserConfigOcrDto) {
+	s.Ocr = val
+}
+
+// Ref: #/components/schemas/UserConfigMapDto
+type UserConfigMapDto struct {
+	// Dark map style URL.
+	DarkStyle url.URL `json:"darkStyle"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+	// Light map style URL.
+	LightStyle url.URL `json:"lightStyle"`
+}
+
+// GetDarkStyle returns the value of DarkStyle.
+func (s *UserConfigMapDto) GetDarkStyle() url.URL {
+	return s.DarkStyle
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigMapDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// GetLightStyle returns the value of LightStyle.
+func (s *UserConfigMapDto) GetLightStyle() url.URL {
+	return s.LightStyle
+}
+
+// SetDarkStyle sets the value of DarkStyle.
+func (s *UserConfigMapDto) SetDarkStyle(val url.URL) {
+	s.DarkStyle = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigMapDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// SetLightStyle sets the value of LightStyle.
+func (s *UserConfigMapDto) SetLightStyle(val url.URL) {
+	s.LightStyle = val
+}
+
+// Ref: #/components/schemas/UserConfigNotificationsDto
+type UserConfigNotificationsDto struct {
+	Apprise UserConfigAppriseDto `json:"apprise"`
+	SMTP    UserConfigSmtpDto    `json:"smtp"`
+}
+
+// GetApprise returns the value of Apprise.
+func (s *UserConfigNotificationsDto) GetApprise() UserConfigAppriseDto {
+	return s.Apprise
+}
+
+// GetSMTP returns the value of SMTP.
+func (s *UserConfigNotificationsDto) GetSMTP() UserConfigSmtpDto {
+	return s.SMTP
+}
+
+// SetApprise sets the value of Apprise.
+func (s *UserConfigNotificationsDto) SetApprise(val UserConfigAppriseDto) {
+	s.Apprise = val
+}
+
+// SetSMTP sets the value of SMTP.
+func (s *UserConfigNotificationsDto) SetSMTP(val UserConfigSmtpDto) {
+	s.SMTP = val
+}
+
+// Ref: #/components/schemas/UserConfigOAuthDto
+type UserConfigOAuthDto struct {
+	// Account management URL.
+	AccountManagementUrl OptString `json:"accountManagementUrl"`
+	// Auto launch.
+	AutoLaunch bool `json:"autoLaunch"`
+	// Button text.
+	ButtonText string `json:"buttonText"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetAccountManagementUrl returns the value of AccountManagementUrl.
+func (s *UserConfigOAuthDto) GetAccountManagementUrl() OptString {
+	return s.AccountManagementUrl
+}
+
+// GetAutoLaunch returns the value of AutoLaunch.
+func (s *UserConfigOAuthDto) GetAutoLaunch() bool {
+	return s.AutoLaunch
+}
+
+// GetButtonText returns the value of ButtonText.
+func (s *UserConfigOAuthDto) GetButtonText() string {
+	return s.ButtonText
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigOAuthDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetAccountManagementUrl sets the value of AccountManagementUrl.
+func (s *UserConfigOAuthDto) SetAccountManagementUrl(val OptString) {
+	s.AccountManagementUrl = val
+}
+
+// SetAutoLaunch sets the value of AutoLaunch.
+func (s *UserConfigOAuthDto) SetAutoLaunch(val bool) {
+	s.AutoLaunch = val
+}
+
+// SetButtonText sets the value of ButtonText.
+func (s *UserConfigOAuthDto) SetButtonText(val string) {
+	s.ButtonText = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigOAuthDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/UserConfigOcrDto
+type UserConfigOcrDto struct {
+	// Whether the task is enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigOcrDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigOcrDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/UserConfigPasskeyDto
+type UserConfigPasskeyDto struct {
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigPasskeyDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigPasskeyDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/UserConfigPasswordLoginDto
+type UserConfigPasswordLoginDto struct {
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigPasswordLoginDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigPasswordLoginDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/UserConfigReverseGeocodingDto
+type UserConfigReverseGeocodingDto struct {
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigReverseGeocodingDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigReverseGeocodingDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/UserConfigServerDto
+type UserConfigServerDto struct {
+	// External domain.
+	ExternalDomain string `json:"externalDomain"`
+	// Login page message.
+	LoginPageMessage string `json:"loginPageMessage"`
+	// Public users.
+	PublicUsers bool `json:"publicUsers"`
+}
+
+// GetExternalDomain returns the value of ExternalDomain.
+func (s *UserConfigServerDto) GetExternalDomain() string {
+	return s.ExternalDomain
+}
+
+// GetLoginPageMessage returns the value of LoginPageMessage.
+func (s *UserConfigServerDto) GetLoginPageMessage() string {
+	return s.LoginPageMessage
+}
+
+// GetPublicUsers returns the value of PublicUsers.
+func (s *UserConfigServerDto) GetPublicUsers() bool {
+	return s.PublicUsers
+}
+
+// SetExternalDomain sets the value of ExternalDomain.
+func (s *UserConfigServerDto) SetExternalDomain(val string) {
+	s.ExternalDomain = val
+}
+
+// SetLoginPageMessage sets the value of LoginPageMessage.
+func (s *UserConfigServerDto) SetLoginPageMessage(val string) {
+	s.LoginPageMessage = val
+}
+
+// SetPublicUsers sets the value of PublicUsers.
+func (s *UserConfigServerDto) SetPublicUsers(val bool) {
+	s.PublicUsers = val
+}
+
+// Ref: #/components/schemas/UserConfigSmtpDto
+type UserConfigSmtpDto struct {
+	// Whether SMTP email notifications are enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigSmtpDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigSmtpDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/UserConfigTrashDto
+type UserConfigTrashDto struct {
+	// Days.
+	Days int `json:"days"`
+	// Enabled.
+	Enabled bool `json:"enabled"`
+}
+
+// GetDays returns the value of Days.
+func (s *UserConfigTrashDto) GetDays() int {
+	return s.Days
+}
+
+// GetEnabled returns the value of Enabled.
+func (s *UserConfigTrashDto) GetEnabled() bool {
+	return s.Enabled
+}
+
+// SetDays sets the value of Days.
+func (s *UserConfigTrashDto) SetDays(val int) {
+	s.Days = val
+}
+
+// SetEnabled sets the value of Enabled.
+func (s *UserConfigTrashDto) SetEnabled(val bool) {
+	s.Enabled = val
+}
+
+// Ref: #/components/schemas/UserConfigUserDto
+type UserConfigUserDto struct {
+	// Delete delay.
+	DeleteDelay int `json:"deleteDelay"`
+}
+
+// GetDeleteDelay returns the value of DeleteDelay.
+func (s *UserConfigUserDto) GetDeleteDelay() int {
+	return s.DeleteDelay
+}
+
+// SetDeleteDelay sets the value of DeleteDelay.
+func (s *UserConfigUserDto) SetDeleteDelay(val int) {
+	s.DeleteDelay = val
+}
+
 // Ref: #/components/schemas/UserLicense
 type UserLicense struct {
 	// Activation date.
@@ -23188,23 +29337,29 @@ func (*UserLicense) getServerLicenseRes() {}
 
 // Ref: #/components/schemas/UserPreferencesResponseDto
 type UserPreferencesResponseDto struct {
-	Albums             AlbumsResponse             `json:"albums"`
-	Cast               CastResponse               `json:"cast"`
-	Download           DownloadResponse           `json:"download"`
-	EmailNotifications EmailNotificationsResponse `json:"emailNotifications"`
-	Folders            FoldersResponse            `json:"folders"`
-	Memories           MemoriesResponse           `json:"memories"`
-	People             PeopleResponse             `json:"people"`
-	Purchase           PurchaseResponse           `json:"purchase"`
-	Ratings            RatingsResponse            `json:"ratings"`
-	RecentlyAdded      RecentlyAddedResponse      `json:"recentlyAdded"`
-	SharedLinks        SharedLinksResponse        `json:"sharedLinks"`
-	Tags               TagsResponse               `json:"tags"`
+	Albums               AlbumsResponse               `json:"albums"`
+	AppriseNotifications AppriseNotificationsResponse `json:"appriseNotifications"`
+	Cast                 CastResponse                 `json:"cast"`
+	Download             DownloadResponse             `json:"download"`
+	EmailNotifications   EmailNotificationsResponse   `json:"emailNotifications"`
+	Folders              FoldersResponse              `json:"folders"`
+	Memories             MemoriesResponse             `json:"memories"`
+	People               PeopleResponse               `json:"people"`
+	Purchase             PurchaseResponse             `json:"purchase"`
+	Ratings              RatingsResponse              `json:"ratings"`
+	RecentlyAdded        RecentlyAddedResponse        `json:"recentlyAdded"`
+	SharedLinks          SharedLinksResponse          `json:"sharedLinks"`
+	Tags                 TagsResponse                 `json:"tags"`
 }
 
 // GetAlbums returns the value of Albums.
 func (s *UserPreferencesResponseDto) GetAlbums() AlbumsResponse {
 	return s.Albums
+}
+
+// GetAppriseNotifications returns the value of AppriseNotifications.
+func (s *UserPreferencesResponseDto) GetAppriseNotifications() AppriseNotificationsResponse {
+	return s.AppriseNotifications
 }
 
 // GetCast returns the value of Cast.
@@ -23267,6 +29422,11 @@ func (s *UserPreferencesResponseDto) SetAlbums(val AlbumsResponse) {
 	s.Albums = val
 }
 
+// SetAppriseNotifications sets the value of AppriseNotifications.
+func (s *UserPreferencesResponseDto) SetAppriseNotifications(val AppriseNotificationsResponse) {
+	s.AppriseNotifications = val
+}
+
 // SetCast sets the value of Cast.
 func (s *UserPreferencesResponseDto) SetCast(val CastResponse) {
 	s.Cast = val
@@ -23324,24 +29484,30 @@ func (s *UserPreferencesResponseDto) SetTags(val TagsResponse) {
 
 // Ref: #/components/schemas/UserPreferencesUpdateDto
 type UserPreferencesUpdateDto struct {
-	Albums             OptAlbumsUpdate             `json:"albums"`
-	Avatar             OptAvatarUpdate             `json:"avatar"`
-	Cast               OptCastUpdate               `json:"cast"`
-	Download           OptDownloadUpdate           `json:"download"`
-	EmailNotifications OptEmailNotificationsUpdate `json:"emailNotifications"`
-	Folders            OptFoldersUpdate            `json:"folders"`
-	Memories           OptMemoriesUpdate           `json:"memories"`
-	People             OptPeopleUpdate             `json:"people"`
-	Purchase           OptPurchaseUpdate           `json:"purchase"`
-	Ratings            OptRatingsUpdate            `json:"ratings"`
-	RecentlyAdded      OptRecentlyAddedUpdate      `json:"recentlyAdded"`
-	SharedLinks        OptSharedLinksUpdate        `json:"sharedLinks"`
-	Tags               OptTagsUpdate               `json:"tags"`
+	Albums               OptAlbumsUpdate               `json:"albums"`
+	AppriseNotifications OptAppriseNotificationsUpdate `json:"appriseNotifications"`
+	Avatar               OptAvatarUpdate               `json:"avatar"`
+	Cast                 OptCastUpdate                 `json:"cast"`
+	Download             OptDownloadUpdate             `json:"download"`
+	EmailNotifications   OptEmailNotificationsUpdate   `json:"emailNotifications"`
+	Folders              OptFoldersUpdate              `json:"folders"`
+	Memories             OptMemoriesUpdate             `json:"memories"`
+	People               OptPeopleUpdate               `json:"people"`
+	Purchase             OptPurchaseUpdate             `json:"purchase"`
+	Ratings              OptRatingsUpdate              `json:"ratings"`
+	RecentlyAdded        OptRecentlyAddedUpdate        `json:"recentlyAdded"`
+	SharedLinks          OptSharedLinksUpdate          `json:"sharedLinks"`
+	Tags                 OptTagsUpdate                 `json:"tags"`
 }
 
 // GetAlbums returns the value of Albums.
 func (s *UserPreferencesUpdateDto) GetAlbums() OptAlbumsUpdate {
 	return s.Albums
+}
+
+// GetAppriseNotifications returns the value of AppriseNotifications.
+func (s *UserPreferencesUpdateDto) GetAppriseNotifications() OptAppriseNotificationsUpdate {
+	return s.AppriseNotifications
 }
 
 // GetAvatar returns the value of Avatar.
@@ -23407,6 +29573,11 @@ func (s *UserPreferencesUpdateDto) GetTags() OptTagsUpdate {
 // SetAlbums sets the value of Albums.
 func (s *UserPreferencesUpdateDto) SetAlbums(val OptAlbumsUpdate) {
 	s.Albums = val
+}
+
+// SetAppriseNotifications sets the value of AppriseNotifications.
+func (s *UserPreferencesUpdateDto) SetAppriseNotifications(val OptAppriseNotificationsUpdate) {
+	s.AppriseNotifications = val
 }
 
 // SetAvatar sets the value of Avatar.
@@ -23477,11 +29648,11 @@ type UserResponseDto struct {
 	// User ID.
 	ID uuid.UUID `json:"id"`
 	// User name.
-	Name string `json:"name"`
+	Name NilString `json:"name"`
 	// Profile change date.
 	ProfileChangedAt time.Time `json:"profileChangedAt"`
 	// Profile image path.
-	ProfileImagePath string `json:"profileImagePath"`
+	ProfileImagePath NilString `json:"profileImagePath"`
 }
 
 // GetAvatarColor returns the value of AvatarColor.
@@ -23500,7 +29671,7 @@ func (s *UserResponseDto) GetID() uuid.UUID {
 }
 
 // GetName returns the value of Name.
-func (s *UserResponseDto) GetName() string {
+func (s *UserResponseDto) GetName() NilString {
 	return s.Name
 }
 
@@ -23510,7 +29681,7 @@ func (s *UserResponseDto) GetProfileChangedAt() time.Time {
 }
 
 // GetProfileImagePath returns the value of ProfileImagePath.
-func (s *UserResponseDto) GetProfileImagePath() string {
+func (s *UserResponseDto) GetProfileImagePath() NilString {
 	return s.ProfileImagePath
 }
 
@@ -23530,7 +29701,7 @@ func (s *UserResponseDto) SetID(val uuid.UUID) {
 }
 
 // SetName sets the value of Name.
-func (s *UserResponseDto) SetName(val string) {
+func (s *UserResponseDto) SetName(val NilString) {
 	s.Name = val
 }
 
@@ -23540,7 +29711,7 @@ func (s *UserResponseDto) SetProfileChangedAt(val time.Time) {
 }
 
 // SetProfileImagePath sets the value of ProfileImagePath.
-func (s *UserResponseDto) SetProfileImagePath(val string) {
+func (s *UserResponseDto) SetProfileImagePath(val NilString) {
 	s.ProfileImagePath = val
 }
 
@@ -23600,11 +29771,7 @@ type UserUpdateMeDto struct {
 	// User email.
 	Email OptString `json:"email"`
 	// User name.
-	Name OptString `json:"name"`
-	// User password (deprecated, use change password endpoint).
-	//
-	// Deprecated: schema marks this property as deprecated.
-	Password OptString `json:"password"`
+	Name OptNilString `json:"name"`
 }
 
 // GetAvatarColor returns the value of AvatarColor.
@@ -23618,13 +29785,8 @@ func (s *UserUpdateMeDto) GetEmail() OptString {
 }
 
 // GetName returns the value of Name.
-func (s *UserUpdateMeDto) GetName() OptString {
+func (s *UserUpdateMeDto) GetName() OptNilString {
 	return s.Name
-}
-
-// GetPassword returns the value of Password.
-func (s *UserUpdateMeDto) GetPassword() OptString {
-	return s.Password
 }
 
 // SetAvatarColor sets the value of AvatarColor.
@@ -23638,13 +29800,8 @@ func (s *UserUpdateMeDto) SetEmail(val OptString) {
 }
 
 // SetName sets the value of Name.
-func (s *UserUpdateMeDto) SetName(val OptString) {
+func (s *UserUpdateMeDto) SetName(val OptNilString) {
 	s.Name = val
-}
-
-// SetPassword sets the value of Password.
-func (s *UserUpdateMeDto) SetPassword(val OptString) {
-	s.Password = val
 }
 
 // Ref: #/components/schemas/ValidateAccessTokenResponseDto
@@ -24323,7 +30480,6 @@ func (s *WorkflowShareStepDto) SetMethod(val string) {
 	s.Method = val
 }
 
-// Step configuration.
 type WorkflowShareStepDtoConfig map[string]jx.Raw
 
 func (s *WorkflowShareStepDtoConfig) init() WorkflowShareStepDtoConfig {
@@ -24375,7 +30531,6 @@ func (s *WorkflowStepDto) SetMethod(val string) {
 	s.Method = val
 }
 
-// Step configuration.
 type WorkflowStepDtoConfig map[string]jx.Raw
 
 func (s *WorkflowStepDtoConfig) init() WorkflowStepDtoConfig {
@@ -24394,6 +30549,7 @@ type WorkflowTrigger string
 const (
 	WorkflowTriggerAssetCreate             WorkflowTrigger = "AssetCreate"
 	WorkflowTriggerAssetMetadataExtraction WorkflowTrigger = "AssetMetadataExtraction"
+	WorkflowTriggerAssetOcrExtraction      WorkflowTrigger = "AssetOcrExtraction"
 	WorkflowTriggerAssetTagged             WorkflowTrigger = "AssetTagged"
 )
 
@@ -24402,6 +30558,7 @@ func (WorkflowTrigger) AllValues() []WorkflowTrigger {
 	return []WorkflowTrigger{
 		WorkflowTriggerAssetCreate,
 		WorkflowTriggerAssetMetadataExtraction,
+		WorkflowTriggerAssetOcrExtraction,
 		WorkflowTriggerAssetTagged,
 	}
 }
@@ -24412,6 +30569,8 @@ func (s WorkflowTrigger) MarshalText() ([]byte, error) {
 	case WorkflowTriggerAssetCreate:
 		return []byte(s), nil
 	case WorkflowTriggerAssetMetadataExtraction:
+		return []byte(s), nil
+	case WorkflowTriggerAssetOcrExtraction:
 		return []byte(s), nil
 	case WorkflowTriggerAssetTagged:
 		return []byte(s), nil
@@ -24428,6 +30587,9 @@ func (s *WorkflowTrigger) UnmarshalText(data []byte) error {
 		return nil
 	case WorkflowTriggerAssetMetadataExtraction:
 		*s = WorkflowTriggerAssetMetadataExtraction
+		return nil
+	case WorkflowTriggerAssetOcrExtraction:
+		*s = WorkflowTriggerAssetOcrExtraction
 		return nil
 	case WorkflowTriggerAssetTagged:
 		*s = WorkflowTriggerAssetTagged

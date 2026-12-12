@@ -29,6 +29,12 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// AcceptClusterGroupRequest invokes acceptClusterGroupRequest operation.
+	//
+	// Join the cluster group the request was created for.
+	//
+	// POST /cluster-groups/requests/{id}/accept
+	AcceptClusterGroupRequest(ctx context.Context, params AcceptClusterGroupRequestParams) error
 	// AddAssetsToAlbum invokes addAssetsToAlbum operation.
 	//
 	// Add multiple assets to a specific album by its ID.
@@ -66,6 +72,12 @@ type Invoker interface {
 	//
 	// PUT /tags/assets
 	BulkTagAssets(ctx context.Context, request *TagBulkAssetsDto) (*TagBulkAssetsResponseDto, error)
+	// BulkUntagAssets invokes bulkUntagAssets operation.
+	//
+	// Remove multiple tags from multiple assets in a single request.
+	//
+	// DELETE /tags/assets
+	BulkUntagAssets(ctx context.Context, request *TagBulkAssetsDto) (*TagBulkAssetsResponseDto, error)
 	// ChangePassword invokes changePassword operation.
 	//
 	// Change the password of the current user.
@@ -84,6 +96,12 @@ type Invoker interface {
 	//
 	// POST /assets/bulk-upload-check
 	CheckBulkUpload(ctx context.Context, request *AssetBulkUploadCheckDto) (*AssetBulkUploadCheckResponseDto, error)
+	// ClusterGroupRegeneratePeople invokes clusterGroupRegeneratePeople operation.
+	//
+	// Forcefully re-run facial recognition for all faces of users in this group.
+	//
+	// POST /cluster-groups/{id}/regenerate-people
+	ClusterGroupRegeneratePeople(ctx context.Context, params ClusterGroupRegeneratePeopleParams) error
 	// CopyAsset invokes copyAsset operation.
 	//
 	// Copy asset information like albums, tags, etc. from one asset to another.
@@ -108,6 +126,18 @@ type Invoker interface {
 	//
 	// POST /api-keys
 	CreateApiKey(ctx context.Context, request *ApiKeyCreateDto) (*ApiKeyCreateResponseDto, error)
+	// CreateAuthCode invokes createAuthCode operation.
+	//
+	// Create a one-time code that the mobile app exchanges for a session.
+	//
+	// POST /auth/code
+	CreateAuthCode(ctx context.Context, request *AuthCodeCreateDto) (*AuthCodeResponseDto, error)
+	// CreateClusterGroupRequest invokes createClusterGroupRequest operation.
+	//
+	// Ask another user to join the cluster group of the current user.
+	//
+	// PUT /cluster-groups/{id}/requests
+	CreateClusterGroupRequest(ctx context.Context, request *ClusterGroupRequestCreateDto, params CreateClusterGroupRequestParams) (*ClusterGroupRequestResponseDto, error)
 	// CreateFace invokes createFace operation.
 	//
 	// Create a new face that has not been discovered by facial recognition. The content of the bounding
@@ -147,14 +177,6 @@ type Invoker interface {
 	//
 	// POST /partners
 	CreatePartner(ctx context.Context, request *PartnerCreateDto) (*PartnerResponseDto, error)
-	// CreatePartnerDeprecated invokes createPartnerDeprecated operation.
-	//
-	// Create a new partner to share assets with.
-	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// POST /partners/{id}
-	CreatePartnerDeprecated(ctx context.Context, params CreatePartnerDeprecatedParams) (*PartnerResponseDto, error)
 	// CreatePerson invokes createPerson operation.
 	//
 	// Create a new person that can have multiple faces assigned to them.
@@ -230,6 +252,12 @@ type Invoker interface {
 	//
 	// DELETE /api-keys/{id}
 	DeleteApiKey(ctx context.Context, params DeleteApiKeyParams) error
+	// DeleteAssetFile invokes deleteAssetFile operation.
+	//
+	// Delete a file and remove it from the database.
+	//
+	// DELETE /asset-files/{id}
+	DeleteAssetFile(ctx context.Context, params DeleteAssetFileParams) error
 	// DeleteAssetMetadata invokes deleteAssetMetadata operation.
 	//
 	// Delete a specific metadata key-value pair associated with the specified asset.
@@ -248,6 +276,12 @@ type Invoker interface {
 	//
 	// DELETE /assets/metadata
 	DeleteBulkAssetMetadata(ctx context.Context, request *AssetMetadataBulkDeleteDto) error
+	// DeleteClusterGroupRequest invokes deleteClusterGroupRequest operation.
+	//
+	// Delete a pending request to join a cluster group.
+	//
+	// DELETE /cluster-groups/requests/{id}
+	DeleteClusterGroupRequest(ctx context.Context, params DeleteClusterGroupRequestParams) error
 	// DeleteDatabaseBackup invokes deleteDatabaseBackup operation.
 	//
 	// Delete a backup by its filename.
@@ -302,18 +336,24 @@ type Invoker interface {
 	//
 	// DELETE /notifications
 	DeleteNotifications(ctx context.Context, request *NotificationDeleteAllDto) error
+	// DeletePasskey invokes deletePasskey operation.
+	//
+	// Delete a passkey by its ID. The current user must own this passkey.
+	//
+	// DELETE /passkeys/{id}
+	DeletePasskey(ctx context.Context, params DeletePasskeyParams) error
 	// DeletePeople invokes deletePeople operation.
 	//
 	// Bulk delete a list of people at once.
 	//
 	// DELETE /people
-	DeletePeople(ctx context.Context, request *BulkIdsDto) error
+	DeletePeople(ctx context.Context, request *PeopleDeleteDto) error
 	// DeletePerson invokes deletePerson operation.
 	//
 	// Delete an individual person.
 	//
 	// DELETE /people/{id}
-	DeletePerson(ctx context.Context, params DeletePersonParams) error
+	DeletePerson(ctx context.Context, request *PersonDeleteDto, params DeletePersonParams) error
 	// DeleteProfileImage invokes deleteProfileImage operation.
 	//
 	// Delete the profile image of the current user.
@@ -399,6 +439,12 @@ type Invoker interface {
 	//
 	// GET /assets/{id}/original
 	DownloadAsset(ctx context.Context, params DownloadAssetParams) (DownloadAssetOK, error)
+	// DownloadAssetFile invokes downloadAssetFile operation.
+	//
+	// Serve the contents of a specific asset file.
+	//
+	// GET /asset-files/{id}/download
+	DownloadAssetFile(ctx context.Context, params DownloadAssetFileParams) (DownloadAssetFileOK, error)
 	// DownloadDatabaseBackup invokes downloadDatabaseBackup operation.
 	//
 	// Downloads the database backup file.
@@ -423,12 +469,30 @@ type Invoker interface {
 	//
 	// DELETE /assets/{id}/video/stream/{sessionId}
 	EndSession(ctx context.Context, params EndSessionParams) error
+	// ExchangeAuthCode invokes exchangeAuthCode operation.
+	//
+	// Exchange a one-time code and its code verifier for a session.
+	//
+	// POST /auth/exchange
+	ExchangeAuthCode(ctx context.Context, request *AuthCodeExchangeDto) (*LoginResponseDto, error)
+	// FinishAuthentication invokes finishAuthentication operation.
+	//
+	// Verify the response from the authenticator and receive a session token.
+	//
+	// POST /passkeys/authentication/finish
+	FinishAuthentication(ctx context.Context, request *PasskeyAuthenticationFinishDto) (*LoginResponseDto, error)
 	// FinishOAuth invokes finishOAuth operation.
 	//
 	// Complete the OAuth authorization process by exchanging the authorization code for a session token.
 	//
 	// POST /oauth/callback
 	FinishOAuth(ctx context.Context, request *OAuthCallbackDto) (*LoginResponseDto, error)
+	// FinishRegistration invokes finishRegistration operation.
+	//
+	// Verify the response from the authenticator and save the new passkey for the current user.
+	//
+	// POST /passkeys/registration/finish
+	FinishRegistration(ctx context.Context, request *PasskeyRegistrationFinishDto) (*PasskeyResponseDto, error)
 	// GetAboutInfo invokes getAboutInfo operation.
 	//
 	// Retrieve a list of information about the server.
@@ -448,12 +512,37 @@ type Invoker interface {
 	//
 	// GET /activities/statistics
 	GetActivityStatistics(ctx context.Context, params GetActivityStatisticsParams) (*ActivityStatisticsResponseDto, error)
+	// GetAdminConfig invokes getAdminConfig operation.
+	//
+	// Retrieve admin configuration.
+	//
+	// GET /admin/config
+	GetAdminConfig(ctx context.Context) (*AdminConfigDto, error)
+	// GetAdminConfigDefaults invokes getAdminConfigDefaults operation.
+	//
+	// Retrieve the default value of every system configuration property.
+	//
+	// GET /admin/config/defaults
+	GetAdminConfigDefaults(ctx context.Context) (*AdminConfigDto, error)
+	// GetAdminConfigFields invokes getAdminConfigFields operation.
+	//
+	// Retrieve, for every configuration property, the effective value, every source that sets it (default,
+	// database, config file, or environment variable), and whether it can be changed.
+	//
+	// GET /admin/config/fields
+	GetAdminConfigFields(ctx context.Context) ([]AdminConfigFieldDto, error)
 	// GetAdminOnboarding invokes getAdminOnboarding operation.
 	//
 	// Retrieve the current admin onboarding status.
 	//
 	// GET /system-metadata/admin-onboarding
 	GetAdminOnboarding(ctx context.Context) (*AdminOnboardingUpdateDto, error)
+	// GetAdminStorageTemplateOptions invokes getAdminStorageTemplateOptions operation.
+	//
+	// Retrieve the storage template variables and the preset templates, each with an example path.
+	//
+	// GET /admin/config/storage-template
+	GetAdminStorageTemplateOptions(ctx context.Context) (*StorageTemplateOptionsResponseDto, error)
 	// GetAlbumInfo invokes getAlbumInfo operation.
 	//
 	// Retrieve information about a specific album by its ID.
@@ -520,12 +609,24 @@ type Invoker interface {
 	//
 	// GET /server/apk-links
 	GetApkLinks(ctx context.Context) (*ServerApkLinksDto, error)
+	// GetAppriseTags invokes getAppriseTags operation.
+	//
+	// Retrieve the tags in the Apprise configuration set by the administrator.
+	//
+	// GET /notifications/apprise/tags
+	GetAppriseTags(ctx context.Context) (*AppriseTagsResponseDto, error)
 	// GetAssetDuplicates invokes getAssetDuplicates operation.
 	//
 	// Retrieve a list of duplicate assets available to the authenticated user.
 	//
 	// GET /duplicates
 	GetAssetDuplicates(ctx context.Context) ([]DuplicateResponseDto, error)
+	// GetAssetFile invokes getAssetFile operation.
+	//
+	// Returns metadata about a specific asset file.
+	//
+	// GET /asset-files/{id}
+	GetAssetFile(ctx context.Context, params GetAssetFileParams) (*AssetFileResponseDto, error)
 	// GetAssetInfo invokes getAssetInfo operation.
 	//
 	// Retrieve detailed information about a specific asset.
@@ -576,18 +677,40 @@ type Invoker interface {
 	//
 	// GET /auth/status
 	GetAuthStatus(ctx context.Context) (*AuthStatusResponseDto, error)
+	// GetClusterGroupRequests invokes getClusterGroupRequests operation.
+	//
+	// Retrieve the pending requests for the current user to join a cluster group.
+	//
+	// GET /cluster-groups/requests
+	GetClusterGroupRequests(ctx context.Context) ([]ClusterGroupRequestResponseDto, error)
+	// GetClusterGroupRequestsForGroup invokes getClusterGroupRequestsForGroup operation.
+	//
+	// Retrieve the pending requests for other users to join the cluster group.
+	//
+	// GET /cluster-groups/{id}/requests
+	GetClusterGroupRequestsForGroup(ctx context.Context, params GetClusterGroupRequestsForGroupParams) ([]ClusterGroupRequestResponseDto, error)
+	// GetClusterGroupUsers invokes getClusterGroupUsers operation.
+	//
+	// Retrieve the users that are a member of the cluster group.
+	//
+	// GET /cluster-groups/{id}/users
+	GetClusterGroupUsers(ctx context.Context, params GetClusterGroupUsersParams) ([]UserResponseDto, error)
 	// GetConfig invokes getConfig operation.
 	//
 	// Retrieve the current system configuration.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// GET /system-config
-	GetConfig(ctx context.Context) (*SystemConfigDto, error)
+	GetConfig(ctx context.Context) (*AdminConfigDto, error)
 	// GetConfigDefaults invokes getConfigDefaults operation.
 	//
 	// Retrieve the default values for the system configuration.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// GET /system-config/defaults
-	GetConfigDefaults(ctx context.Context) (*SystemConfigDto, error)
+	GetConfigDefaults(ctx context.Context) (*AdminConfigDto, error)
 	// GetDownloadInfo invokes getDownloadInfo operation.
 	//
 	// Retrieve information about how to request a download for the specified assets or album. The response
@@ -714,6 +837,8 @@ type Invoker interface {
 	//
 	// Retrieve a preview of the provided email template.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// POST /admin/notifications/templates/{name}
 	GetNotificationTemplateAdmin(ctx context.Context, request *TemplateDto, params GetNotificationTemplateAdminParams) (*TemplateResponseDto, error)
 	// GetNotifications invokes getNotifications operation.
@@ -728,6 +853,12 @@ type Invoker interface {
 	//
 	// GET /partners
 	GetPartners(ctx context.Context, params GetPartnersParams) ([]PartnerResponseDto, error)
+	// GetPasskey invokes getPasskey operation.
+	//
+	// Retrieve a passkey by its ID. The current user must own this passkey.
+	//
+	// GET /passkeys/{id}
+	GetPasskey(ctx context.Context, params GetPasskeyParams) (*PasskeyResponseDto, error)
 	// GetPerson invokes getPerson operation.
 	//
 	// Retrieve a person by id.
@@ -758,6 +889,18 @@ type Invoker interface {
 	//
 	// GET /users/{id}/profile-image
 	GetProfileImage(ctx context.Context, params GetProfileImageParams) (GetProfileImageOK, error)
+	// GetPublicConfig invokes getPublicConfig operation.
+	//
+	// Retrieve the system configuration properties that are visible to everyone.
+	//
+	// GET /public/config
+	GetPublicConfig(ctx context.Context) (*PublicConfigDto, error)
+	// GetPublicConfigDefaults invokes getPublicConfigDefaults operation.
+	//
+	// Retrieve the default value of the configuration properties that are visible to everyone.
+	//
+	// GET /public/config/defaults
+	GetPublicConfigDefaults(ctx context.Context) (*PublicConfigDto, error)
 	// GetQueue invokes getQueue operation.
 	//
 	// Retrieves a specific queue by its name.
@@ -807,11 +950,15 @@ type Invoker interface {
 	//
 	// Retrieve the current server configuration.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// GET /server/config
 	GetServerConfig(ctx context.Context) (*ServerConfigDto, error)
 	// GetServerFeatures invokes getServerFeatures operation.
 	//
 	// Retrieve available features supported by this server.
+	//
+	// Deprecated: schema marks this operation as deprecated.
 	//
 	// GET /server/features
 	GetServerFeatures(ctx context.Context) (*ServerFeaturesDto, error)
@@ -860,6 +1007,8 @@ type Invoker interface {
 	// GetStorageTemplateOptions invokes getStorageTemplateOptions operation.
 	//
 	// Retrieve exemplary storage template options.
+	//
+	// Deprecated: schema marks this operation as deprecated.
 	//
 	// GET /system-config/storage-template-options
 	GetStorageTemplateOptions(ctx context.Context) (*SystemConfigTemplateStorageOptionDto, error)
@@ -924,6 +1073,18 @@ type Invoker interface {
 	//
 	// GET /admin/users/{id}/calendar-heatmap
 	GetUserCalendarHeatmapAdmin(ctx context.Context, params GetUserCalendarHeatmapAdminParams) (*CalendarHeatmapResponseDto, error)
+	// GetUserConfig invokes getUserConfig operation.
+	//
+	// Retrieve the system configuration properties that are visible to logged in users.
+	//
+	// GET /config
+	GetUserConfig(ctx context.Context) (*UserConfigDto, error)
+	// GetUserConfigDefaults invokes getUserConfigDefaults operation.
+	//
+	// Retrieve the default value of the configuration properties that are visible to logged in users.
+	//
+	// GET /config/defaults
+	GetUserConfigDefaults(ctx context.Context) (*UserConfigDto, error)
 	// GetUserLicense invokes getUserLicense operation.
 	//
 	// Retrieve information about whether the current user has a registered product key.
@@ -954,6 +1115,12 @@ type Invoker interface {
 	//
 	// GET /admin/users/{id}/statistics
 	GetUserStatisticsAdmin(ctx context.Context, params GetUserStatisticsAdminParams) (*AssetStatsResponseDto, error)
+	// GetUsersForPeople invokes getUsersForPeople operation.
+	//
+	// Retrieve a list of users and the people to which they have been given access.
+	//
+	// GET /people/users
+	GetUsersForPeople(ctx context.Context, params GetUsersForPeopleParams) (PersonUsersResponseDto, error)
 	// GetVersionCheck invokes getVersionCheck operation.
 	//
 	// Retrieve information about the last time the version check ran.
@@ -996,6 +1163,12 @@ type Invoker interface {
 	//
 	// GET /workflows/triggers
 	GetWorkflowTriggers(ctx context.Context) ([]WorkflowTriggerResponseDto, error)
+	// LeaveClusterGroup invokes leaveClusterGroup operation.
+	//
+	// Move the current user into a new cluster group of their own.
+	//
+	// POST /cluster-groups/{id}/leave
+	LeaveClusterGroup(ctx context.Context, params LeaveClusterGroupParams) error
 	// LinkOAuthAccount invokes linkOAuthAccount operation.
 	//
 	// Link an OAuth account to the authenticated user.
@@ -1051,12 +1224,23 @@ type Invoker interface {
 	//
 	// GET /memories/statistics
 	MemoriesStatistics(ctx context.Context, params MemoriesStatisticsParams) (*MemoryStatisticsResponseDto, error)
-	// MergePerson invokes mergePerson operation.
+	// MergePeople invokes mergePeople operation.
+	//
+	// Merge an ordered list of people together into a single person. The final name and birth date are
+	// always the first defined value, following the order. Also automatically merges people for other
+	// users in the cluster group, skipping people that would result in overriding a previously set name or
+	// birth date.
+	//
+	// POST /people/merge
+	MergePeople(ctx context.Context, request *MergePersonDto) ([]BulkIdResponseDto, error)
+	// MergePersonLegacy invokes mergePersonLegacy operation.
 	//
 	// Merge a list of people into the person specified in the path parameter.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// POST /people/{id}/merge
-	MergePerson(ctx context.Context, request *MergePersonDto, params MergePersonParams) ([]BulkIdResponseDto, error)
+	MergePersonLegacy(ctx context.Context, request *MergePersonDto, params MergePersonLegacyParams) ([]BulkIdResponseDto, error)
 	// PingServer invokes pingServer operation.
 	//
 	// Pong.
@@ -1069,6 +1253,24 @@ type Invoker interface {
 	//
 	// GET /assets/{id}/video/playback
 	PlayAssetVideo(ctx context.Context, params PlayAssetVideoParams) (PlayAssetVideoOK, error)
+	// PreviewNotificationTemplateAdmin invokes previewNotificationTemplateAdmin operation.
+	//
+	// Render the provided email template as an HTML document.
+	//
+	// POST /admin/notifications/templates/{name}/preview
+	PreviewNotificationTemplateAdmin(ctx context.Context, request *TemplateDto, params PreviewNotificationTemplateAdminParams) (PreviewNotificationTemplateAdminOK, error)
+	// PreviewStorageTemplate invokes previewStorageTemplate operation.
+	//
+	// Render an example path from the provided storage template.
+	//
+	// POST /admin/config/storage-template/preview
+	PreviewStorageTemplate(ctx context.Context, request *StorageTemplatePreviewDto) (*StorageTemplatePreviewResponseDto, error)
+	// QueryTagsForAssets invokes queryTagsForAssets operation.
+	//
+	// Retrieve all tags associated with the specified assets.
+	//
+	// POST /tags/assets/search
+	QueryTagsForAssets(ctx context.Context, request *TagsForAssetsDto) ([]TagsForAssetsResponseDto, error)
 	// ReassignFaces invokes reassignFaces operation.
 	//
 	// Bulk reassign a list of faces to a different person.
@@ -1137,6 +1339,12 @@ type Invoker interface {
 	//
 	// DELETE /albums/{id}/user/{userId}
 	RemoveUserFromAlbum(ctx context.Context, params RemoveUserFromAlbumParams) error
+	// RemoveUsersFromPeople invokes removeUsersFromPeople operation.
+	//
+	// Remove user access to people.
+	//
+	// DELETE /people/users
+	RemoveUsersFromPeople(ctx context.Context, request PersonUsersDeleteDto) error
 	// ResetPinCode invokes resetPinCode operation.
 	//
 	// Reset the pin code for the current user by providing the account password.
@@ -1173,6 +1381,13 @@ type Invoker interface {
 	//
 	// GET /map/reverse-geocode
 	ReverseGeocode(ctx context.Context, params ReverseGeocodeParams) ([]MapReverseGeocodeResponseDto, error)
+	// RotateApiKey invokes rotateApiKey operation.
+	//
+	// Generates a new secret for an API key, immediately invalidating the previous one. The current user
+	// must own this API key.
+	//
+	// POST /api-keys/{id}/rotate
+	RotateApiKey(ctx context.Context, params RotateApiKeyParams) (*ApiKeyCreateResponseDto, error)
 	// RunAssetJobs invokes runAssetJobs operation.
 	//
 	// Run a specific job on a set of assets.
@@ -1194,6 +1409,12 @@ type Invoker interface {
 	//
 	// POST /libraries/{id}/scan
 	ScanLibrary(ctx context.Context, params ScanLibraryParams) error
+	// SearchAssetFiles invokes searchAssetFiles operation.
+	//
+	// Returns all matching asset files.
+	//
+	// GET /asset-files
+	SearchAssetFiles(ctx context.Context, params SearchAssetFilesParams) ([]AssetFileResponseDto, error)
 	// SearchAssetStatistics invokes searchAssetStatistics operation.
 	//
 	// Retrieve statistical data about assets based on search criteria, such as the total matching count.
@@ -1210,6 +1431,8 @@ type Invoker interface {
 	//
 	// Search for assets that are considered large based on specified criteria.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// POST /search/large-assets
 	SearchLargeAssets(ctx context.Context, params SearchLargeAssetsParams) ([]AssetResponseDto, error)
 	// SearchMemories invokes searchMemories operation.
@@ -1219,6 +1442,12 @@ type Invoker interface {
 	//
 	// GET /memories
 	SearchMemories(ctx context.Context, params SearchMemoriesParams) ([]MemoryResponseDto, error)
+	// SearchPasskeys invokes searchPasskeys operation.
+	//
+	// Search the passkeys of the current user.
+	//
+	// GET /passkeys
+	SearchPasskeys(ctx context.Context, params SearchPasskeysParams) ([]PasskeyResponseDto, error)
 	// SearchPerson invokes searchPerson operation.
 	//
 	// Search for people by name.
@@ -1292,12 +1521,18 @@ type Invoker interface {
 	//
 	// POST /sync/ack
 	SendSyncAck(ctx context.Context, request *SyncAckSetDto) error
+	// SendTestAppriseAdmin invokes sendTestAppriseAdmin operation.
+	//
+	// Check that the Apprise API server can be reached with the provided login, without sending anything.
+	//
+	// POST /admin/notifications/test-apprise
+	SendTestAppriseAdmin(ctx context.Context, request *AdminConfigAppriseDto) error
 	// SendTestEmailAdmin invokes sendTestEmailAdmin operation.
 	//
 	// Send a test email using the provided SMTP configuration.
 	//
 	// POST /admin/notifications/test-email
-	SendTestEmailAdmin(ctx context.Context, request *SystemConfigSmtpDto) (*TestEmailResponseDto, error)
+	SendTestEmailAdmin(ctx context.Context, request *AdminConfigSmtpDto) (*TestEmailResponseDto, error)
 	// SetMaintenanceMode invokes setMaintenanceMode operation.
 	//
 	// Put Immich into or take it out of maintenance mode.
@@ -1340,6 +1575,12 @@ type Invoker interface {
 	//
 	// POST /auth/admin-sign-up
 	SignUpAdmin(ctx context.Context, request *SignUpDto) (*UserAdminResponseDto, error)
+	// StartAuthentication invokes startAuthentication operation.
+	//
+	// Generate the options used by the browser to sign in with a passkey.
+	//
+	// POST /passkeys/authentication/start
+	StartAuthentication(ctx context.Context) (PasskeyAuthenticationOptionsDto, error)
 	// StartDatabaseRestoreFlow invokes startDatabaseRestoreFlow operation.
 	//
 	// Put Immich into maintenance mode to restore a backup (Immich must not be configured).
@@ -1352,6 +1593,12 @@ type Invoker interface {
 	//
 	// POST /oauth/authorize
 	StartOAuth(ctx context.Context, request *OAuthConfigDto) (*OAuthAuthorizeResponseDto, error)
+	// StartRegistration invokes startRegistration operation.
+	//
+	// Generate the options used by the browser to create a new passkey for the current user.
+	//
+	// POST /passkeys/registration/start
+	StartRegistration(ctx context.Context) (PasskeyRegistrationOptionsDto, error)
 	// TagAssets invokes tagAssets operation.
 	//
 	// Add a tag to all the specified assets.
@@ -1382,6 +1629,12 @@ type Invoker interface {
 	//
 	// DELETE /tags/{id}/assets
 	UntagAssets(ctx context.Context, request *BulkIdsDto, params UntagAssetsParams) ([]BulkIdResponseDto, error)
+	// UpdateAdminConfig invokes updateAdminConfig operation.
+	//
+	// Update the system configuration with a new system configuration.
+	//
+	// PUT /admin/config
+	UpdateAdminConfig(ctx context.Context, request *AdminConfigDto) (*AdminConfigDto, error)
 	// UpdateAdminOnboarding invokes updateAdminOnboarding operation.
 	//
 	// Update the admin onboarding status.
@@ -1406,17 +1659,13 @@ type Invoker interface {
 	//
 	// Updates the name and permissions of an API key by its ID. The current user must own this API key.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /api-keys/{id}
+	// PATCH /api-keys/{id}
 	UpdateApiKey(ctx context.Context, request *ApiKeyUpdateDto, params UpdateApiKeyParams) (*ApiKeyResponseDto, error)
 	// UpdateAsset invokes updateAsset operation.
 	//
 	// Update information of a specific asset.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /assets/{id}
+	// PATCH /assets/{id}
 	UpdateAsset(ctx context.Context, request *UpdateAssetDto, params UpdateAssetParams) (*AssetResponseDto, error)
 	// UpdateAssetMetadata invokes updateAssetMetadata operation.
 	//
@@ -1428,9 +1677,7 @@ type Invoker interface {
 	//
 	// Updates multiple assets at the same time.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /assets
+	// PATCH /assets
 	UpdateAssets(ctx context.Context, request *AssetBulkUpdateDto) error
 	// UpdateBulkAssetMetadata invokes updateBulkAssetMetadata operation.
 	//
@@ -1442,39 +1689,33 @@ type Invoker interface {
 	//
 	// Update the system configuration with a new system configuration.
 	//
+	// Deprecated: schema marks this operation as deprecated.
+	//
 	// PUT /system-config
-	UpdateConfig(ctx context.Context, request *SystemConfigDto) (*SystemConfigDto, error)
+	UpdateConfig(ctx context.Context, request *AdminConfigDto) (*AdminConfigDto, error)
 	// UpdateLibrary invokes updateLibrary operation.
 	//
 	// Update an existing external library.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /libraries/{id}
+	// PATCH /libraries/{id}
 	UpdateLibrary(ctx context.Context, request *UpdateLibraryDto, params UpdateLibraryParams) (*LibraryResponseDto, error)
 	// UpdateMemory invokes updateMemory operation.
 	//
 	// Update an existing memory by its ID.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /memories/{id}
+	// PATCH /memories/{id}
 	UpdateMemory(ctx context.Context, request *MemoryUpdateDto, params UpdateMemoryParams) (*MemoryResponseDto, error)
 	// UpdateMyPreferences invokes updateMyPreferences operation.
 	//
 	// Update the preferences of the current user.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /users/me/preferences
+	// PATCH /users/me/preferences
 	UpdateMyPreferences(ctx context.Context, request *UserPreferencesUpdateDto) (*UserPreferencesResponseDto, error)
 	// UpdateMyUser invokes updateMyUser operation.
 	//
 	// Update the current user making the API request.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /users/me
+	// PATCH /users/me
 	UpdateMyUser(ctx context.Context, request *UserUpdateMeDto) (*UserAdminResponseDto, error)
 	// UpdateNotification invokes updateNotification operation.
 	//
@@ -1494,6 +1735,12 @@ type Invoker interface {
 	//
 	// PUT /partners/{id}
 	UpdatePartner(ctx context.Context, request *PartnerUpdateDto, params UpdatePartnerParams) (*PartnerResponseDto, error)
+	// UpdatePasskey invokes updatePasskey operation.
+	//
+	// Update the name of a passkey by its ID. The current user must own this passkey.
+	//
+	// PATCH /passkeys/{id}
+	UpdatePasskey(ctx context.Context, request *PasskeyUpdateDto, params UpdatePasskeyParams) (*PasskeyResponseDto, error)
 	// UpdatePeople invokes updatePeople operation.
 	//
 	// Bulk update multiple people at once.
@@ -1504,9 +1751,7 @@ type Invoker interface {
 	//
 	// Update an individual person.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /people/{id}
+	// PATCH /people/{id}
 	UpdatePerson(ctx context.Context, request *PersonUpdateDto, params UpdatePersonParams) (*PersonResponseDto, error)
 	// UpdateQueue invokes updateQueue operation.
 	//
@@ -1518,9 +1763,7 @@ type Invoker interface {
 	//
 	// Update a specific session identified by id.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /sessions/{id}
+	// PATCH /sessions/{id}
 	UpdateSession(ctx context.Context, request *SessionUpdateDto, params UpdateSessionParams) (*SessionResponseDto, error)
 	// UpdateSharedLink invokes updateSharedLink operation.
 	//
@@ -1532,42 +1775,32 @@ type Invoker interface {
 	//
 	// Update an existing stack by its ID.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /stacks/{id}
+	// PATCH /stacks/{id}
 	UpdateStack(ctx context.Context, request *StackUpdateDto, params UpdateStackParams) (*StackResponseDto, error)
 	// UpdateTag invokes updateTag operation.
 	//
 	// Update an existing tag identified by its ID.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /tags/{id}
+	// PATCH /tags/{id}
 	UpdateTag(ctx context.Context, request *TagUpdateDto, params UpdateTagParams) (*TagResponseDto, error)
 	// UpdateUserAdmin invokes updateUserAdmin operation.
 	//
 	// Update an existing user.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /admin/users/{id}
+	// PATCH /admin/users/{id}
 	UpdateUserAdmin(ctx context.Context, request *UserAdminUpdateDto, params UpdateUserAdminParams) (*UserAdminResponseDto, error)
 	// UpdateUserPreferencesAdmin invokes updateUserPreferencesAdmin operation.
 	//
 	// Update the preferences of a specific user.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /admin/users/{id}/preferences
+	// PATCH /admin/users/{id}/preferences
 	UpdateUserPreferencesAdmin(ctx context.Context, request *UserPreferencesUpdateDto, params UpdateUserPreferencesAdminParams) (*UserPreferencesResponseDto, error)
 	// UpdateWorkflow invokes updateWorkflow operation.
 	//
 	// Update the information of a specific workflow by its ID. This endpoint can be used to update the
 	// workflow name, description, trigger type, filters and actions order, etc.
 	//
-	// Deprecated: schema marks this operation as deprecated.
-	//
-	// PUT /workflows/{id}
+	// PATCH /workflows/{id}
 	UpdateWorkflow(ctx context.Context, request *WorkflowUpdateDto, params UpdateWorkflowParams) (*WorkflowResponseDto, error)
 	// UploadAsset invokes uploadAsset operation.
 	//
@@ -1581,6 +1814,12 @@ type Invoker interface {
 	//
 	// POST /admin/database-backups/upload
 	UploadDatabaseBackup(ctx context.Context, request *DatabaseBackupUploadDtoMultipart) error
+	// UpsertPeopleUsers invokes upsertPeopleUsers operation.
+	//
+	// Give users access to people.
+	//
+	// PUT /people/users
+	UpsertPeopleUsers(ctx context.Context, request *PeopleUsersUpsertDto) error
 	// UpsertTags invokes upsertTags operation.
 	//
 	// Create or update multiple tags in a single request.
@@ -1647,6 +1886,162 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// AcceptClusterGroupRequest invokes acceptClusterGroupRequest operation.
+//
+// Join the cluster group the request was created for.
+//
+// POST /cluster-groups/requests/{id}/accept
+func (c *Client) AcceptClusterGroupRequest(ctx context.Context, params AcceptClusterGroupRequestParams) error {
+	_, err := c.sendAcceptClusterGroupRequest(ctx, params)
+	return err
+}
+
+func (c *Client) sendAcceptClusterGroupRequest(ctx context.Context, params AcceptClusterGroupRequestParams) (res *AcceptClusterGroupRequestNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("acceptClusterGroupRequest"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/cluster-groups/requests/{id}/accept"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AcceptClusterGroupRequestOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/cluster-groups/requests/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/accept"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, AcceptClusterGroupRequestOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, AcceptClusterGroupRequestOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, AcceptClusterGroupRequestOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAcceptClusterGroupRequestResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }
 
 // AddAssetsToAlbum invokes addAssetsToAlbum operation.
@@ -2566,6 +2961,146 @@ func (c *Client) sendBulkTagAssets(ctx context.Context, request *TagBulkAssetsDt
 	return result, nil
 }
 
+// BulkUntagAssets invokes bulkUntagAssets operation.
+//
+// Remove multiple tags from multiple assets in a single request.
+//
+// DELETE /tags/assets
+func (c *Client) BulkUntagAssets(ctx context.Context, request *TagBulkAssetsDto) (*TagBulkAssetsResponseDto, error) {
+	res, err := c.sendBulkUntagAssets(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendBulkUntagAssets(ctx context.Context, request *TagBulkAssetsDto) (res *TagBulkAssetsResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("bulkUntagAssets"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/tags/assets"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, BulkUntagAssetsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/tags/assets"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeBulkUntagAssetsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, BulkUntagAssetsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, BulkUntagAssetsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, BulkUntagAssetsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeBulkUntagAssetsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ChangePassword invokes changePassword operation.
 //
 // Change the password of the current user.
@@ -2979,6 +3514,162 @@ func (c *Client) sendCheckBulkUpload(ctx context.Context, request *AssetBulkUplo
 
 	stage = "DecodeResponse"
 	result, err := decodeCheckBulkUploadResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ClusterGroupRegeneratePeople invokes clusterGroupRegeneratePeople operation.
+//
+// Forcefully re-run facial recognition for all faces of users in this group.
+//
+// POST /cluster-groups/{id}/regenerate-people
+func (c *Client) ClusterGroupRegeneratePeople(ctx context.Context, params ClusterGroupRegeneratePeopleParams) error {
+	_, err := c.sendClusterGroupRegeneratePeople(ctx, params)
+	return err
+}
+
+func (c *Client) sendClusterGroupRegeneratePeople(ctx context.Context, params ClusterGroupRegeneratePeopleParams) (res *ClusterGroupRegeneratePeopleNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("clusterGroupRegeneratePeople"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/cluster-groups/{id}/regenerate-people"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ClusterGroupRegeneratePeopleOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/cluster-groups/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/regenerate-people"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, ClusterGroupRegeneratePeopleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, ClusterGroupRegeneratePeopleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, ClusterGroupRegeneratePeopleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeClusterGroupRegeneratePeopleResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -3539,6 +4230,305 @@ func (c *Client) sendCreateApiKey(ctx context.Context, request *ApiKeyCreateDto)
 
 	stage = "DecodeResponse"
 	result, err := decodeCreateApiKeyResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CreateAuthCode invokes createAuthCode operation.
+//
+// Create a one-time code that the mobile app exchanges for a session.
+//
+// POST /auth/code
+func (c *Client) CreateAuthCode(ctx context.Context, request *AuthCodeCreateDto) (*AuthCodeResponseDto, error) {
+	res, err := c.sendCreateAuthCode(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCreateAuthCode(ctx context.Context, request *AuthCodeCreateDto) (res *AuthCodeResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("createAuthCode"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/auth/code"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CreateAuthCodeOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/auth/code"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCreateAuthCodeRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, CreateAuthCodeOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, CreateAuthCodeOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, CreateAuthCodeOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCreateAuthCodeResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CreateClusterGroupRequest invokes createClusterGroupRequest operation.
+//
+// Ask another user to join the cluster group of the current user.
+//
+// PUT /cluster-groups/{id}/requests
+func (c *Client) CreateClusterGroupRequest(ctx context.Context, request *ClusterGroupRequestCreateDto, params CreateClusterGroupRequestParams) (*ClusterGroupRequestResponseDto, error) {
+	res, err := c.sendCreateClusterGroupRequest(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendCreateClusterGroupRequest(ctx context.Context, request *ClusterGroupRequestCreateDto, params CreateClusterGroupRequestParams) (res *ClusterGroupRequestResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("createClusterGroupRequest"),
+		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.URLTemplateKey.String("/cluster-groups/{id}/requests"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CreateClusterGroupRequestOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/cluster-groups/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/requests"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PUT", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCreateClusterGroupRequestRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, CreateClusterGroupRequestOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, CreateClusterGroupRequestOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, CreateClusterGroupRequestOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCreateClusterGroupRequestResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -4382,163 +5372,6 @@ func (c *Client) sendCreatePartner(ctx context.Context, request *PartnerCreateDt
 
 	stage = "DecodeResponse"
 	result, err := decodeCreatePartnerResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// CreatePartnerDeprecated invokes createPartnerDeprecated operation.
-//
-// Create a new partner to share assets with.
-//
-// Deprecated: schema marks this operation as deprecated.
-//
-// POST /partners/{id}
-func (c *Client) CreatePartnerDeprecated(ctx context.Context, params CreatePartnerDeprecatedParams) (*PartnerResponseDto, error) {
-	res, err := c.sendCreatePartnerDeprecated(ctx, params)
-	return res, err
-}
-
-func (c *Client) sendCreatePartnerDeprecated(ctx context.Context, params CreatePartnerDeprecatedParams) (res *PartnerResponseDto, err error) {
-	otelAttrs := []attribute.KeyValue{
-		otelogen.OperationID("createPartnerDeprecated"),
-		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.URLTemplateKey.String("/partners/{id}"),
-	}
-	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
-
-	// Run stopwatch.
-	startTime := time.Now()
-	defer func() {
-		// Use floating point division here for higher precision (instead of Millisecond method).
-		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
-	}()
-
-	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
-
-	// Start a span for this request.
-	ctx, span := c.cfg.Tracer.Start(ctx, CreatePartnerDeprecatedOperation,
-		trace.WithAttributes(otelAttrs...),
-		clientSpanKind,
-	)
-	// Track stage for error reporting.
-	var stage string
-	defer func() {
-		if err != nil {
-			span.RecordError(err)
-			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
-		}
-		span.End()
-	}()
-
-	stage = "BuildURL"
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [2]string
-	pathParts[0] = "/partners/"
-	{
-		// Encode "id" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "id",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ID))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
-	uri.AddPathParts(u, pathParts[:]...)
-
-	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "POST", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-
-	{
-		type bitset = [1]uint8
-		var satisfied bitset
-		{
-			stage = "Security:Bearer"
-			switch err := c.securityBearer(ctx, CreatePartnerDeprecatedOperation, r); {
-			case err == nil: // if NO error
-				satisfied[0] |= 1 << 0
-			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
-				// Skip this security.
-			default:
-				return res, errors.Wrap(err, "security \"Bearer\"")
-			}
-		}
-		{
-			stage = "Security:Cookie"
-			switch err := c.securityCookie(ctx, CreatePartnerDeprecatedOperation, r); {
-			case err == nil: // if NO error
-				satisfied[0] |= 1 << 1
-			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
-				// Skip this security.
-			default:
-				return res, errors.Wrap(err, "security \"Cookie\"")
-			}
-		}
-		{
-			stage = "Security:APIKey"
-			switch err := c.securityAPIKey(ctx, CreatePartnerDeprecatedOperation, r); {
-			case err == nil: // if NO error
-				satisfied[0] |= 1 << 2
-			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
-				// Skip this security.
-			default:
-				return res, errors.Wrap(err, "security \"APIKey\"")
-			}
-		}
-
-		if ok := func() bool {
-		nextRequirement:
-			for _, requirement := range []bitset{
-				{0b00000001},
-				{0b00000010},
-				{0b00000100},
-			} {
-				for i, mask := range requirement {
-					if satisfied[i]&mask != mask {
-						continue nextRequirement
-					}
-				}
-				return true
-			}
-			return false
-		}(); !ok {
-			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
-		}
-	}
-
-	stage = "SendRequest"
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	body := resp.Body
-	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
-	}()
-
-	stage = "DecodeResponse"
-	result, err := decodeCreatePartnerDeprecatedResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -6271,6 +7104,161 @@ func (c *Client) sendDeleteApiKey(ctx context.Context, params DeleteApiKeyParams
 	return result, nil
 }
 
+// DeleteAssetFile invokes deleteAssetFile operation.
+//
+// Delete a file and remove it from the database.
+//
+// DELETE /asset-files/{id}
+func (c *Client) DeleteAssetFile(ctx context.Context, params DeleteAssetFileParams) error {
+	_, err := c.sendDeleteAssetFile(ctx, params)
+	return err
+}
+
+func (c *Client) sendDeleteAssetFile(ctx context.Context, params DeleteAssetFileParams) (res *DeleteAssetFileNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("deleteAssetFile"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/asset-files/{id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DeleteAssetFileOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/asset-files/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, DeleteAssetFileOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, DeleteAssetFileOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, DeleteAssetFileOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDeleteAssetFileResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // DeleteAssetMetadata invokes deleteAssetMetadata operation.
 //
 // Delete a specific metadata key-value pair associated with the specified asset.
@@ -6718,6 +7706,161 @@ func (c *Client) sendDeleteBulkAssetMetadata(ctx context.Context, request *Asset
 
 	stage = "DecodeResponse"
 	result, err := decodeDeleteBulkAssetMetadataResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// DeleteClusterGroupRequest invokes deleteClusterGroupRequest operation.
+//
+// Delete a pending request to join a cluster group.
+//
+// DELETE /cluster-groups/requests/{id}
+func (c *Client) DeleteClusterGroupRequest(ctx context.Context, params DeleteClusterGroupRequestParams) error {
+	_, err := c.sendDeleteClusterGroupRequest(ctx, params)
+	return err
+}
+
+func (c *Client) sendDeleteClusterGroupRequest(ctx context.Context, params DeleteClusterGroupRequestParams) (res *DeleteClusterGroupRequestNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("deleteClusterGroupRequest"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/cluster-groups/requests/{id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DeleteClusterGroupRequestOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/cluster-groups/requests/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, DeleteClusterGroupRequestOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, DeleteClusterGroupRequestOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, DeleteClusterGroupRequestOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDeleteClusterGroupRequestResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -8078,17 +9221,172 @@ func (c *Client) sendDeleteNotifications(ctx context.Context, request *Notificat
 	return result, nil
 }
 
+// DeletePasskey invokes deletePasskey operation.
+//
+// Delete a passkey by its ID. The current user must own this passkey.
+//
+// DELETE /passkeys/{id}
+func (c *Client) DeletePasskey(ctx context.Context, params DeletePasskeyParams) error {
+	_, err := c.sendDeletePasskey(ctx, params)
+	return err
+}
+
+func (c *Client) sendDeletePasskey(ctx context.Context, params DeletePasskeyParams) (res *DeletePasskeyNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("deletePasskey"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/passkeys/{id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DeletePasskeyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/passkeys/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, DeletePasskeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, DeletePasskeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, DeletePasskeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDeletePasskeyResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // DeletePeople invokes deletePeople operation.
 //
 // Bulk delete a list of people at once.
 //
 // DELETE /people
-func (c *Client) DeletePeople(ctx context.Context, request *BulkIdsDto) error {
+func (c *Client) DeletePeople(ctx context.Context, request *PeopleDeleteDto) error {
 	_, err := c.sendDeletePeople(ctx, request)
 	return err
 }
 
-func (c *Client) sendDeletePeople(ctx context.Context, request *BulkIdsDto) (res *DeletePeopleNoContent, err error) {
+func (c *Client) sendDeletePeople(ctx context.Context, request *PeopleDeleteDto) (res *DeletePeopleNoContent, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("deletePeople"),
 		semconv.HTTPRequestMethodKey.String("DELETE"),
@@ -8223,12 +9521,12 @@ func (c *Client) sendDeletePeople(ctx context.Context, request *BulkIdsDto) (res
 // Delete an individual person.
 //
 // DELETE /people/{id}
-func (c *Client) DeletePerson(ctx context.Context, params DeletePersonParams) error {
-	_, err := c.sendDeletePerson(ctx, params)
+func (c *Client) DeletePerson(ctx context.Context, request *PersonDeleteDto, params DeletePersonParams) error {
+	_, err := c.sendDeletePerson(ctx, request, params)
 	return err
 }
 
-func (c *Client) sendDeletePerson(ctx context.Context, params DeletePersonParams) (res *DeletePersonNoContent, err error) {
+func (c *Client) sendDeletePerson(ctx context.Context, request *PersonDeleteDto, params DeletePersonParams) (res *DeletePersonNoContent, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("deletePerson"),
 		semconv.HTTPRequestMethodKey.String("DELETE"),
@@ -8291,6 +9589,9 @@ func (c *Client) sendDeletePerson(ctx context.Context, params DeletePersonParams
 	r, err := ht.NewRequest(ctx, "DELETE", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDeletePersonRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
 	}
 
 	{
@@ -10506,6 +11807,162 @@ func (c *Client) sendDownloadAsset(ctx context.Context, params DownloadAssetPara
 	return result, nil
 }
 
+// DownloadAssetFile invokes downloadAssetFile operation.
+//
+// Serve the contents of a specific asset file.
+//
+// GET /asset-files/{id}/download
+func (c *Client) DownloadAssetFile(ctx context.Context, params DownloadAssetFileParams) (DownloadAssetFileOK, error) {
+	res, err := c.sendDownloadAssetFile(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendDownloadAssetFile(ctx context.Context, params DownloadAssetFileParams) (res DownloadAssetFileOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("downloadAssetFile"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/asset-files/{id}/download"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DownloadAssetFileOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/asset-files/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/download"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, DownloadAssetFileOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, DownloadAssetFileOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, DownloadAssetFileOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDownloadAssetFileResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // DownloadDatabaseBackup invokes downloadDatabaseBackup operation.
 //
 // Downloads the database backup file.
@@ -11169,6 +12626,172 @@ func (c *Client) sendEndSession(ctx context.Context, params EndSessionParams) (r
 	return result, nil
 }
 
+// ExchangeAuthCode invokes exchangeAuthCode operation.
+//
+// Exchange a one-time code and its code verifier for a session.
+//
+// POST /auth/exchange
+func (c *Client) ExchangeAuthCode(ctx context.Context, request *AuthCodeExchangeDto) (*LoginResponseDto, error) {
+	res, err := c.sendExchangeAuthCode(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendExchangeAuthCode(ctx context.Context, request *AuthCodeExchangeDto) (res *LoginResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("exchangeAuthCode"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/auth/exchange"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ExchangeAuthCodeOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/auth/exchange"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeExchangeAuthCodeRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeExchangeAuthCodeResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// FinishAuthentication invokes finishAuthentication operation.
+//
+// Verify the response from the authenticator and receive a session token.
+//
+// POST /passkeys/authentication/finish
+func (c *Client) FinishAuthentication(ctx context.Context, request *PasskeyAuthenticationFinishDto) (*LoginResponseDto, error) {
+	res, err := c.sendFinishAuthentication(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendFinishAuthentication(ctx context.Context, request *PasskeyAuthenticationFinishDto) (res *LoginResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("finishAuthentication"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/passkeys/authentication/finish"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, FinishAuthenticationOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/passkeys/authentication/finish"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeFinishAuthenticationRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeFinishAuthenticationResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // FinishOAuth invokes finishOAuth operation.
 //
 // Complete the OAuth authorization process by exchanging the authorization code for a session token.
@@ -11245,6 +12868,146 @@ func (c *Client) sendFinishOAuth(ctx context.Context, request *OAuthCallbackDto)
 
 	stage = "DecodeResponse"
 	result, err := decodeFinishOAuthResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// FinishRegistration invokes finishRegistration operation.
+//
+// Verify the response from the authenticator and save the new passkey for the current user.
+//
+// POST /passkeys/registration/finish
+func (c *Client) FinishRegistration(ctx context.Context, request *PasskeyRegistrationFinishDto) (*PasskeyResponseDto, error) {
+	res, err := c.sendFinishRegistration(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendFinishRegistration(ctx context.Context, request *PasskeyRegistrationFinishDto) (res *PasskeyResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("finishRegistration"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/passkeys/registration/finish"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, FinishRegistrationOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/passkeys/registration/finish"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeFinishRegistrationRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, FinishRegistrationOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, FinishRegistrationOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, FinishRegistrationOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeFinishRegistrationResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -11785,6 +13548,418 @@ func (c *Client) sendGetActivityStatistics(ctx context.Context, params GetActivi
 	return result, nil
 }
 
+// GetAdminConfig invokes getAdminConfig operation.
+//
+// Retrieve admin configuration.
+//
+// GET /admin/config
+func (c *Client) GetAdminConfig(ctx context.Context) (*AdminConfigDto, error) {
+	res, err := c.sendGetAdminConfig(ctx)
+	return res, err
+}
+
+func (c *Client) sendGetAdminConfig(ctx context.Context) (res *AdminConfigDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getAdminConfig"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/admin/config"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetAdminConfigOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/config"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetAdminConfigOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetAdminConfigOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetAdminConfigOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetAdminConfigResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetAdminConfigDefaults invokes getAdminConfigDefaults operation.
+//
+// Retrieve the default value of every system configuration property.
+//
+// GET /admin/config/defaults
+func (c *Client) GetAdminConfigDefaults(ctx context.Context) (*AdminConfigDto, error) {
+	res, err := c.sendGetAdminConfigDefaults(ctx)
+	return res, err
+}
+
+func (c *Client) sendGetAdminConfigDefaults(ctx context.Context) (res *AdminConfigDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getAdminConfigDefaults"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/admin/config/defaults"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetAdminConfigDefaultsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/config/defaults"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetAdminConfigDefaultsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetAdminConfigDefaultsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetAdminConfigDefaultsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetAdminConfigDefaultsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetAdminConfigFields invokes getAdminConfigFields operation.
+//
+// Retrieve, for every configuration property, the effective value, every source that sets it (default,
+// database, config file, or environment variable), and whether it can be changed.
+//
+// GET /admin/config/fields
+func (c *Client) GetAdminConfigFields(ctx context.Context) ([]AdminConfigFieldDto, error) {
+	res, err := c.sendGetAdminConfigFields(ctx)
+	return res, err
+}
+
+func (c *Client) sendGetAdminConfigFields(ctx context.Context) (res []AdminConfigFieldDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getAdminConfigFields"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/admin/config/fields"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetAdminConfigFieldsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/config/fields"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetAdminConfigFieldsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetAdminConfigFieldsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetAdminConfigFieldsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetAdminConfigFieldsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // GetAdminOnboarding invokes getAdminOnboarding operation.
 //
 // Retrieve the current admin onboarding status.
@@ -11915,6 +14090,143 @@ func (c *Client) sendGetAdminOnboarding(ctx context.Context) (res *AdminOnboardi
 
 	stage = "DecodeResponse"
 	result, err := decodeGetAdminOnboardingResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetAdminStorageTemplateOptions invokes getAdminStorageTemplateOptions operation.
+//
+// Retrieve the storage template variables and the preset templates, each with an example path.
+//
+// GET /admin/config/storage-template
+func (c *Client) GetAdminStorageTemplateOptions(ctx context.Context) (*StorageTemplateOptionsResponseDto, error) {
+	res, err := c.sendGetAdminStorageTemplateOptions(ctx)
+	return res, err
+}
+
+func (c *Client) sendGetAdminStorageTemplateOptions(ctx context.Context) (res *StorageTemplateOptionsResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getAdminStorageTemplateOptions"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/admin/config/storage-template"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetAdminStorageTemplateOptionsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/config/storage-template"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetAdminStorageTemplateOptionsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetAdminStorageTemplateOptionsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetAdminStorageTemplateOptionsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetAdminStorageTemplateOptionsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -12897,6 +15209,57 @@ func (c *Client) sendGetAllPeople(ctx context.Context, params GetAllPeopleParams
 		}
 	}
 	{
+		// Encode "isFavorite" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "isFavorite",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IsFavorite.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "isHidden" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "isHidden",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IsHidden.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "name" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "name",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Name.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
 		// Encode "page" parameter.
 		cfg := uri.QueryParameterEncodingConfig{
 			Name:    "page",
@@ -12907,6 +15270,40 @@ func (c *Client) sendGetAllPeople(ctx context.Context, params GetAllPeopleParams
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.Page.Get(); ok {
 				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "sharedById" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "sharedById",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.SharedById.Get(); ok {
+				return e.EncodeValue(conv.UUIDToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "sharedWithId" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "sharedWithId",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.SharedWithId.Get(); ok {
+				return e.EncodeValue(conv.UUIDToString(val))
 			}
 			return nil
 		}); err != nil {
@@ -13776,6 +16173,143 @@ func (c *Client) sendGetApkLinks(ctx context.Context) (res *ServerApkLinksDto, e
 	return result, nil
 }
 
+// GetAppriseTags invokes getAppriseTags operation.
+//
+// Retrieve the tags in the Apprise configuration set by the administrator.
+//
+// GET /notifications/apprise/tags
+func (c *Client) GetAppriseTags(ctx context.Context) (*AppriseTagsResponseDto, error) {
+	res, err := c.sendGetAppriseTags(ctx)
+	return res, err
+}
+
+func (c *Client) sendGetAppriseTags(ctx context.Context) (res *AppriseTagsResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getAppriseTags"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/notifications/apprise/tags"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetAppriseTagsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/notifications/apprise/tags"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetAppriseTagsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetAppriseTagsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetAppriseTagsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetAppriseTagsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // GetAssetDuplicates invokes getAssetDuplicates operation.
 //
 // Retrieve a list of duplicate assets available to the authenticated user.
@@ -13906,6 +16440,161 @@ func (c *Client) sendGetAssetDuplicates(ctx context.Context) (res []DuplicateRes
 
 	stage = "DecodeResponse"
 	result, err := decodeGetAssetDuplicatesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetAssetFile invokes getAssetFile operation.
+//
+// Returns metadata about a specific asset file.
+//
+// GET /asset-files/{id}
+func (c *Client) GetAssetFile(ctx context.Context, params GetAssetFileParams) (*AssetFileResponseDto, error) {
+	res, err := c.sendGetAssetFile(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendGetAssetFile(ctx context.Context, params GetAssetFileParams) (res *AssetFileResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getAssetFile"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/asset-files/{id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetAssetFileOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/asset-files/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetAssetFileOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetAssetFileOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetAssetFileOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetAssetFileResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -15215,17 +17904,468 @@ func (c *Client) sendGetAuthStatus(ctx context.Context) (res *AuthStatusResponse
 	return result, nil
 }
 
+// GetClusterGroupRequests invokes getClusterGroupRequests operation.
+//
+// Retrieve the pending requests for the current user to join a cluster group.
+//
+// GET /cluster-groups/requests
+func (c *Client) GetClusterGroupRequests(ctx context.Context) ([]ClusterGroupRequestResponseDto, error) {
+	res, err := c.sendGetClusterGroupRequests(ctx)
+	return res, err
+}
+
+func (c *Client) sendGetClusterGroupRequests(ctx context.Context) (res []ClusterGroupRequestResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getClusterGroupRequests"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/cluster-groups/requests"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetClusterGroupRequestsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/cluster-groups/requests"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetClusterGroupRequestsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetClusterGroupRequestsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetClusterGroupRequestsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetClusterGroupRequestsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetClusterGroupRequestsForGroup invokes getClusterGroupRequestsForGroup operation.
+//
+// Retrieve the pending requests for other users to join the cluster group.
+//
+// GET /cluster-groups/{id}/requests
+func (c *Client) GetClusterGroupRequestsForGroup(ctx context.Context, params GetClusterGroupRequestsForGroupParams) ([]ClusterGroupRequestResponseDto, error) {
+	res, err := c.sendGetClusterGroupRequestsForGroup(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendGetClusterGroupRequestsForGroup(ctx context.Context, params GetClusterGroupRequestsForGroupParams) (res []ClusterGroupRequestResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getClusterGroupRequestsForGroup"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/cluster-groups/{id}/requests"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetClusterGroupRequestsForGroupOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/cluster-groups/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/requests"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetClusterGroupRequestsForGroupOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetClusterGroupRequestsForGroupOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetClusterGroupRequestsForGroupOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetClusterGroupRequestsForGroupResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetClusterGroupUsers invokes getClusterGroupUsers operation.
+//
+// Retrieve the users that are a member of the cluster group.
+//
+// GET /cluster-groups/{id}/users
+func (c *Client) GetClusterGroupUsers(ctx context.Context, params GetClusterGroupUsersParams) ([]UserResponseDto, error) {
+	res, err := c.sendGetClusterGroupUsers(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendGetClusterGroupUsers(ctx context.Context, params GetClusterGroupUsersParams) (res []UserResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getClusterGroupUsers"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/cluster-groups/{id}/users"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetClusterGroupUsersOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/cluster-groups/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/users"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetClusterGroupUsersOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetClusterGroupUsersOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetClusterGroupUsersOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetClusterGroupUsersResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // GetConfig invokes getConfig operation.
 //
 // Retrieve the current system configuration.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // GET /system-config
-func (c *Client) GetConfig(ctx context.Context) (*SystemConfigDto, error) {
+func (c *Client) GetConfig(ctx context.Context) (*AdminConfigDto, error) {
 	res, err := c.sendGetConfig(ctx)
 	return res, err
 }
 
-func (c *Client) sendGetConfig(ctx context.Context) (res *SystemConfigDto, err error) {
+func (c *Client) sendGetConfig(ctx context.Context) (res *AdminConfigDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getConfig"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -15356,13 +18496,15 @@ func (c *Client) sendGetConfig(ctx context.Context) (res *SystemConfigDto, err e
 //
 // Retrieve the default values for the system configuration.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // GET /system-config/defaults
-func (c *Client) GetConfigDefaults(ctx context.Context) (*SystemConfigDto, error) {
+func (c *Client) GetConfigDefaults(ctx context.Context) (*AdminConfigDto, error) {
 	res, err := c.sendGetConfigDefaults(ctx)
 	return res, err
 }
 
-func (c *Client) sendGetConfigDefaults(ctx context.Context) (res *SystemConfigDto, err error) {
+func (c *Client) sendGetConfigDefaults(ctx context.Context) (res *AdminConfigDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getConfigDefaults"),
 		semconv.HTTPRequestMethodKey.String("GET"),
@@ -18768,6 +21910,8 @@ func (c *Client) sendGetNotification(ctx context.Context, params GetNotification
 //
 // Retrieve a preview of the provided email template.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // POST /admin/notifications/templates/{name}
 func (c *Client) GetNotificationTemplateAdmin(ctx context.Context, request *TemplateDto, params GetNotificationTemplateAdminParams) (*TemplateResponseDto, error) {
 	res, err := c.sendGetNotificationTemplateAdmin(ctx, request, params)
@@ -19279,6 +22423,161 @@ func (c *Client) sendGetPartners(ctx context.Context, params GetPartnersParams) 
 
 	stage = "DecodeResponse"
 	result, err := decodeGetPartnersResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetPasskey invokes getPasskey operation.
+//
+// Retrieve a passkey by its ID. The current user must own this passkey.
+//
+// GET /passkeys/{id}
+func (c *Client) GetPasskey(ctx context.Context, params GetPasskeyParams) (*PasskeyResponseDto, error) {
+	res, err := c.sendGetPasskey(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendGetPasskey(ctx context.Context, params GetPasskeyParams) (res *PasskeyResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getPasskey"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/passkeys/{id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetPasskeyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/passkeys/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetPasskeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetPasskeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetPasskeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetPasskeyResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -20057,6 +23356,166 @@ func (c *Client) sendGetProfileImage(ctx context.Context, params GetProfileImage
 
 	stage = "DecodeResponse"
 	result, err := decodeGetProfileImageResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetPublicConfig invokes getPublicConfig operation.
+//
+// Retrieve the system configuration properties that are visible to everyone.
+//
+// GET /public/config
+func (c *Client) GetPublicConfig(ctx context.Context) (*PublicConfigDto, error) {
+	res, err := c.sendGetPublicConfig(ctx)
+	return res, err
+}
+
+func (c *Client) sendGetPublicConfig(ctx context.Context) (res *PublicConfigDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getPublicConfig"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/public/config"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetPublicConfigOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/public/config"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetPublicConfigResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetPublicConfigDefaults invokes getPublicConfigDefaults operation.
+//
+// Retrieve the default value of the configuration properties that are visible to everyone.
+//
+// GET /public/config/defaults
+func (c *Client) GetPublicConfigDefaults(ctx context.Context) (*PublicConfigDto, error) {
+	res, err := c.sendGetPublicConfigDefaults(ctx)
+	return res, err
+}
+
+func (c *Client) sendGetPublicConfigDefaults(ctx context.Context) (res *PublicConfigDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getPublicConfigDefaults"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/public/config/defaults"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetPublicConfigDefaultsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/public/config/defaults"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetPublicConfigDefaultsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -21347,6 +24806,8 @@ func (c *Client) sendGetSegment(ctx context.Context, params GetSegmentParams) (r
 //
 // Retrieve the current server configuration.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // GET /server/config
 func (c *Client) GetServerConfig(ctx context.Context) (*ServerConfigDto, error) {
 	res, err := c.sendGetServerConfig(ctx)
@@ -21426,6 +24887,8 @@ func (c *Client) sendGetServerConfig(ctx context.Context) (res *ServerConfigDto,
 // GetServerFeatures invokes getServerFeatures operation.
 //
 // Retrieve available features supported by this server.
+//
+// Deprecated: schema marks this operation as deprecated.
 //
 // GET /server/features
 func (c *Client) GetServerFeatures(ctx context.Context) (*ServerFeaturesDto, error) {
@@ -22445,6 +25908,8 @@ func (c *Client) sendGetStorage(ctx context.Context) (res *ServerStorageResponse
 //
 // Retrieve exemplary storage template options.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // GET /system-config/storage-template-options
 func (c *Client) GetStorageTemplateOptions(ctx context.Context) (*SystemConfigTemplateStorageOptionDto, error) {
 	res, err := c.sendGetStorageTemplateOptions(ctx)
@@ -23179,6 +26644,23 @@ func (c *Client) sendGetTimeBucket(ctx context.Context, params GetTimeBucketPara
 		}
 	}
 	{
+		// Encode "hasCoordinates" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "hasCoordinates",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.HasCoordinates.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
 		// Encode "isFavorite" parameter.
 		cfg := uri.QueryParameterEncodingConfig{
 			Name:    "isFavorite",
@@ -23582,6 +27064,23 @@ func (c *Client) sendGetTimeBuckets(ctx context.Context, params GetTimeBucketsPa
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.Bbox.Get(); ok {
 				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "hasCoordinates" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "hasCoordinates",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.HasCoordinates.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
 			}
 			return nil
 		}); err != nil {
@@ -24555,6 +28054,280 @@ func (c *Client) sendGetUserCalendarHeatmapAdmin(ctx context.Context, params Get
 	return result, nil
 }
 
+// GetUserConfig invokes getUserConfig operation.
+//
+// Retrieve the system configuration properties that are visible to logged in users.
+//
+// GET /config
+func (c *Client) GetUserConfig(ctx context.Context) (*UserConfigDto, error) {
+	res, err := c.sendGetUserConfig(ctx)
+	return res, err
+}
+
+func (c *Client) sendGetUserConfig(ctx context.Context) (res *UserConfigDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getUserConfig"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/config"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetUserConfigOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/config"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetUserConfigOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetUserConfigOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetUserConfigOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetUserConfigResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetUserConfigDefaults invokes getUserConfigDefaults operation.
+//
+// Retrieve the default value of the configuration properties that are visible to logged in users.
+//
+// GET /config/defaults
+func (c *Client) GetUserConfigDefaults(ctx context.Context) (*UserConfigDto, error) {
+	res, err := c.sendGetUserConfigDefaults(ctx)
+	return res, err
+}
+
+func (c *Client) sendGetUserConfigDefaults(ctx context.Context) (res *UserConfigDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getUserConfigDefaults"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/config/defaults"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetUserConfigDefaultsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/config/defaults"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetUserConfigDefaultsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetUserConfigDefaultsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetUserConfigDefaultsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetUserConfigDefaultsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // GetUserLicense invokes getUserLicense operation.
 //
 // Retrieve information about whether the current user has a registered product key.
@@ -25345,6 +29118,232 @@ func (c *Client) sendGetUserStatisticsAdmin(ctx context.Context, params GetUserS
 
 	stage = "DecodeResponse"
 	result, err := decodeGetUserStatisticsAdminResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetUsersForPeople invokes getUsersForPeople operation.
+//
+// Retrieve a list of users and the people to which they have been given access.
+//
+// GET /people/users
+func (c *Client) GetUsersForPeople(ctx context.Context, params GetUsersForPeopleParams) (PersonUsersResponseDto, error) {
+	res, err := c.sendGetUsersForPeople(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendGetUsersForPeople(ctx context.Context, params GetUsersForPeopleParams) (res PersonUsersResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("getUsersForPeople"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/people/users"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GetUsersForPeopleOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/people/users"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "direction" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "direction",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Direction.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "personId" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "personId",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.PersonId.Get(); ok {
+				return e.EncodeValue(conv.UUIDToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "role" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "role",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Role.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "sharedById" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "sharedById",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.SharedById.Get(); ok {
+				return e.EncodeValue(conv.UUIDToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "sharedWithId" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "sharedWithId",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.SharedWithId.Get(); ok {
+				return e.EncodeValue(conv.UUIDToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, GetUsersForPeopleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, GetUsersForPeopleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, GetUsersForPeopleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGetUsersForPeopleResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -26358,6 +30357,162 @@ func (c *Client) sendGetWorkflowTriggers(ctx context.Context) (res []WorkflowTri
 
 	stage = "DecodeResponse"
 	result, err := decodeGetWorkflowTriggersResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// LeaveClusterGroup invokes leaveClusterGroup operation.
+//
+// Move the current user into a new cluster group of their own.
+//
+// POST /cluster-groups/{id}/leave
+func (c *Client) LeaveClusterGroup(ctx context.Context, params LeaveClusterGroupParams) error {
+	_, err := c.sendLeaveClusterGroup(ctx, params)
+	return err
+}
+
+func (c *Client) sendLeaveClusterGroup(ctx context.Context, params LeaveClusterGroupParams) (res *LeaveClusterGroupNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("leaveClusterGroup"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/cluster-groups/{id}/leave"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, LeaveClusterGroupOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/cluster-groups/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/leave"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, LeaveClusterGroupOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, LeaveClusterGroupOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, LeaveClusterGroupOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeLeaveClusterGroupResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -27393,6 +31548,23 @@ func (c *Client) sendMemoriesStatistics(ctx context.Context, params MemoriesStat
 		}
 	}
 	{
+		// Encode "id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.ID.Get(); ok {
+				return e.EncodeValue(conv.UUIDToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
 		// Encode "isSaved" parameter.
 		cfg := uri.QueryParameterEncodingConfig{
 			Name:    "isSaved",
@@ -27427,6 +31599,23 @@ func (c *Client) sendMemoriesStatistics(ctx context.Context, params MemoriesStat
 		}
 	}
 	{
+		// Encode "isUpcoming" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "isUpcoming",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IsUpcoming.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
 		// Encode "order" parameter.
 		cfg := uri.QueryParameterEncodingConfig{
 			Name:    "order",
@@ -27437,6 +31626,23 @@ func (c *Client) sendMemoriesStatistics(ctx context.Context, params MemoriesStat
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.Order.Get(); ok {
 				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "page" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "page",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Page.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
 			}
 			return nil
 		}); err != nil {
@@ -27565,21 +31771,24 @@ func (c *Client) sendMemoriesStatistics(ctx context.Context, params MemoriesStat
 	return result, nil
 }
 
-// MergePerson invokes mergePerson operation.
+// MergePeople invokes mergePeople operation.
 //
-// Merge a list of people into the person specified in the path parameter.
+// Merge an ordered list of people together into a single person. The final name and birth date are
+// always the first defined value, following the order. Also automatically merges people for other
+// users in the cluster group, skipping people that would result in overriding a previously set name or
+// birth date.
 //
-// POST /people/{id}/merge
-func (c *Client) MergePerson(ctx context.Context, request *MergePersonDto, params MergePersonParams) ([]BulkIdResponseDto, error) {
-	res, err := c.sendMergePerson(ctx, request, params)
+// POST /people/merge
+func (c *Client) MergePeople(ctx context.Context, request *MergePersonDto) ([]BulkIdResponseDto, error) {
+	res, err := c.sendMergePeople(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendMergePerson(ctx context.Context, request *MergePersonDto, params MergePersonParams) (res []BulkIdResponseDto, err error) {
+func (c *Client) sendMergePeople(ctx context.Context, request *MergePersonDto) (res []BulkIdResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
-		otelogen.OperationID("mergePerson"),
+		otelogen.OperationID("mergePeople"),
 		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.URLTemplateKey.String("/people/{id}/merge"),
+		semconv.URLTemplateKey.String("/people/merge"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -27595,7 +31804,7 @@ func (c *Client) sendMergePerson(ctx context.Context, request *MergePersonDto, p
 	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
 
 	// Start a span for this request.
-	ctx, span := c.cfg.Tracer.Start(ctx, MergePersonOperation,
+	ctx, span := c.cfg.Tracer.Start(ctx, MergePeopleOperation,
 		trace.WithAttributes(otelAttrs...),
 		clientSpanKind,
 	)
@@ -27612,27 +31821,8 @@ func (c *Client) sendMergePerson(ctx context.Context, request *MergePersonDto, p
 
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [3]string
-	pathParts[0] = "/people/"
-	{
-		// Encode "id" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "id",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ID))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
-	pathParts[2] = "/merge"
+	var pathParts [1]string
+	pathParts[0] = "/people/merge"
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
@@ -27640,7 +31830,7 @@ func (c *Client) sendMergePerson(ctx context.Context, request *MergePersonDto, p
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeMergePersonRequest(request, r); err != nil {
+	if err := encodeMergePeopleRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -27649,7 +31839,7 @@ func (c *Client) sendMergePerson(ctx context.Context, request *MergePersonDto, p
 		var satisfied bitset
 		{
 			stage = "Security:Bearer"
-			switch err := c.securityBearer(ctx, MergePersonOperation, r); {
+			switch err := c.securityBearer(ctx, MergePeopleOperation, r); {
 			case err == nil: // if NO error
 				satisfied[0] |= 1 << 0
 			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
@@ -27660,7 +31850,7 @@ func (c *Client) sendMergePerson(ctx context.Context, request *MergePersonDto, p
 		}
 		{
 			stage = "Security:Cookie"
-			switch err := c.securityCookie(ctx, MergePersonOperation, r); {
+			switch err := c.securityCookie(ctx, MergePeopleOperation, r); {
 			case err == nil: // if NO error
 				satisfied[0] |= 1 << 1
 			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
@@ -27671,7 +31861,7 @@ func (c *Client) sendMergePerson(ctx context.Context, request *MergePersonDto, p
 		}
 		{
 			stage = "Security:APIKey"
-			switch err := c.securityAPIKey(ctx, MergePersonOperation, r); {
+			switch err := c.securityAPIKey(ctx, MergePeopleOperation, r); {
 			case err == nil: // if NO error
 				satisfied[0] |= 1 << 2
 			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
@@ -27716,7 +31906,168 @@ func (c *Client) sendMergePerson(ctx context.Context, request *MergePersonDto, p
 	}()
 
 	stage = "DecodeResponse"
-	result, err := decodeMergePersonResponse(resp)
+	result, err := decodeMergePeopleResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// MergePersonLegacy invokes mergePersonLegacy operation.
+//
+// Merge a list of people into the person specified in the path parameter.
+//
+// Deprecated: schema marks this operation as deprecated.
+//
+// POST /people/{id}/merge
+func (c *Client) MergePersonLegacy(ctx context.Context, request *MergePersonDto, params MergePersonLegacyParams) ([]BulkIdResponseDto, error) {
+	res, err := c.sendMergePersonLegacy(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendMergePersonLegacy(ctx context.Context, request *MergePersonDto, params MergePersonLegacyParams) (res []BulkIdResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("mergePersonLegacy"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/people/{id}/merge"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, MergePersonLegacyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/people/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/merge"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeMergePersonLegacyRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, MergePersonLegacyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, MergePersonLegacyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, MergePersonLegacyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeMergePersonLegacyResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -27991,6 +32342,445 @@ func (c *Client) sendPlayAssetVideo(ctx context.Context, params PlayAssetVideoPa
 
 	stage = "DecodeResponse"
 	result, err := decodePlayAssetVideoResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// PreviewNotificationTemplateAdmin invokes previewNotificationTemplateAdmin operation.
+//
+// Render the provided email template as an HTML document.
+//
+// POST /admin/notifications/templates/{name}/preview
+func (c *Client) PreviewNotificationTemplateAdmin(ctx context.Context, request *TemplateDto, params PreviewNotificationTemplateAdminParams) (PreviewNotificationTemplateAdminOK, error) {
+	res, err := c.sendPreviewNotificationTemplateAdmin(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendPreviewNotificationTemplateAdmin(ctx context.Context, request *TemplateDto, params PreviewNotificationTemplateAdminParams) (res PreviewNotificationTemplateAdminOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("previewNotificationTemplateAdmin"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/admin/notifications/templates/{name}/preview"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, PreviewNotificationTemplateAdminOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/admin/notifications/templates/"
+	{
+		// Encode "name" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "name",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(string(params.Name)))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/preview"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodePreviewNotificationTemplateAdminRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, PreviewNotificationTemplateAdminOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, PreviewNotificationTemplateAdminOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, PreviewNotificationTemplateAdminOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodePreviewNotificationTemplateAdminResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// PreviewStorageTemplate invokes previewStorageTemplate operation.
+//
+// Render an example path from the provided storage template.
+//
+// POST /admin/config/storage-template/preview
+func (c *Client) PreviewStorageTemplate(ctx context.Context, request *StorageTemplatePreviewDto) (*StorageTemplatePreviewResponseDto, error) {
+	res, err := c.sendPreviewStorageTemplate(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendPreviewStorageTemplate(ctx context.Context, request *StorageTemplatePreviewDto) (res *StorageTemplatePreviewResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("previewStorageTemplate"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/admin/config/storage-template/preview"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, PreviewStorageTemplateOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/config/storage-template/preview"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodePreviewStorageTemplateRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, PreviewStorageTemplateOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, PreviewStorageTemplateOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, PreviewStorageTemplateOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodePreviewStorageTemplateResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// QueryTagsForAssets invokes queryTagsForAssets operation.
+//
+// Retrieve all tags associated with the specified assets.
+//
+// POST /tags/assets/search
+func (c *Client) QueryTagsForAssets(ctx context.Context, request *TagsForAssetsDto) ([]TagsForAssetsResponseDto, error) {
+	res, err := c.sendQueryTagsForAssets(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendQueryTagsForAssets(ctx context.Context, request *TagsForAssetsDto) (res []TagsForAssetsResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("queryTagsForAssets"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/tags/assets/search"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, QueryTagsForAssetsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/tags/assets/search"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeQueryTagsForAssetsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, QueryTagsForAssetsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, QueryTagsForAssetsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, QueryTagsForAssetsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeQueryTagsForAssetsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -29590,7 +34380,7 @@ func (c *Client) sendRemoveUserFromAlbum(ctx context.Context, params RemoveUserF
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.StringToString(params.UserId))
+			return e.EncodeValue(conv.UUIDToString(params.UserId))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -29681,6 +34471,146 @@ func (c *Client) sendRemoveUserFromAlbum(ctx context.Context, params RemoveUserF
 
 	stage = "DecodeResponse"
 	result, err := decodeRemoveUserFromAlbumResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// RemoveUsersFromPeople invokes removeUsersFromPeople operation.
+//
+// Remove user access to people.
+//
+// DELETE /people/users
+func (c *Client) RemoveUsersFromPeople(ctx context.Context, request PersonUsersDeleteDto) error {
+	_, err := c.sendRemoveUsersFromPeople(ctx, request)
+	return err
+}
+
+func (c *Client) sendRemoveUsersFromPeople(ctx context.Context, request PersonUsersDeleteDto) (res *RemoveUsersFromPeopleOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("removeUsersFromPeople"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.URLTemplateKey.String("/people/users"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, RemoveUsersFromPeopleOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/people/users"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeRemoveUsersFromPeopleRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, RemoveUsersFromPeopleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, RemoveUsersFromPeopleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, RemoveUsersFromPeopleOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeRemoveUsersFromPeopleResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -30570,6 +35500,163 @@ func (c *Client) sendReverseGeocode(ctx context.Context, params ReverseGeocodePa
 	return result, nil
 }
 
+// RotateApiKey invokes rotateApiKey operation.
+//
+// Generates a new secret for an API key, immediately invalidating the previous one. The current user
+// must own this API key.
+//
+// POST /api-keys/{id}/rotate
+func (c *Client) RotateApiKey(ctx context.Context, params RotateApiKeyParams) (*ApiKeyCreateResponseDto, error) {
+	res, err := c.sendRotateApiKey(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendRotateApiKey(ctx context.Context, params RotateApiKeyParams) (res *ApiKeyCreateResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("rotateApiKey"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/api-keys/{id}/rotate"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, RotateApiKeyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/api-keys/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/rotate"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, RotateApiKeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, RotateApiKeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, RotateApiKeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeRotateApiKeyResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // RunAssetJobs invokes runAssetJobs operation.
 //
 // Run a specific job on a set of assets.
@@ -31027,6 +36114,229 @@ func (c *Client) sendScanLibrary(ctx context.Context, params ScanLibraryParams) 
 	return result, nil
 }
 
+// SearchAssetFiles invokes searchAssetFiles operation.
+//
+// Returns all matching asset files.
+//
+// GET /asset-files
+func (c *Client) SearchAssetFiles(ctx context.Context, params SearchAssetFilesParams) ([]AssetFileResponseDto, error) {
+	res, err := c.sendSearchAssetFiles(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendSearchAssetFiles(ctx context.Context, params SearchAssetFilesParams) (res []AssetFileResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("searchAssetFiles"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/asset-files"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, SearchAssetFilesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/asset-files"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "assetId" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "assetId",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			return e.EncodeValue(conv.UUIDToString(params.AssetId))
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "isEdited" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "isEdited",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IsEdited.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "isProgressive" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "isProgressive",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IsProgressive.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "isTransparent" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "isTransparent",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IsTransparent.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "type" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "type",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Type.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, SearchAssetFilesOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, SearchAssetFilesOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, SearchAssetFilesOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeSearchAssetFilesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // SearchAssetStatistics invokes searchAssetStatistics operation.
 //
 // Retrieve statistical data about assets based on search criteria, such as the total matching count.
@@ -31348,6 +36658,8 @@ func (c *Client) sendSearchAssets(ctx context.Context, request *MetadataSearchDt
 // SearchLargeAssets invokes searchLargeAssets operation.
 //
 // Search for assets that are considered large based on specified criteria.
+//
+// Deprecated: schema marks this operation as deprecated.
 //
 // POST /search/large-assets
 func (c *Client) SearchLargeAssets(ctx context.Context, params SearchLargeAssetsParams) ([]AssetResponseDto, error) {
@@ -32112,6 +37424,23 @@ func (c *Client) sendSearchMemories(ctx context.Context, params SearchMemoriesPa
 		}
 	}
 	{
+		// Encode "id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.ID.Get(); ok {
+				return e.EncodeValue(conv.UUIDToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
 		// Encode "isSaved" parameter.
 		cfg := uri.QueryParameterEncodingConfig{
 			Name:    "isSaved",
@@ -32146,6 +37475,23 @@ func (c *Client) sendSearchMemories(ctx context.Context, params SearchMemoriesPa
 		}
 	}
 	{
+		// Encode "isUpcoming" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "isUpcoming",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IsUpcoming.Get(); ok {
+				return e.EncodeValue(conv.BoolToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
 		// Encode "order" parameter.
 		cfg := uri.QueryParameterEncodingConfig{
 			Name:    "order",
@@ -32156,6 +37502,23 @@ func (c *Client) sendSearchMemories(ctx context.Context, params SearchMemoriesPa
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.Order.Get(); ok {
 				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "page" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "page",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Page.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
 			}
 			return nil
 		}); err != nil {
@@ -32277,6 +37640,164 @@ func (c *Client) sendSearchMemories(ctx context.Context, params SearchMemoriesPa
 
 	stage = "DecodeResponse"
 	result, err := decodeSearchMemoriesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// SearchPasskeys invokes searchPasskeys operation.
+//
+// Search the passkeys of the current user.
+//
+// GET /passkeys
+func (c *Client) SearchPasskeys(ctx context.Context, params SearchPasskeysParams) ([]PasskeyResponseDto, error) {
+	res, err := c.sendSearchPasskeys(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendSearchPasskeys(ctx context.Context, params SearchPasskeysParams) (res []PasskeyResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("searchPasskeys"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.URLTemplateKey.String("/passkeys"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, SearchPasskeysOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/passkeys"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.ID.Get(); ok {
+				return e.EncodeValue(conv.UUIDToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, SearchPasskeysOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, SearchPasskeysOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, SearchPasskeysOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeSearchPasskeysResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -34419,17 +39940,157 @@ func (c *Client) sendSendSyncAck(ctx context.Context, request *SyncAckSetDto) (r
 	return result, nil
 }
 
+// SendTestAppriseAdmin invokes sendTestAppriseAdmin operation.
+//
+// Check that the Apprise API server can be reached with the provided login, without sending anything.
+//
+// POST /admin/notifications/test-apprise
+func (c *Client) SendTestAppriseAdmin(ctx context.Context, request *AdminConfigAppriseDto) error {
+	_, err := c.sendSendTestAppriseAdmin(ctx, request)
+	return err
+}
+
+func (c *Client) sendSendTestAppriseAdmin(ctx context.Context, request *AdminConfigAppriseDto) (res *SendTestAppriseAdminNoContent, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("sendTestAppriseAdmin"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/admin/notifications/test-apprise"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, SendTestAppriseAdminOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/notifications/test-apprise"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeSendTestAppriseAdminRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, SendTestAppriseAdminOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, SendTestAppriseAdminOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, SendTestAppriseAdminOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeSendTestAppriseAdminResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // SendTestEmailAdmin invokes sendTestEmailAdmin operation.
 //
 // Send a test email using the provided SMTP configuration.
 //
 // POST /admin/notifications/test-email
-func (c *Client) SendTestEmailAdmin(ctx context.Context, request *SystemConfigSmtpDto) (*TestEmailResponseDto, error) {
+func (c *Client) SendTestEmailAdmin(ctx context.Context, request *AdminConfigSmtpDto) (*TestEmailResponseDto, error) {
 	res, err := c.sendSendTestEmailAdmin(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendSendTestEmailAdmin(ctx context.Context, request *SystemConfigSmtpDto) (res *TestEmailResponseDto, err error) {
+func (c *Client) sendSendTestEmailAdmin(ctx context.Context, request *AdminConfigSmtpDto) (res *TestEmailResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("sendTestEmailAdmin"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -35520,6 +41181,86 @@ func (c *Client) sendSignUpAdmin(ctx context.Context, request *SignUpDto) (res *
 	return result, nil
 }
 
+// StartAuthentication invokes startAuthentication operation.
+//
+// Generate the options used by the browser to sign in with a passkey.
+//
+// POST /passkeys/authentication/start
+func (c *Client) StartAuthentication(ctx context.Context) (PasskeyAuthenticationOptionsDto, error) {
+	res, err := c.sendStartAuthentication(ctx)
+	return res, err
+}
+
+func (c *Client) sendStartAuthentication(ctx context.Context) (res PasskeyAuthenticationOptionsDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("startAuthentication"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/passkeys/authentication/start"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, StartAuthenticationOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/passkeys/authentication/start"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeStartAuthenticationResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // StartDatabaseRestoreFlow invokes startDatabaseRestoreFlow operation.
 //
 // Put Immich into maintenance mode to restore a backup (Immich must not be configured).
@@ -35676,6 +41417,143 @@ func (c *Client) sendStartOAuth(ctx context.Context, request *OAuthConfigDto) (r
 
 	stage = "DecodeResponse"
 	result, err := decodeStartOAuthResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// StartRegistration invokes startRegistration operation.
+//
+// Generate the options used by the browser to create a new passkey for the current user.
+//
+// POST /passkeys/registration/start
+func (c *Client) StartRegistration(ctx context.Context) (PasskeyRegistrationOptionsDto, error) {
+	res, err := c.sendStartRegistration(ctx)
+	return res, err
+}
+
+func (c *Client) sendStartRegistration(ctx context.Context) (res PasskeyRegistrationOptionsDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("startRegistration"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/passkeys/registration/start"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, StartRegistrationOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/passkeys/registration/start"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, StartRegistrationOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, StartRegistrationOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, StartRegistrationOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeStartRegistrationResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -36415,6 +42293,146 @@ func (c *Client) sendUntagAssets(ctx context.Context, request *BulkIdsDto, param
 	return result, nil
 }
 
+// UpdateAdminConfig invokes updateAdminConfig operation.
+//
+// Update the system configuration with a new system configuration.
+//
+// PUT /admin/config
+func (c *Client) UpdateAdminConfig(ctx context.Context, request *AdminConfigDto) (*AdminConfigDto, error) {
+	res, err := c.sendUpdateAdminConfig(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendUpdateAdminConfig(ctx context.Context, request *AdminConfigDto) (res *AdminConfigDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("updateAdminConfig"),
+		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.URLTemplateKey.String("/admin/config"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, UpdateAdminConfigOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/admin/config"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PUT", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeUpdateAdminConfigRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, UpdateAdminConfigOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, UpdateAdminConfigOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, UpdateAdminConfigOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeUpdateAdminConfigResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // UpdateAdminOnboarding invokes updateAdminOnboarding operation.
 //
 // Update the admin onboarding status.
@@ -36791,7 +42809,7 @@ func (c *Client) sendUpdateAlbumUser(ctx context.Context, request *UpdateAlbumUs
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.StringToString(params.UserId))
+			return e.EncodeValue(conv.UUIDToString(params.UserId))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -36896,9 +42914,7 @@ func (c *Client) sendUpdateAlbumUser(ctx context.Context, request *UpdateAlbumUs
 //
 // Updates the name and permissions of an API key by its ID. The current user must own this API key.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /api-keys/{id}
+// PATCH /api-keys/{id}
 func (c *Client) UpdateApiKey(ctx context.Context, request *ApiKeyUpdateDto, params UpdateApiKeyParams) (*ApiKeyResponseDto, error) {
 	res, err := c.sendUpdateApiKey(ctx, request, params)
 	return res, err
@@ -36907,7 +42923,7 @@ func (c *Client) UpdateApiKey(ctx context.Context, request *ApiKeyUpdateDto, par
 func (c *Client) sendUpdateApiKey(ctx context.Context, request *ApiKeyUpdateDto, params UpdateApiKeyParams) (res *ApiKeyResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateApiKey"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/api-keys/{id}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -36964,7 +42980,7 @@ func (c *Client) sendUpdateApiKey(ctx context.Context, request *ApiKeyUpdateDto,
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -37056,9 +43072,7 @@ func (c *Client) sendUpdateApiKey(ctx context.Context, request *ApiKeyUpdateDto,
 //
 // Update information of a specific asset.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /assets/{id}
+// PATCH /assets/{id}
 func (c *Client) UpdateAsset(ctx context.Context, request *UpdateAssetDto, params UpdateAssetParams) (*AssetResponseDto, error) {
 	res, err := c.sendUpdateAsset(ctx, request, params)
 	return res, err
@@ -37067,7 +43081,7 @@ func (c *Client) UpdateAsset(ctx context.Context, request *UpdateAssetDto, param
 func (c *Client) sendUpdateAsset(ctx context.Context, request *UpdateAssetDto, params UpdateAssetParams) (res *AssetResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateAsset"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/assets/{id}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -37124,7 +43138,7 @@ func (c *Client) sendUpdateAsset(ctx context.Context, request *UpdateAssetDto, p
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -37375,9 +43389,7 @@ func (c *Client) sendUpdateAssetMetadata(ctx context.Context, request *AssetMeta
 //
 // Updates multiple assets at the same time.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /assets
+// PATCH /assets
 func (c *Client) UpdateAssets(ctx context.Context, request *AssetBulkUpdateDto) error {
 	_, err := c.sendUpdateAssets(ctx, request)
 	return err
@@ -37386,7 +43398,7 @@ func (c *Client) UpdateAssets(ctx context.Context, request *AssetBulkUpdateDto) 
 func (c *Client) sendUpdateAssets(ctx context.Context, request *AssetBulkUpdateDto) (res *UpdateAssetsNoContent, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateAssets"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/assets"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -37425,7 +43437,7 @@ func (c *Client) sendUpdateAssets(ctx context.Context, request *AssetBulkUpdateD
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -37657,13 +43669,15 @@ func (c *Client) sendUpdateBulkAssetMetadata(ctx context.Context, request *Asset
 //
 // Update the system configuration with a new system configuration.
 //
+// Deprecated: schema marks this operation as deprecated.
+//
 // PUT /system-config
-func (c *Client) UpdateConfig(ctx context.Context, request *SystemConfigDto) (*SystemConfigDto, error) {
+func (c *Client) UpdateConfig(ctx context.Context, request *AdminConfigDto) (*AdminConfigDto, error) {
 	res, err := c.sendUpdateConfig(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendUpdateConfig(ctx context.Context, request *SystemConfigDto) (res *SystemConfigDto, err error) {
+func (c *Client) sendUpdateConfig(ctx context.Context, request *AdminConfigDto) (res *AdminConfigDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateConfig"),
 		semconv.HTTPRequestMethodKey.String("PUT"),
@@ -37797,9 +43811,7 @@ func (c *Client) sendUpdateConfig(ctx context.Context, request *SystemConfigDto)
 //
 // Update an existing external library.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /libraries/{id}
+// PATCH /libraries/{id}
 func (c *Client) UpdateLibrary(ctx context.Context, request *UpdateLibraryDto, params UpdateLibraryParams) (*LibraryResponseDto, error) {
 	res, err := c.sendUpdateLibrary(ctx, request, params)
 	return res, err
@@ -37808,7 +43820,7 @@ func (c *Client) UpdateLibrary(ctx context.Context, request *UpdateLibraryDto, p
 func (c *Client) sendUpdateLibrary(ctx context.Context, request *UpdateLibraryDto, params UpdateLibraryParams) (res *LibraryResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateLibrary"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/libraries/{id}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -37865,7 +43877,7 @@ func (c *Client) sendUpdateLibrary(ctx context.Context, request *UpdateLibraryDt
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -37957,9 +43969,7 @@ func (c *Client) sendUpdateLibrary(ctx context.Context, request *UpdateLibraryDt
 //
 // Update an existing memory by its ID.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /memories/{id}
+// PATCH /memories/{id}
 func (c *Client) UpdateMemory(ctx context.Context, request *MemoryUpdateDto, params UpdateMemoryParams) (*MemoryResponseDto, error) {
 	res, err := c.sendUpdateMemory(ctx, request, params)
 	return res, err
@@ -37968,7 +43978,7 @@ func (c *Client) UpdateMemory(ctx context.Context, request *MemoryUpdateDto, par
 func (c *Client) sendUpdateMemory(ctx context.Context, request *MemoryUpdateDto, params UpdateMemoryParams) (res *MemoryResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateMemory"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/memories/{id}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -38025,7 +44035,7 @@ func (c *Client) sendUpdateMemory(ctx context.Context, request *MemoryUpdateDto,
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -38117,9 +44127,7 @@ func (c *Client) sendUpdateMemory(ctx context.Context, request *MemoryUpdateDto,
 //
 // Update the preferences of the current user.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /users/me/preferences
+// PATCH /users/me/preferences
 func (c *Client) UpdateMyPreferences(ctx context.Context, request *UserPreferencesUpdateDto) (*UserPreferencesResponseDto, error) {
 	res, err := c.sendUpdateMyPreferences(ctx, request)
 	return res, err
@@ -38128,7 +44136,7 @@ func (c *Client) UpdateMyPreferences(ctx context.Context, request *UserPreferenc
 func (c *Client) sendUpdateMyPreferences(ctx context.Context, request *UserPreferencesUpdateDto) (res *UserPreferencesResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateMyPreferences"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/users/me/preferences"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -38167,7 +44175,7 @@ func (c *Client) sendUpdateMyPreferences(ctx context.Context, request *UserPrefe
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -38259,9 +44267,7 @@ func (c *Client) sendUpdateMyPreferences(ctx context.Context, request *UserPrefe
 //
 // Update the current user making the API request.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /users/me
+// PATCH /users/me
 func (c *Client) UpdateMyUser(ctx context.Context, request *UserUpdateMeDto) (*UserAdminResponseDto, error) {
 	res, err := c.sendUpdateMyUser(ctx, request)
 	return res, err
@@ -38270,7 +44276,7 @@ func (c *Client) UpdateMyUser(ctx context.Context, request *UserUpdateMeDto) (*U
 func (c *Client) sendUpdateMyUser(ctx context.Context, request *UserUpdateMeDto) (res *UserAdminResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateMyUser"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/users/me"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -38309,7 +44315,7 @@ func (c *Client) sendUpdateMyUser(ctx context.Context, request *UserUpdateMeDto)
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -38853,6 +44859,164 @@ func (c *Client) sendUpdatePartner(ctx context.Context, request *PartnerUpdateDt
 	return result, nil
 }
 
+// UpdatePasskey invokes updatePasskey operation.
+//
+// Update the name of a passkey by its ID. The current user must own this passkey.
+//
+// PATCH /passkeys/{id}
+func (c *Client) UpdatePasskey(ctx context.Context, request *PasskeyUpdateDto, params UpdatePasskeyParams) (*PasskeyResponseDto, error) {
+	res, err := c.sendUpdatePasskey(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendUpdatePasskey(ctx context.Context, request *PasskeyUpdateDto, params UpdatePasskeyParams) (res *PasskeyResponseDto, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("updatePasskey"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.URLTemplateKey.String("/passkeys/{id}"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, UpdatePasskeyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/passkeys/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeUpdatePasskeyRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, UpdatePasskeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, UpdatePasskeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, UpdatePasskeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeUpdatePasskeyResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // UpdatePeople invokes updatePeople operation.
 //
 // Bulk update multiple people at once.
@@ -38997,9 +45161,7 @@ func (c *Client) sendUpdatePeople(ctx context.Context, request *PeopleUpdateDto)
 //
 // Update an individual person.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /people/{id}
+// PATCH /people/{id}
 func (c *Client) UpdatePerson(ctx context.Context, request *PersonUpdateDto, params UpdatePersonParams) (*PersonResponseDto, error) {
 	res, err := c.sendUpdatePerson(ctx, request, params)
 	return res, err
@@ -39008,7 +45170,7 @@ func (c *Client) UpdatePerson(ctx context.Context, request *PersonUpdateDto, par
 func (c *Client) sendUpdatePerson(ctx context.Context, request *PersonUpdateDto, params UpdatePersonParams) (res *PersonResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updatePerson"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/people/{id}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -39065,7 +45227,7 @@ func (c *Client) sendUpdatePerson(ctx context.Context, request *PersonUpdateDto,
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -39315,9 +45477,7 @@ func (c *Client) sendUpdateQueue(ctx context.Context, request *QueueUpdateDto, p
 //
 // Update a specific session identified by id.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /sessions/{id}
+// PATCH /sessions/{id}
 func (c *Client) UpdateSession(ctx context.Context, request *SessionUpdateDto, params UpdateSessionParams) (*SessionResponseDto, error) {
 	res, err := c.sendUpdateSession(ctx, request, params)
 	return res, err
@@ -39326,7 +45486,7 @@ func (c *Client) UpdateSession(ctx context.Context, request *SessionUpdateDto, p
 func (c *Client) sendUpdateSession(ctx context.Context, request *SessionUpdateDto, params UpdateSessionParams) (res *SessionResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateSession"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/sessions/{id}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -39383,7 +45543,7 @@ func (c *Client) sendUpdateSession(ctx context.Context, request *SessionUpdateDt
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -39633,9 +45793,7 @@ func (c *Client) sendUpdateSharedLink(ctx context.Context, request *SharedLinkEd
 //
 // Update an existing stack by its ID.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /stacks/{id}
+// PATCH /stacks/{id}
 func (c *Client) UpdateStack(ctx context.Context, request *StackUpdateDto, params UpdateStackParams) (*StackResponseDto, error) {
 	res, err := c.sendUpdateStack(ctx, request, params)
 	return res, err
@@ -39644,7 +45802,7 @@ func (c *Client) UpdateStack(ctx context.Context, request *StackUpdateDto, param
 func (c *Client) sendUpdateStack(ctx context.Context, request *StackUpdateDto, params UpdateStackParams) (res *StackResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateStack"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/stacks/{id}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -39701,7 +45859,7 @@ func (c *Client) sendUpdateStack(ctx context.Context, request *StackUpdateDto, p
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -39793,9 +45951,7 @@ func (c *Client) sendUpdateStack(ctx context.Context, request *StackUpdateDto, p
 //
 // Update an existing tag identified by its ID.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /tags/{id}
+// PATCH /tags/{id}
 func (c *Client) UpdateTag(ctx context.Context, request *TagUpdateDto, params UpdateTagParams) (*TagResponseDto, error) {
 	res, err := c.sendUpdateTag(ctx, request, params)
 	return res, err
@@ -39804,7 +45960,7 @@ func (c *Client) UpdateTag(ctx context.Context, request *TagUpdateDto, params Up
 func (c *Client) sendUpdateTag(ctx context.Context, request *TagUpdateDto, params UpdateTagParams) (res *TagResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateTag"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/tags/{id}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -39861,7 +46017,7 @@ func (c *Client) sendUpdateTag(ctx context.Context, request *TagUpdateDto, param
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -39953,9 +46109,7 @@ func (c *Client) sendUpdateTag(ctx context.Context, request *TagUpdateDto, param
 //
 // Update an existing user.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /admin/users/{id}
+// PATCH /admin/users/{id}
 func (c *Client) UpdateUserAdmin(ctx context.Context, request *UserAdminUpdateDto, params UpdateUserAdminParams) (*UserAdminResponseDto, error) {
 	res, err := c.sendUpdateUserAdmin(ctx, request, params)
 	return res, err
@@ -39964,7 +46118,7 @@ func (c *Client) UpdateUserAdmin(ctx context.Context, request *UserAdminUpdateDt
 func (c *Client) sendUpdateUserAdmin(ctx context.Context, request *UserAdminUpdateDto, params UpdateUserAdminParams) (res *UserAdminResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateUserAdmin"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/admin/users/{id}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -40021,7 +46175,7 @@ func (c *Client) sendUpdateUserAdmin(ctx context.Context, request *UserAdminUpda
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -40113,9 +46267,7 @@ func (c *Client) sendUpdateUserAdmin(ctx context.Context, request *UserAdminUpda
 //
 // Update the preferences of a specific user.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /admin/users/{id}/preferences
+// PATCH /admin/users/{id}/preferences
 func (c *Client) UpdateUserPreferencesAdmin(ctx context.Context, request *UserPreferencesUpdateDto, params UpdateUserPreferencesAdminParams) (*UserPreferencesResponseDto, error) {
 	res, err := c.sendUpdateUserPreferencesAdmin(ctx, request, params)
 	return res, err
@@ -40124,7 +46276,7 @@ func (c *Client) UpdateUserPreferencesAdmin(ctx context.Context, request *UserPr
 func (c *Client) sendUpdateUserPreferencesAdmin(ctx context.Context, request *UserPreferencesUpdateDto, params UpdateUserPreferencesAdminParams) (res *UserPreferencesResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateUserPreferencesAdmin"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/admin/users/{id}/preferences"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -40182,7 +46334,7 @@ func (c *Client) sendUpdateUserPreferencesAdmin(ctx context.Context, request *Us
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -40275,9 +46427,7 @@ func (c *Client) sendUpdateUserPreferencesAdmin(ctx context.Context, request *Us
 // Update the information of a specific workflow by its ID. This endpoint can be used to update the
 // workflow name, description, trigger type, filters and actions order, etc.
 //
-// Deprecated: schema marks this operation as deprecated.
-//
-// PUT /workflows/{id}
+// PATCH /workflows/{id}
 func (c *Client) UpdateWorkflow(ctx context.Context, request *WorkflowUpdateDto, params UpdateWorkflowParams) (*WorkflowResponseDto, error) {
 	res, err := c.sendUpdateWorkflow(ctx, request, params)
 	return res, err
@@ -40286,7 +46436,7 @@ func (c *Client) UpdateWorkflow(ctx context.Context, request *WorkflowUpdateDto,
 func (c *Client) sendUpdateWorkflow(ctx context.Context, request *WorkflowUpdateDto, params UpdateWorkflowParams) (res *WorkflowResponseDto, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateWorkflow"),
-		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
 		semconv.URLTemplateKey.String("/workflows/{id}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
@@ -40343,7 +46493,7 @@ func (c *Client) sendUpdateWorkflow(ctx context.Context, request *WorkflowUpdate
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "PUT", u)
+	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -40759,6 +46909,146 @@ func (c *Client) sendUploadDatabaseBackup(ctx context.Context, request *Database
 
 	stage = "DecodeResponse"
 	result, err := decodeUploadDatabaseBackupResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// UpsertPeopleUsers invokes upsertPeopleUsers operation.
+//
+// Give users access to people.
+//
+// PUT /people/users
+func (c *Client) UpsertPeopleUsers(ctx context.Context, request *PeopleUsersUpsertDto) error {
+	_, err := c.sendUpsertPeopleUsers(ctx, request)
+	return err
+}
+
+func (c *Client) sendUpsertPeopleUsers(ctx context.Context, request *PeopleUsersUpsertDto) (res *UpsertPeopleUsersOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("upsertPeopleUsers"),
+		semconv.HTTPRequestMethodKey.String("PUT"),
+		semconv.URLTemplateKey.String("/people/users"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, UpsertPeopleUsersOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/people/users"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PUT", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeUpsertPeopleUsersRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:Bearer"
+			switch err := c.securityBearer(ctx, UpsertPeopleUsersOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Bearer\"")
+			}
+		}
+		{
+			stage = "Security:Cookie"
+			switch err := c.securityCookie(ctx, UpsertPeopleUsersOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 1
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"Cookie\"")
+			}
+		}
+		{
+			stage = "Security:APIKey"
+			switch err := c.securityAPIKey(ctx, UpsertPeopleUsersOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 2
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"APIKey\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+				{0b00000010},
+				{0b00000100},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeUpsertPeopleUsersResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

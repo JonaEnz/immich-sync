@@ -100,6 +100,20 @@ func encodeBulkTagAssetsRequest(
 	return nil
 }
 
+func encodeBulkUntagAssetsRequest(
+	req *TagBulkAssetsDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeChangePasswordRequest(
 	req *ChangePasswordDto,
 	r *http.Request,
@@ -186,6 +200,34 @@ func encodeCreateAlbumRequest(
 
 func encodeCreateApiKeyRequest(
 	req *ApiKeyCreateDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeCreateAuthCodeRequest(
+	req *AuthCodeCreateDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeCreateClusterGroupRequestRequest(
+	req *ClusterGroupRequestCreateDto,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -486,7 +528,21 @@ func encodeDeleteNotificationsRequest(
 }
 
 func encodeDeletePeopleRequest(
-	req *BulkIdsDto,
+	req *PeopleDeleteDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeDeletePersonRequest(
+	req *PersonDeleteDto,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -569,8 +625,50 @@ func encodeEmptyQueueRequest(
 	return nil
 }
 
+func encodeExchangeAuthCodeRequest(
+	req *AuthCodeExchangeDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeFinishAuthenticationRequest(
+	req *PasskeyAuthenticationFinishDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeFinishOAuthRequest(
 	req *OAuthCallbackDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeFinishRegistrationRequest(
+	req *PasskeyRegistrationFinishDto,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -693,8 +791,64 @@ func encodeMaintenanceLoginRequest(
 	return nil
 }
 
-func encodeMergePersonRequest(
+func encodeMergePeopleRequest(
 	req *MergePersonDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeMergePersonLegacyRequest(
+	req *MergePersonDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodePreviewNotificationTemplateAdminRequest(
+	req *TemplateDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodePreviewStorageTemplateRequest(
+	req *StorageTemplatePreviewDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeQueryTagsForAssetsRequest(
+	req *TagsForAssetsDto,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -765,6 +919,20 @@ func encodeRemoveMemoryAssetsRequest(
 
 func encodeRemoveSharedLinkAssetsRequest(
 	req *AssetIdsDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeRemoveUsersFromPeopleRequest(
+	req PersonUsersDeleteDto,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -917,8 +1085,22 @@ func encodeSendSyncAckRequest(
 	return nil
 }
 
+func encodeSendTestAppriseAdminRequest(
+	req *AdminConfigAppriseDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeSendTestEmailAdminRequest(
-	req *SystemConfigSmtpDto,
+	req *AdminConfigSmtpDto,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -1085,6 +1267,20 @@ func encodeUntagAssetsRequest(
 	return nil
 }
 
+func encodeUpdateAdminConfigRequest(
+	req *AdminConfigDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeUpdateAdminOnboardingRequest(
 	req *AdminOnboardingUpdateDto,
 	r *http.Request,
@@ -1198,7 +1394,7 @@ func encodeUpdateBulkAssetMetadataRequest(
 }
 
 func encodeUpdateConfigRequest(
-	req *SystemConfigDto,
+	req *AdminConfigDto,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -1297,6 +1493,20 @@ func encodeUpdateNotificationsRequest(
 
 func encodeUpdatePartnerRequest(
 	req *PartnerUpdateDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeUpdatePasskeyRequest(
+	req *PasskeyUpdateDto,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -1567,10 +1777,7 @@ func encodeUploadAssetRequest(
 					e.ArrEnd()
 				}
 			}(&enc)
-			if len(request.Metadata) > 0 {
-				return e.EncodeValue(string(enc.Bytes()))
-			}
-			return nil
+			return e.EncodeValue(string(enc.Bytes()))
 		}); err != nil {
 			return errors.Wrap(err, "encode query")
 		}
@@ -1629,6 +1836,20 @@ func encodeUploadDatabaseBackupRequest(
 		return nil
 	})
 	ht.SetCloserBody(r, body, mime.FormatMediaType(contentType, map[string]string{"boundary": boundary}))
+	return nil
+}
+
+func encodeUpsertPeopleUsersRequest(
+	req *PeopleUsersUpsertDto,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
 
